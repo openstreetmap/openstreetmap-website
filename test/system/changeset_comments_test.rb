@@ -47,6 +47,20 @@ class ChangesetCommentsTest < ApplicationSystemTestCase
     end
   end
 
+  test "comment link has a tooltip" do
+    changeset = create(:changeset, :closed)
+    comment = create(:changeset_comment, :changeset => changeset)
+    visit changeset_path(changeset)
+
+    within_sidebar do
+      assert_no_css "[role='tooltip']"
+
+      find_link(:href => "#c#{comment.id}").hover
+
+      assert_css "[role='tooltip']", :text => "Link to this comment"
+    end
+  end
+
   test "regular users can't hide comments" do
     changeset = create(:changeset, :closed)
     create(:changeset_comment, :changeset => changeset, :body => "Unwanted comment")

@@ -54,6 +54,9 @@ export default function (map) {
           });
       });
 
+      // Keep the tooltips inside the frame, so that they are removed along with its content
+      content.find("[data-bs-toggle='tooltip']").tooltip({ container: "#sidebar_content_frame" });
+
       content.find("textarea").on("input", function (e) {
         const form = e.target.form,
               disabled = $(e.target).val() === "";
