@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module TagParser
-  SECONDARY_WIKI_PREFIX_PATTERN = /[a-z:_-]+:/
+  SECONDARY_WIKI_PREFIX_PATTERN = /[^\s=]+:/
   QID_PATTERN = /[Qq][1-9][0-9]*/
 
   # regex to match all wikipedia locale project identifiers
@@ -176,7 +176,7 @@ module TagParser
   end
 
   private_class_method def self.colour_preview(key, value)
-    return nil unless key =~ /^(?>.+:)?colour$/ && !value.nil? # see discussion at https://github.com/openstreetmap/openstreetmap-website/pull/1779
+    return nil unless key =~ /^(?>[^\s=]+:)?colour$/ && !value.nil? # see discussion at https://github.com/openstreetmap/openstreetmap-website/pull/1779
 
     # does value look like a colour? ( 3 or 6 digit hex code or w3c colour name)
     w3c_colors =
