@@ -27,31 +27,25 @@ module Api
       )
     end
 
-    def test_tracepoints_public
-      point = create(:trace, :without_validations, :visibility => "public", :latitude => 1, :longitude => 1) do |trace|
-        create(:tracepoint, :trace => trace, :latitude => 1 * GeoRecord::SCALE, :longitude => 1 * GeoRecord::SCALE)
+    # Only trackable and identifiable traces are served, the points of
+    # public and private traces are not in the response.
+    def test_tracepoints_public_and_private
+      %w[public private].each do |visibility|
+        create(:trace, :without_validations, :visibility => visibility, :latitude => 1, :longitude => 1) do |trace|
+          create(:gpx_track, :trace => trace, :points => [[1, 1, Time.utc(2026, 1, 1)]])
+        end
       end
-      minlon = point.longitude - 0.001
-      minlat = point.latitude - 0.001
-      maxlon = point.longitude + 0.001
-      maxlat = point.latitude + 0.001
-      bbox = "#{minlon},#{minlat},#{maxlon},#{maxlat}"
-      get api_tracepoints_path(:bbox => bbox)
+      get api_tracepoints_path(:bbox => "0.999,0.999,1.001,1.001")
       assert_response :success
       assert_select "gpx[version='1.0'][creator='OpenStreetMap.org']", :count => 1 do
-        assert_select "trk" do
-          assert_select "name", :count => 0
-          assert_select "desc", :count => 0
-          assert_select "url", :count => 0
-          assert_select "trkseg", :count => 1
-        end
+        assert_select "trk", :count => 0
       end
     end
 
     def test_tracepoints_trackable
       point = create(:trace, :visibility => "trackable", :latitude => 51.51, :longitude => -0.14) do |trace|
-        create(:tracepoint, :trace => trace, :trackid => 1, :latitude => (51.510 * GeoRecord::SCALE).to_i, :longitude => (-0.140 * GeoRecord::SCALE).to_i)
-        create(:tracepoint, :trace => trace, :trackid => 2, :latitude => (51.511 * GeoRecord::SCALE).to_i, :longitude => (-0.141 * GeoRecord::SCALE).to_i)
+        create(:gpx_track, :trace => trace, :trackid => 1, :points => [[51.510, -0.140, Time.utc(2026, 1, 1)]])
+        create(:gpx_track, :trace => trace, :trackid => 2, :points => [[51.511, -0.141, Time.utc(2026, 1, 1, 0, 0, 1)]])
       end
       minlon = point.longitude - 0.002
       minlat = point.latitude - 0.002
@@ -78,7 +72,7 @@ module Api
 
     def test_tracepoints_identifiable
       point = create(:trace, :visibility => "identifiable", :latitude => 51.512, :longitude => 0.142) do |trace|
-        create(:tracepoint, :trace => trace, :latitude => (51.512 * GeoRecord::SCALE).to_i, :longitude => (0.142 * GeoRecord::SCALE).to_i)
+        create(:gpx_track, :trace => trace, :points => [[51.512, 0.142, Time.utc(2026, 1, 1)]])
       end
       minlon = point.longitude - 0.002
       minlat = point.latitude - 0.002
@@ -160,11 +154,51 @@ module Api
 
     # Ensure the lat/lon is formatted as a decimal e.g. not 4.0e-05
     def test_lat_lon_xml_format
-      create(:tracepoint, :latitude => (0.00004 * GeoRecord::SCALE).to_i, :longitude => (0.00008 * GeoRecord::SCALE).to_i)
+      create(:gpx_track, :points => [[0.00004, 0.00008, Time.utc(2026, 1, 1)]])
 
       get api_tracepoints_path(:bbox => "0,0,0.1,0.1")
       assert_match(/lat="0.0000400"/, response.body)
       assert_match(/lon="0.0000800"/, response.body)
+    end
+
+    def test_point_without_timestamp_has_no_time
+      trace = create(:trace, :visibility => "trackable")
+      create(:gpx_track, :trace => trace, :points => [[1, 1, Time.utc(2026, 1, 1)], [1.0001, 1, nil]])
+
+      get api_tracepoints_path(:bbox => "0.999,0.999,1.001,1.001")
+      assert_response :success
+      assert_select "trkpt", :count => 2
+      assert_select "trkpt time", :count => 1
+    end
+
+    def test_page_pagination
+      create_trace_with_points(5)
+
+      with_settings(:tracepoints_per_page => 2) do
+        get api_tracepoints_path(:bbox => "0.999,0.999,1.001,1.001", :page => 0)
+        assert_response :success
+        assert_select "trkpt", :count => 2
+
+        get api_tracepoints_path(:bbox => "0.999,0.999,1.001,1.001", :page => 2)
+        assert_response :success
+        assert_select "trkpt", :count => 1
+
+        get api_tracepoints_path(:bbox => "0.999,0.999,1.001,1.001", :page => 3)
+        assert_response :success
+        assert_select "trkpt", :count => 0
+      end
+    end
+
+    private
+
+    ##
+    # create an identifiable trace with count points at 1,1, one step north of
+    # each other, in one segment
+    def create_trace_with_points(count)
+      create(:trace, :visibility => "identifiable", :latitude => 1, :longitude => 1) do |trace|
+        points = Array.new(count) { |index| [1 + (0.00001 * index), 1, Time.utc(2026, 1, 1) + (trace.id * 1000) + index] }
+        create(:gpx_track, :trace => trace, :points => points)
+      end
     end
   end
 end
