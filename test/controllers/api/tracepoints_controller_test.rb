@@ -171,6 +171,70 @@ module Api
       assert_select "trkpt time", :count => 1
     end
 
+    # The first page comes without a cursor and has the next page in the Link
+    # header. The last page has no Link header.
+    def test_cursor_pagination
+      traces = Array.new(2) { create_trace_with_points(3) }
+
+      with_settings(:tracepoints_per_page => 4) do
+        # the newest trace first. Its segment has 3 points, and the segment of
+        # the first trace does not fit, so it goes to the next page.
+        get api_tracepoints_path(:bbox => "0.999,0.999,1.001,1.001")
+        assert_response :success
+        assert_select "trkpt", :count => 3
+        assert_select "trk", :count => 1
+        assert_select "trk url", :text => trace_url(traces.last)
+
+        next_page = next_link
+        assert_match(/cursor=/, next_page)
+
+        get next_page
+        assert_response :success
+        assert_select "trkpt", :count => 3
+        assert_select "trk", :count => 1
+        assert_select "trk url", :text => trace_url(traces.first)
+        assert_nil next_link
+
+        # the cursor is the last segment of the page, so the pages do not
+        # overlap and no point is missing
+        get api_tracepoints_path(:bbox => "0.999,0.999,1.001,1.001")
+        first_times = response.body.scan(%r{<time>(.*?)</time>})
+        get next_page
+        second_times = response.body.scan(%r{<time>(.*?)</time>})
+        assert_equal 6, (first_times + second_times).uniq.size
+      end
+    end
+
+    def test_cursor_pagination_with_an_exact_number_of_pages
+      with_settings(:tracepoints_per_page => 2, :max_points_per_track_segment => 2) do
+        create_trace_with_points(4)
+
+        get api_tracepoints_path(:bbox => "0.999,0.999,1.001,1.001")
+        assert_select "trkpt", :count => 2
+        assert_not_nil next_link
+
+        get next_link
+        assert_select "trkpt", :count => 2
+        assert_nil next_link
+      end
+    end
+
+    def test_cursor_invalid
+      ["not-base64!", Base64.urlsafe_encode64("1|2"), Base64.urlsafe_encode64("1|2|3|4"), Base64.urlsafe_encode64("a|b|c")].each do |cursor|
+        get api_tracepoints_path(:bbox => "-0.1,-0.1,0.1,0.1", :cursor => cursor)
+        assert_response :bad_request, "The cursor #{cursor} was expected to be invalid"
+        assert_equal "The cursor parameter is invalid", @response.body
+      end
+
+      # an array or a hash instead of a string
+      [["x"], { "a" => "b" }].each do |cursor|
+        get api_tracepoints_path(:bbox => "-0.1,-0.1,0.1,0.1", :cursor => cursor)
+        assert_response :bad_request, "The cursor #{cursor} was expected to be invalid"
+        assert_equal "The cursor parameter is invalid", @response.body
+      end
+    end
+
+    # The old page parameter still works, without a Link header.
     def test_page_pagination
       create_trace_with_points(5)
 
@@ -178,6 +242,7 @@ module Api
         get api_tracepoints_path(:bbox => "0.999,0.999,1.001,1.001", :page => 0)
         assert_response :success
         assert_select "trkpt", :count => 2
+        assert_nil next_link
 
         get api_tracepoints_path(:bbox => "0.999,0.999,1.001,1.001", :page => 2)
         assert_response :success
@@ -193,12 +258,29 @@ module Api
 
     ##
     # create an identifiable trace with count points at 1,1, one step north of
-    # each other, in one segment
+    # each other, cut in segments of max_points_per_track_segment points
     def create_trace_with_points(count)
       create(:trace, :visibility => "identifiable", :latitude => 1, :longitude => 1) do |trace|
         points = Array.new(count) { |index| [1 + (0.00001 * index), 1, Time.utc(2026, 1, 1) + (trace.id * 1000) + index] }
-        create(:gpx_track, :trace => trace, :points => points)
+        points.each_slice(Settings.max_points_per_track_segment).with_index do |slice, segment|
+          create(:gpx_track, :trace => trace, :segment => segment, :points => slice)
+        end
       end
+    end
+
+    ##
+    # the url of a trace as it appears in the gpx
+    def trace_url(trace)
+      url_for(:controller => "/traces", :action => "show", :display_name => trace.user.display_name, :id => trace.id, :only_path => true)
+    end
+
+    ##
+    # the url of the next page from the Link header, nil when there is none
+    def next_link
+      link = response.headers["Link"]
+      return nil if link.nil?
+
+      link[/<(.*)>; rel="next"/, 1]
     end
   end
 end
