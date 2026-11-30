@@ -120,6 +120,12 @@ vi:
       way_node: Nốt Lối
       way_tag: Thẻ Lối
     attributes:
+      acl:
+        address: Địa chỉ
+        domain: Tên miền
+        mx: Máy chủ MX
+        k: Chìa khóa
+        v: Giá trị
       diary_comment:
         body: Nội dung
       diary_entry:
@@ -149,6 +155,12 @@ vi:
         gpx_file: Chọn Tập tin Tuyến đường GPS
         visibility: 'Mức độ truy cập:'
         tagstring: 'Thẻ:'
+      moderation_zone:
+        name: Tên
+        reason: Lý do
+        zone: Phạm vi
+        period: Thời gian
+        ends_at: Ngày giờ hạn
       message:
         sender: Người gửi
         title: Tiêu đề
@@ -177,6 +189,13 @@ vi:
         pass_crypt: Mật khẩu
         pass_crypt_confirmation: Xác nhận mật khẩu
     help:
+      acl:
+        address: Địa chỉ IP hoặc mạng CIDR, ví dụ 192.0.2.0/24
+        domain: Tên miền thư điện tử, tên miền phụ cũng được so sánh
+        mx: Tên máy chủ MX của tên miền thư điện tử
+        k: 'Một trong: no_account_creation, allow_account_creation, no_note_comment,
+          no_trace_download'
+        v: Ghi chú tùy chọn, ví dụ lý do của mục này
       doorkeeper/application:
         confidential: Ứng dụng sẽ được sử dụng trong môi trường nào có thể giữ bí
           mật của trình khác (tức không phải các ứng dụng di động gốc và ứng dụng
@@ -201,7 +220,7 @@ vi:
         other: khoảng %{count} năm trước
       almost_x_years:
         other: gần %{count} năm trước
-      half_a_minute: 30 giây trước
+      half_a_minute: nửa phút trước
       less_than_x_seconds:
         other: trong vòng %{count} giây trước
       less_than_x_minutes:
@@ -218,6 +237,32 @@ vi:
         other: '%{count} tháng trước'
       x_years:
         other: '%{count} năm trước'
+    distance_in_words_in:
+      about_x_hours:
+        other: còn khoảng %{count} giờ nữa
+      about_x_months:
+        other: còn khoảng %{count} tháng nữa
+      about_x_years:
+        other: còn khoảng %{count} năm nữa
+      almost_x_years:
+        other: còn gần %{count} năm nữa
+      half_a_minute: còn nửa phút nữa
+      less_than_x_seconds:
+        other: còn trong vòng %{count} giây nữa
+      less_than_x_minutes:
+        other: còn trong vòng %{count} phút nữa
+      over_x_years:
+        other: còn hơn %{count} năm nữa
+      x_seconds:
+        other: còn %{count} giây nữa
+      x_minutes:
+        other: còn %{count} phút nữa
+      x_days:
+        other: còn %{count} ngày nữa
+      x_months:
+        other: còn %{count} tháng nữa
+      x_years:
+        other: còn %{count} năm nữa
   editor:
     default: Mặc định (hiện là %{name})
     id:
@@ -326,6 +371,11 @@ vi:
         retain_changeset_discussions: Các cuộc thảo luận về bộ thay đổi của bạn (nếu
           có) sẽ được giữ lại.
         retain_email: Địa chỉ thư điện tử của bạn sẽ được giữ lại.
+        details_change_html: Bạn có thể tự ý sử dụng %{settings_link} để thay đổi
+          tên đăng nhập hoặc địa chỉ thư điện tử, hoặc để kết nối tài khoản của mình
+          với dịch vụ đăng nhập bên thứ ba. Bạn không cần xóa và tạo lại tài khoản
+          để thay đổi các thiết lập này.
+        settings_page: trang tùy chọn
         recent_editing_html: Không thể xóa tài khoản của bạn vì bạn mới thực hiện
           sửa đổi gần đây. Có thể xóa tài khoản sau %{time}.
         confirm_delete: Bạn có chắc không?
@@ -381,6 +431,11 @@ vi:
           vi công cộng rồi.
         did_not_confirm: Bạn chưa xác nhận coi rằng các đóng góp của bạn thuộc về
           phạm vi công cộng.
+    auth_deletions:
+      show:
+        title: Yêu cầu xóa dữ liệu
+        body: Dữ liệu cho ID %{provider} %{id} đã bị xóa và gỡ khỏi tài khoản OpenStreetMap
+          vào lúc %{time}.
   browse:
     deleted_ago_by_html: Xóa %{time_ago} bởi %{user}
     edited_ago_by_html: Sửa đổi %{time_ago} bởi %{user}
@@ -460,6 +515,9 @@ vi:
       colour_preview: Xem trước màu %{colour_value}
       email_link: Gửi thư cho %{email}
     versions_navigation:
+      node_versions: Phiên bản nốt
+      way_versions: Phiên bản lối
+      relation_versions: Phiên bản quan hệ
       node: Nốt
       way: Lối
       relation: Quan hệ
@@ -476,10 +534,13 @@ vi:
     index:
       node:
         title_html: 'Lịch sử Nốt: %{name}'
+        actions: Tác vụ nốt
       way:
         title_html: 'Lịch sử Lối: %{name}'
+        actions: Tác vụ lối
       relation:
         title_html: 'Lịch sử Quan hệ: %{name}'
+        actions: Tác vụ quan hệ
       older_versions: Phiên bản Cũ hơn
       newer_versions: Phiên bản Mới hơn
     actions:
@@ -627,6 +688,7 @@ vi:
       latest_edit_html: 'Sửa đổi gần đây nhất (%{ago}):'
       no_edits: (không có thay đổi)
       view_changeset_details: Xem chi tiết của bộ thay đổi
+      actions: Tác vụ người dùng
     popup:
       your location: Vị trí của bạn
       nearby mapper: Người vẽ bản đồ ở gần
@@ -640,10 +702,58 @@ vi:
       no followings: Bạn chưa theo dõi ai.
       nearby users: Người dùng khác ở gần
       no nearby users: Không có người dùng nào nhận rằng họ ở gần.
+      followed_actions: Tác vụ đối với người bạn theo dõi
       followed_changesets: bộ thay đổi
       followed_diaries: mục nhật ký
+      nearby_actions: Tác vụ đối với người ở gần
       nearby_changesets: bộ thay đổi của người dùng ở gần
       nearby_diaries: mục nhật ký của người dùng ở gần
+  notifications:
+    missing_record:
+      body: Rất tiếc, thông báo này không còn nữa
+    index:
+      title: Thông báo
+      no_notifications: Hiện tại bạn không có thông báo nào
+      point_to_preferences_html: Bạn có thể tùy chỉnh cách nhận thông báo trong %{link}.
+      link_text: phần tùy chỉnh
+    changeset_comment:
+      headline: Bình luận về bộ thay đổi
+      description_with_summary_html: Người dùng %{commenter_name_with_link} đã đăng
+        bình luận về bộ thay đổi %{changeset_id_with_link} (“%{changeset_summary}”)
+      description_without_summary_html: Người dùng %{commenter_name_with_link} đã
+        đăng bình luận về bộ thay đổi %{changeset_id_with_link}
+    gpx_details:
+      filename: Tên tập tin
+      description: Miêu tả
+      tags: Thẻ
+      total_points: Tổng số địa điểm
+      imported_points: Số địa điểm được nhập
+    gpx_import_failure:
+      headline: Không thể nhập tuyến đường GPS
+      error_message: Thông báo lỗi
+    gpx_import_success:
+      headline: Đã nhập tuyến đường GPS thành công
+    new_follower:
+      headline: Người theo dõi mới
+      description_html: Người dùng %{follower_name_with_link} mới bắt đầu theo dõi
+        bạn. Bạn có thể tùy ý %{link}.
+      link_text: theo dõi họ lại
+    note_comment:
+      headline:
+        commented: Bình luận về ghi chú
+        closed: Giải quyết ghi chú
+        reopened: Mở lại ghi chú
+      description:
+        commented_html: Người dùng %{commenter_name_with_link} đã đăng bình luận về
+          ghi chú %{note_id_with_link} (“%{note_text}”)
+        closed_html: Người dùng %{commenter_name_with_link} đã giải quyết ghi chú
+          %{note_id_with_link} (“%{note_text}”)
+        reopened_html: Người dùng %{commenter_name_with_link} đã mở lại ghi chú %{note_id_with_link}
+          (“%{note_text}”)
+    diary_comment:
+      headline: Bình luận về mục nhật ký
+      description_html: Người dùng %{commenter_name_with_link} đã đăng bình luận về
+        mục nhật ký “%{diary_entry_title_with_link}”
   diary_entries:
     new:
       title: Mục nhật ký mới
@@ -680,6 +790,7 @@ vi:
       posted_by_html: Do %{link_user} đăng vào %{created} bằng %{language_link}.
       updated_at_html: Cập nhật lần cuối cùng vào %{updated}.
       full_entry: Xem mục đầy đủ
+      actions: Tác vụ mục nhật ký
       comment_link: Nhận xét về mục này
       reply_link: Nhắn tin cho tác giả
       comment_count:
@@ -715,6 +826,7 @@ vi:
       heading: Ngừng theo dõi cuộc thảo luận về mục nhật ký sau đây?
       button: Ngừng theo dõi cuộc thảo luận
     navigation:
+      actions: Tác vụ nhật ký
       in_language: Các Mục Nhật ký trong %{language}
       my_diary: Nhật ký của Tôi
       new: Mục nhật ký mới
@@ -1021,6 +1133,7 @@ vi:
           ambulance_station: Trạm Xe cứu thương
           assembly_point: Điểm Tập trung Khẩn cấp
           defibrillator: Máy Khử Rung Tim
+          fire_extinguisher: Bình Cứu hỏa
           landing_site: Nơi Hạ cánh Khẩn cấp
           phone: Điện thoại Khẩn cấp
           siren: Còi Báo động
@@ -1598,6 +1711,7 @@ vi:
       report_created_at_html: Báo cáo lần đầu tiên vào %{datetime}
       last_resolved_at_html: Giải quyết lần cuối cùng vào %{datetime}
       last_updated_at_html: Cập nhật lần cuối cùng vào %{datetime} bởi %{displayname}
+      actions: Tác vụ vấn đề
       resolve: Giải quyết
       ignore: Bỏ qua
       reopen: Mở lại
@@ -1752,6 +1866,7 @@ vi:
         be-Tarask: Belarus (Taraškievič)
         bg: Bulgaria
         mk: Macedonia
+        mt: Tiếng Malta
         mo: Moldova
         ce: Chechnya
         ru: Nga
@@ -1827,6 +1942,7 @@ vi:
       select_language: Chọn Ngôn ngữ
       sign_up: Mở Tài khoản
       user_diaries: Nhật ký
+      navigation: Điều hướng chính
     meta:
       openstreetmap_search: Tìm kiếm OpenStreetMap
     select_language_button:
@@ -2205,6 +2321,8 @@ vi:
         keep image: Giữ hình hiện dùng
         delete image: Xóa hình hiện dùng
         replace image: Thay hình hiện dùng
+        image upload hint: (Tốt nhất là PNG, JPEG, GIF, WebP, TIFF, HEIC, hoặc AVIF
+          có kích thước %{max_size} trở xuống; hình vuông 100×100 điểm ảnh trở lên)
       update:
         success: Đã cập nhật hình trong hồ sơ.
         failure: Không thể cập nhật hình trong hồ sơ.
@@ -2642,6 +2760,8 @@ vi:
       get_directions_title: Chỉ đường từ một địa điểm tới địa điểm khác
       from: Từ
       to: Đến
+      marker_from: Ghim tuyến đường khởi đầu
+      marker_to: Ghim tuyến đường đến nơi
       where_am_i: Đây là đâu?
       where_am_i_title: Miêu tả vị trí đang ở dùng máy tìm kiếm
       submit_text: Đi
@@ -2905,6 +3025,7 @@ vi:
         other: '%{count} điểm'
       more: thêm
       trace_details: Xem Chi tiết Tuyến đường
+      trace_actions: Tác vụ tuyến đường
       view_map: Xem địa điểm trên bản đồ
       edit_map: Mở trong trình vẽ
       public: CÔNG KHAI
@@ -2918,6 +3039,7 @@ vi:
       my_gps_traces: Tuyến GPS của Tôi
       public_traces_from: Tuyến đường GPS công khai của %{user}
       description: Xem những tuyến đường GPS được tải lên gần đây
+      actions: Tác vụ danh sách tuyến đường
       tagged_with: ' có thẻ %{tags}'
       empty_title: Chưa có gì ở đây
       empty_upload_html: '%{upload_link} hoặc tìm hiểu thêm về việc tạo tuyến đường
@@ -2929,8 +3051,39 @@ vi:
       my_traces: Tuyến đường của Tôi
       traces_from_html: Tuyến đường Công khai của %{user}
       remove_tag_filter: Loại bỏ Bộ lọc Thẻ
+      legacy_traces: Tuyến đường Lỗi thời của Tôi
     destroy:
       scheduled_for_deletion: Tuyến đường chờ được xóa
+    legacy_visibilities:
+      edit:
+        title: Tuyến đường GPS Lỗi thời của Tôi
+        description: Đây là các tuyến đường của bạn vẫn còn có mức độ truy cập riêng
+          tư hoặc công khai đã lỗi thời. Ở đây bạn có thể thay đổi mức độ truy cập
+          thành theo dõi được hoặc nhận ra được. Các cải tiến dự kiến sẽ chỉ có ảnh
+          hưởng đến các tuyến đường GPS theo dõi được hoặc nhận ra được, chứ không
+          phải riêng tư hoặc công khai.
+        filter:
+          visibility: Mức độ truy cập hiện tại
+          any: Riêng tư và công cộng
+          from: Tải lên sau
+          to: Tải lên trước
+          apply: Lọc
+        empty: Không có tuyến đường cũ nào trùng khớp với bộ lọc này.
+        new_visibility: Mức độ truy cập mới
+        no_undo: Không thể hoàn tác tác vụ này.
+        button:
+          other: Thay đổi %{count} tuyến đường
+        confirmation:
+          header: Xác nhận thay đổi mức độ truy cập
+          body:
+            other: Bạn có chắc chắn muốn thay đổi mức độ truy cập của %{count} tuyến
+              đường không? Không thể hoàn tác tác vụ này.
+          cancel: Hủy bỏ
+          confirm: Đổi mức hiển thị
+      update:
+        updated:
+          other: Đã thay đổi mức độ truy cập của %{count} tuyến đường.
+        invalid_visibility: Vui lòng chọn mức độ truy cập mới.
     offline_warning:
       message: Hệ thống tải lên tập tin GPX tạm ngừng
     offline:
@@ -3011,37 +3164,61 @@ vi:
       heading: Đề mục
       subheading: Đề mục con
       unordered: Danh sách không đánh số
+      ordered: Danh sách đánh số
       first: Khoản mục đầu tiên
       second: Khoản mục sau
       link: Liên kết
       text: Văn bản
       image: Hình ảnh
+      alt: Văn bản thay thế
       url: URL
       codeblock: Đoạn mã
     richtext_field:
+      edit: Sửa đổi
       preview: Xem trước
+      help: Trợ giúp
     pagination:
+      label: Điều hướng trang
+      acls:
+        older: Danh sách Cũ hơn
+        newer: Danh sách Mới hơn
+        oldest: Danh sách Cũ nhất
+        newest: Danh sách Mới nhất
       changeset_comments:
+        older: Bình luận Cũ hơn
+        newer: Bình luận Mới hơn
+        oldest: Bình luận Cũ nhất
         newest: Bình luận Mới nhất
       diary_comments:
-        older: Các Bình luận Cũ hơn
+        older: Bình luận Cũ hơn
+        newer: Bình luận Mới hơn
         oldest: Bình luận Cũ nhất
         newest: Bình luận Mới nhất
       diary_entries:
+        older: Mục Cũ hơn
         newer: Mục mới hơn
         oldest: Mục Cũ nhất
         newest: Mục Mới nhất
+      notifications:
+        older: Thông báo Cũ hơn
+        newer: Thông báo Mới hơn
+        oldest: Thông báo Cũ nhất
+        newest: Thông báo Mới nhất
       issues:
+        older: Vấn đề Cũ nhất
         newer: Vấn đề Mới hơn
         oldest: Vấn đề Cũ nhất
         newest: Vấn đề Mới nhất
       traces:
+        older: Tuyến đường Cũ hơn
         newer: Tuyến đường Mới hơn
         oldest: Tuyến đường Cũ nhất
         newest: Tuyến đường Mới nhất
       user_blocks:
+        older: Tác vụ Cấm Cũ hơn
         newer: Tác vụ Cấm Mới hơn
         oldest: Tác vụ Cấm Cũ nhất
+        newest: Tác vụ Cấm Mới nhất
       users:
         older: Người dùng Lâu hơn
         newer: Người dùng Mới hơn
@@ -3168,11 +3345,14 @@ vi:
         tả, hoặc có lẽ bạn đã theo một liên kết sai.
       deleted: đã xóa
     show:
+      actions: Tác vụ
+      admin_actions: Tác vụ quản lý
       my diary: Nhật ký của Tôi
       my edits: Đóng góp của Tôi
       my traces: Tuyến đường của Tôi
       my notes: Ghi chú của Tôi
       my messages: Hộp Tin nhắn
+      my_notifications: Thông báo của Tôi
       my profile: Trang của Tôi
       my_account: Tài khoản của Tôi
       my comments: Bình luận của Tôi
@@ -3399,7 +3579,7 @@ vi:
         active: có hiệu lực
         active_until_read: có hiệu lực cho đến khi đọc
         read_html: đọc vào %{time}
-        time_in_future_title: '%{time_absolute}; còn %{time_relative} nữa'
+        time_in_future_title: '%{time_absolute}; %{time_relative}'
         time_in_past_title: '%{time_absolute}; cách đây %{time_relative}'
     show:
       title: '%{block_on} bị cấm bởi %{block_by}'
@@ -3525,14 +3705,19 @@ vi:
         url: https://wiki.openstreetmap.org/wiki/Vi:Beginners%27_guide?uselang=vi
       counter_warning_forum_link:
         text: cộng đồng này có thể giúp bạn
-      advice: Ghi chú của bạn được hiển thị công khai và có thể được sử dụng để cập
-        nhật bản đồ. Xin đừng ghi thông tin cá nhân hoặc thông tin lấy từ bản đồ hay
-        danh bạ có bản quyền.
+      advice: Bất cứ ai trong công cộng có thể thấy được lời ghi chú, không nhất thiết
+        phải có tài khoản OpenStreetMap!
+      advice_good_note: Một lời ghi chú càng chi tiết càng tốt, đồng thời hãy tránh
+        thông tin cá nhân hoặc thông tin từ những bản đồ, danh mục có bản quyền.
+      advice_conduct: Hãy ứng xử một cách lịch sự, kiên nhẫn, tôn trọng khi nào trao
+        đổi với những người khác trong cộng đồng.
       add: Thêm Ghi chú
+      error: Xuất hiện lỗi khi đăng ghi chú
     new_readonly:
       title: Ghi chú Mới
       warning: Không thể tạo ghi chú mới vì API OpenStreetMap hiện đang ở chế độ chỉ-đọc.
     notes_paging_nav:
+      label: Điều hướng trang
       showing_page: Trang %{page}
       next: Sau
       previous: Trước
@@ -3728,6 +3913,10 @@ vi:
       id_not_configured:
         title: iD chưa được cấu hình
         body: Vui lòng xem thêm thông tin trong CONFIGURE.md
+    traces:
+      tagstring:
+        comma_delimited: 'dấu phẩy phân cách:'
+        space_delimited: 'dấu cách phân cách:'
   redactions:
     edit:
       heading: Sửa đổi dãy ẩn
@@ -3757,9 +3946,87 @@ vi:
         trong trước khi xóa dãy ẩn.
       flash: Đã xóa dãy ẩn.
       error: Xuất hiện lỗi khi xóa dãy ẩn này.
+  acls:
+    navigation:
+      new_title: Thêm danh sách điều khiển truy cập mới
+      new: Danh sách Điều khiển Truy cập Mới
+      actions: Tác vụ danh sách điều khiển truy cập
+    index:
+      title: Danh sách Điều khiển Truy cập
+      empty: Không tìm thấy danh sách điều khiển truy cập nào.
+    page:
+      address: Địa chỉ
+      domain: Tên miền
+      mx: Máy chủ MX
+      k: Chìa khóa
+      v: Giá trị
+      actions: Tác vụ
+    acl:
+      edit_button: Sửa đổi
+      destroy_button: Xóa
+      confirm: Bạn có chắc không?
+    form:
+      cancel: Hủy bỏ
+    new:
+      title: Danh sách Điều khiển Truy cập Mới
+    create:
+      success: Đã tạo danh sách điều khiển truy cập.
+    edit:
+      title: Sửa đổi Danh sách Điều khiển Truy cập
+    update:
+      success: Đã cập nhật danh sách điều khiển truy cập.
+    destroy:
+      success: Đã xóa danh sách điều khiển truy cập.
   validations:
     leading_whitespace: có khoảng cách thừa đằng trước
     trailing_whitespace: có khoảng cách thừa đằng sau
     invalid_characters: chứa ký tự không hợp lệ
     url_characters: chứa ký tự URL đặc biệt (%{characters})
+    email_characters: chứa ký tự không hợp lệ (%{characters})
+  moderation_zones:
+    navigation:
+      new_title: Định rõ một vùng điều hành mới
+      new: Vùng Điều hành Mới
+      actions: Tác vụ vùng điều hành
+    index:
+      title: Vùng Điều hành
+      heading: Vùng Điều hành
+      name: Tên
+      reason: Lý do
+      creator: Người tạo
+      start: Bắt đầu
+      end: Kết thúc
+      status: Trạng thái
+    row:
+      edit: Sửa đổi
+    new:
+      title: Vùng Điều hành Mới
+      heading: Vùng Điều hành Mới
+    create:
+      success: Đã tạo vùng điều hành.
+    edit:
+      title: Sửa đổi Vùng Điều hành %{name}
+      heading: Sửa đổi Vùng Điều hành %{name}
+    update:
+      success: Đã cập nhật vùng điều hành.
+      only_creator_can_edit: Chỉ có điều hành viên đã tạo ra vùng điều hành này có
+        thể sửa đổi nó.
+      only_creator_can_edit_without_revoking: Chỉ có điều hành viên đã tạo ra vùng
+        điều hành này có thể sửa đổi nó mà không hủy bỏ.
+      only_creator_or_revoker_can_edit: Chỉ có các điều hành viên đã tạo ra hoặc hủy
+        bỏ vùng điều hành này có thể sửa đổi nó.
+      no_reactivation: Vùng điều hành này không còn có hiệu lực và không thể kích
+        hoạt lại.
+    helper:
+      short:
+        ended: kết thúc
+        active: có hiệu lực
+        revoked_html: '%{name} hủy bỏ'
+    form:
+      expiration: Thời hạn
+      relative_expiration: Trong một khoảng thời gian cụ thể
+      absolute_expiration: Cho đến một ngày giờ cụ thể
+      period:
+        options:
+          revoke: Hủy bỏ vùng điều hành
 ...
