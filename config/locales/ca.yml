@@ -138,6 +138,10 @@ ca:
     attributes:
       acl:
         address: Adreça
+        domain: Domini
+        mx: Servidor MX
+        k: Clau
+        v: Valor
       diary_comment:
         body: Cos
       diary_entry:
@@ -172,6 +176,7 @@ ca:
         reason: Motiu
         zone: Zona
         period: Període
+        ends_at: Data i hora de caducitat
       message:
         sender: Remitent
         title: Tema
@@ -257,6 +262,8 @@ ca:
       x_years:
         one: fa %{count} any
         other: fa %{count} anys
+    distance_in_words_in:
+      half_a_minute: en mig minut
   editor:
     default: Predeterminat (actualment %{name})
     id:
@@ -3151,6 +3158,12 @@ ca:
           visibilitat, privada o pública. Podeu canviar-les aquí a rastrejables o
           identificables. Les millores planejades a traces de GPS només en cobriran
           les rastrejables i identificables.
+        filter:
+          visibility: Visibilitat actual
+          any: Privat i públic
+          from: Carregat des de
+          to: Carregat a
+          apply: Filtre
         new_visibility: Nova visibilitat
         no_undo: Aquest canvi no es podrà desfer.
         button:
@@ -4030,6 +4043,9 @@ ca:
   acls:
     page:
       address: Adreça
+      domain: Domini
+      mx: Servidor MX
+      k: Clau
       v: Valor
       actions: Accions
     acl:
@@ -4038,9 +4054,35 @@ ca:
       confirm: N'estàs segur?
     form:
       cancel: Cancel·lar
+    create:
+      success: ACL creat.
+    edit:
+      title: Editant ACL
+    update:
+      success: ACL actualitzat.
+    destroy:
+      success: ACL eliminat.
   validations:
     leading_whitespace: té un espai en blanc davant
     trailing_whitespace: té un espai en blanc al final
     invalid_characters: conté caràcters no vàlids
     url_characters: conté caràcters URL especials (%{characters})
+  moderation_zones:
+    index:
+      name: Nom
+      reason: Motiu
+      creator: Creador
+      start: Inici
+      end: Final
+      status: Estat
+    helper:
+      short:
+        ended: acabat
+        active: actiu
+    form:
+      expiration: Caducitat
+      absolute_expiration: Fins a una data i hora concretes
+      period:
+        options:
+          revoke: Revoca la zona de moderació
 ...
