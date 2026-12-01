@@ -57,6 +57,17 @@ class WebNotificationsTest < ApplicationSystemTestCase
     assert_selector ".web-notification", :count => 10
     assert_no_text "This is comment number 30"
     assert_text "This is comment number 10"
+
+    # We can select all without interference from Turbo
+    assert_selector "input.notification-mark-as-read:checked", :count => 0
+    checkbox_for_all = find_by_id("select_page")
+    checkbox_for_all.click
+    assert_selector "input.notification-mark-as-read:checked", :count => 10
+
+    # Don't stay checked when we move to a different page
+    assert_selector "#select_page:checked"
+    click_on "Newer Notifications"
+    assert_no_selector "#select_page:checked"
   end
 
   test "changeset notification opens comment and returns to notifications" do
