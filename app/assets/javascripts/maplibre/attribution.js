@@ -29,6 +29,8 @@ OSM.MapLibre.AttributionControl = class extends maplibregl.AttributionControl {
 
     const copyrightLink = document.createElement("a");
     copyrightLink.href = "/copyright";
+    copyrightLink.target = "_blank";
+    copyrightLink.rel = "noopener noreferrer";
     copyrightLink.textContent = OSM.i18n.t("javascripts.map.openstreetmap_contributors");
 
     attribHTML += OSM.i18n.t("javascripts.map.copyright_text", {
@@ -75,13 +77,12 @@ OSM.MapLibre.AttributionControl = class extends maplibregl.AttributionControl {
     }
     const link = document.createElement("a");
     link.href = credit.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
     link.textContent = text;
 
     if (credit.donate) {
       link.className = "donate-attr";
-    } else {
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
     }
 
     return link.outerHTML;
