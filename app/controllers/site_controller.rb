@@ -114,7 +114,9 @@ class SiteController < ApplicationController
     @locale = params[:copyright_locale] || I18n.locale
   end
 
-  def welcome; end
+  def welcome
+    @oauth_return_url = safe_referer(params[:oauth_return_url]) if params[:oauth_return_url]
+  end
 
   def help; end
 

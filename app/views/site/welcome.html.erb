@@ -62,8 +62,8 @@
 <% content_for :footer_class, "mx-auto" %>
 <% content_for :footer do %>
   <div class="d-flex justify-content-center align-items-center">
-    <% if params[:oauth_return_url] %>
-      <a class="btn btn-primary" href="<%= params[:oauth_return_url] %>"><%= t ".continue_authorization" %></a>
+    <% if @oauth_return_url %>
+      <%= link_to t(".continue_authorization"), @oauth_return_url, :class => "btn btn-primary" %>
     <% else %>
       <%= link_to t(".start_mapping"), edit_path(:editor => params[:editor], :anchor => map_hash(params)), :class => "btn btn-primary start-mapping" %>
     <% end %>
