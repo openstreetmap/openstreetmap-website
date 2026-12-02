@@ -1,6 +1,14 @@
 # frozen_string_literal: true
 
 class ApplicationNotifier < Noticed::Event
+  def deliver(...)
+    super.tap do
+      notifications
+        .map(&:recipient)
+        .each(&:update_unread_notifications_count!)
+    end
+  end
+
   notification_methods do
     def record_required?
       true

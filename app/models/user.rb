@@ -527,6 +527,16 @@ class User < ApplicationRecord
     oldsetting != image_use_gravatar
   end
 
+  def unread_notifications_count
+    super || update_unread_notifications_count!
+  end
+
+  def update_unread_notifications_count!
+    web_notifications.unread.reload.size.tap do |count|
+      update_attribute!(:unread_notifications_count, count)
+    end
+  end
+
   private
 
   def encrypt_password

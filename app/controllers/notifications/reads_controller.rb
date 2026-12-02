@@ -21,6 +21,7 @@ module Notifications
     def update_notifications(update)
       notifications = current_user.web_notifications.where(:id => params[:notification_ids])
       notifications.update(update)
+      current_user.update_unread_notifications_count!
       redirect_back_or_to notifications_path
     end
   end
