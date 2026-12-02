@@ -21,7 +21,17 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
 
   def self.driven_by_selenium(config_name = "default", opts = {})
     preferences = opts.fetch(:preferences, {}).reverse_merge(
-      "intl.accept_languages" => "en"
+      "intl.accept_languages" => "en",
+      # Send requests for external resources such as map tiles to a proxy
+      # port with nothing listening, so that they fail immediately. Otherwise
+      # a slow external server can delay the page load event until Selenium
+      # gives up with a Net::ReadTimeout.
+      "network.proxy.type" => 1,
+      "network.proxy.http" => "127.0.0.1",
+      "network.proxy.http_port" => 9,
+      "network.proxy.ssl" => "127.0.0.1",
+      "network.proxy.ssl_port" => 9,
+      "network.proxy.no_proxies_on" => "rails-app"
     )
 
     options = {
