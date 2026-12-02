@@ -7,11 +7,11 @@
     ) %>
 
 <%= render("notifications/notification_body") do %>
-  <div class="row">
-    <div class="col-4">
+  <div class="d-flex gap-3 justify-content-between">
+    <div>
       <%= render "notifications/gpx_details", :details => GpxImportNotificationDetails::Failure.new(notification) %>
     </div>
-    <dl class="col-8">
+    <dl>
       <dt><%= t("notifications.gpx_import_failure.error_message") %></dt>
       <dd><pre><%= notification.params[:error] %></pre></dd>
     </dl>
