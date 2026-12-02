@@ -1731,7 +1731,8 @@ CREATE TABLE public.users (
     creation_address inet,
     home_location_name character varying,
     company character varying,
-    public_heatmap boolean DEFAULT true NOT NULL
+    public_heatmap boolean DEFAULT true NOT NULL,
+    unread_notifications_count integer
 );
 
 
@@ -3819,6 +3820,7 @@ INSERT INTO "schema_migrations" (version) VALUES
 ('23'),
 ('22'),
 ('21'),
+('20261202143518'),
 ('20260810150000'),
 ('20260624101500'),
 ('20260604105008'),
