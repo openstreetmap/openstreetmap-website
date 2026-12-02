@@ -33,9 +33,9 @@
         </ul>
       </div>
       <ul id="secondary-nav-menu" class="nav flex-grow-1 ms-md-2 align-items-center justify-content-center justify-content-md-start" data-turbo-permanent>
-        <% secondary_nav_items.each do |path, label, options = {}| %>
+        <% secondary_nav_items.each do |path, name, options = {}| %>
           <li class="nav-item">
-            <%= link_to label, path, :class => ["nav-link", "px-1", "py-2", "py-md-1", current_page?(path) ? "active text-secondary-emphasis" : "text-secondary", options.delete(:class)], **options %>
+            <%= link_to name, path, :class => ["nav-link", "px-1", "py-2", "py-md-1", current_page?(path) ? "active text-secondary-emphasis" : "text-secondary", options.delete(:class)], **options %>
           </li>
         <% end %>
         <li id="compact-secondary-nav" class="dropdown nav-item ms-auto collapse">
