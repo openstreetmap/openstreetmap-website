@@ -5,7 +5,7 @@
 
   <%= render "pagination", :paginator => entries, :params => params %>
 
-  <%= render entries.items, :user => user, :truncated => true %>
+  <%= render :partial => "diary_entry", :collection => entries.items, :locals => { :user => user, :truncated => true } %>
 
   <%= render "pagination", :paginator => entries, :params => params %>
 </turbo-frame>

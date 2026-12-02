@@ -14,7 +14,7 @@
   </div>
 <% end %>
 
-<%= render @diary_entry, :user => @user, :truncated => false %>
+<%= render :partial => "diary_entry", :object => @diary_entry, :locals => { :user => @user, :truncated => false } %>
 <%= share_buttons(:title => @diary_entry.title, :url => diary_entry_url(@diary_entry.user, @diary_entry)) %>
 
 <div id="comments" class="comments mb-3 overflow-hidden">

@@ -3,9 +3,11 @@
 <article class="web-notification">
   <% if notification.record || !notification.record_required? %>
     <%= render(
-          partial_path_for_notification(notification),
-          :notification => notification,
-          :record => notification.record
+          :partial => partial_path_for_notification(notification),
+          :locals => {
+            :notification => notification,
+            :record => notification.record
+          }
         ) %>
   <% else %>
     <%= render(
