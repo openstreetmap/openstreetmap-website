@@ -17,7 +17,7 @@ class WebNotificationsTest < ApplicationSystemTestCase
   test "read latest notifications" do
     changeset_author = create(:user)
     commenter = create(:user, :display_name => "Commenter")
-    setup_changeset_comment(
+    trigger_changeset_comment_notification(
       :changeset_author => changeset_author,
       :commenter => commenter
     )
@@ -36,7 +36,7 @@ class WebNotificationsTest < ApplicationSystemTestCase
     changeset_author = create(:user)
     commenter = create(:user, :display_name => "Commenter")
     1.upto(30).each do |i|
-      setup_changeset_comment(
+      trigger_changeset_comment_notification(
         :changeset_author => changeset_author,
         :commenter => commenter,
         :comment_attrs => {
@@ -73,7 +73,7 @@ class WebNotificationsTest < ApplicationSystemTestCase
   test "changeset notification opens comment and returns to notifications" do
     changeset_author = create(:user)
     commenter = create(:user, :display_name => "Commenter")
-    comment = setup_changeset_comment(:changeset_author => changeset_author, :commenter => commenter)
+    comment = trigger_changeset_comment_notification(:changeset_author => changeset_author, :commenter => commenter)
     sign_in_as(changeset_author)
     visit notifications_path
 
@@ -91,7 +91,7 @@ class WebNotificationsTest < ApplicationSystemTestCase
     changeset_author = create(:user)
     commenter = create(:user)
     1.upto(5).map do |i|
-      setup_changeset_comment(
+      trigger_changeset_comment_notification(
         :changeset_author => changeset_author,
         :commenter => commenter,
         :comment_attrs => {
@@ -124,7 +124,7 @@ class WebNotificationsTest < ApplicationSystemTestCase
     changeset_author = create(:user)
     commenter = create(:user, :display_name => "Commenter")
     1.upto(5).map do |i|
-      setup_changeset_comment(
+      trigger_changeset_comment_notification(
         :changeset_author => changeset_author,
         :commenter => commenter,
         :comment_attrs => {
@@ -152,17 +152,5 @@ class WebNotificationsTest < ApplicationSystemTestCase
     checkboxes[1].click
     click_on "Mark selected unread"
     assert_selector ".bg-success-subtle .web-notification", :count => 4
-  end
-
-  private
-
-  def setup_changeset_comment(changeset_author:, commenter:, comment_attrs: {})
-    changeset = create(:changeset, :user => changeset_author)
-    create(:changeset_subscription, :changeset => changeset, :subscriber => changeset_author)
-
-    comment = create(:changeset_comment, :changeset => changeset, :author => commenter, **comment_attrs)
-    create(:changeset_subscription, :changeset => changeset, :subscriber => commenter)
-    ChangesetCommentNotifier.with(:record => comment).deliver
-    comment
   end
 end
