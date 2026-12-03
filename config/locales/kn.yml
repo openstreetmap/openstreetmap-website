@@ -98,6 +98,10 @@ kn:
       way_node: ವೇ ನೋಡ್
       way_tag: ಮಾರ್ಗ ಟ್ಯಾಗ್
     attributes:
+      acl:
+        address: ವಿಳಾಸ
+        domain: ಕ್ಷೇತ್ರ
+        v: ಮೌಲ್ಯ
       diary_comment:
         body: ಶರೀರ
       diary_entry:
@@ -127,6 +131,11 @@ kn:
         gpx_file: ಜಿಪಿಎಸ್ ಟ್ರೇಸ್ ಕಡತವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ
         visibility: ಗೋಚರತೆ
         tagstring: ಟ್ಯಾಗ್‌ಗಳು
+      moderation_zone:
+        name: ಹೆಸರು
+        reason: ಕಾರಣ
+        zone: ವಲಯ
+        period: ಅವಧಿ
       message:
         sender: ಕಳಿಸಿದವರು
         title: ವಿಷಯ
@@ -199,6 +208,8 @@ kn:
       x_years:
         one: ೧ ವರ್ಷದ ಹಿಂದೆ
         other: '%{count} ವರ್ಷಗಳ ಹಿಂದೆ'
+    distance_in_words_in:
+      half_a_minute: ಅರ್ಧ ನಿಮಿಷದಲ್ಲಿ
   editor:
     default: ಪೂರ್ವನಿಯೋಜಿತ (ಪ್ರಚಲಿತ %{name})
     id:
@@ -461,6 +472,12 @@ kn:
       your location: ನಿಮ್ಮ ಸ್ಥಳ
     show:
       followed_diaries: ದಿನಚರಿ ನಮೂದುಗಳು
+  notifications:
+    index:
+      title: ಸೂಚನೆಗಳು
+    gpx_details:
+      filename: ಕಡತದ ಹೆಸರು
+      tags: ಟ್ಯಾಗ್‌ಗಳು
   diary_entries:
     new:
       title: ದಿನಚರಿಯಲ್ಲಿ ಹೊಸದಾದ ದಾಖಲೆ
@@ -520,6 +537,11 @@ kn:
       my_diary: ನನ್ನ ಡೈರಿ
       new: ಹೊಸದಾದ ದಿನಚರಿ ದಾಖಲು
       new_title: ನನ್ನ ಬಳಕೆದಾರ ದಿನಚರಿಯಲ್ಲಿ ಹೊಸ ದಾಖಲಾತಿ ನಿರ್ಮಿಸಿ
+  errors:
+    forbidden:
+      title: ನಿಷಿದ್ಧ
+    not_found:
+      title: ಕಡತ ಸಿಗಲಿಲ್ಲ
   geocoder:
     search_osm_nominatim:
       prefix:
@@ -572,6 +594,7 @@ kn:
           public_building: ಸಾರ್ವಜನಿಕ ಕಟ್ಟಡ
           restaurant: ‍‍ರೆಸ್ಟೋರೆಂಟ್
           school: ಶಾಲೆ
+          shelter: ಆಶ್ರಯ
           social_centre: ಸಾಮಾಜಿಕ ತಾಣ
           swimming_pool: ಈಜು ಕೊಳ
           taxi: ಟ್ಯಾಕ್ಸಿ
@@ -587,10 +610,16 @@ kn:
           census: ‍‍ಜನಗಣತಿ ಪರಿಧಿ
           national_park: ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನವನ
           protected_area: ಕಾಪಾಡಲ್ಪಟ್ಟ ಪ್ರದೇಶ
+          timezone: ಸಮಯ ವಲಯ
         bridge:
           "yes": ಸೇತುವೆ
         building:
           bungalow: ಬಂಗಲೆ
+          church: ಚರ್ಚ್ ಕಟ್ಟಡ
+          college: ಕಾಲೇಜು ಕಟ್ಟಡ
+          commercial: ವಾಣಿಜ್ಯ ಕಟ್ಟಡ
+          construction: ನಿರ್ಮಾಣ ಹಂತದಲ್ಲಿರುವ ಕಟ್ಟಡ
+          cowshed: ದನದ ಕೊಟ್ಟಿಗೆ
           hospital: ಆಸ್ಪತ್ರೆ ಕಟ್ಟಡ
           hotel: ಹೋಟೆಲ್ ಕಟ್ಟಡ
           house: ಮನೆ
@@ -604,6 +633,9 @@ kn:
           residential: ವಸತಿ ಕಟ್ಟಡ
           roof: ಛಾವಣಿ
           school: ಶಾಲಾ ಕಟ್ಟಡ
+          service: ಸೇವಾ ಕಟ್ಟಡ
+          train_station: ರೈಲು ನಿಲ್ದಾಣ ಕಟ್ಟಡ
+          university: ವಿಶ್ವವಿದ್ಯಾಲಯ ಕಟ್ಟಡ
           "yes": ಕಟ್ಟಡ
         craft:
           carpenter: ಬಡಗಿ
@@ -618,6 +650,7 @@ kn:
         highway:
           abandoned: ‍ಪರಿತ್ಯಕ್ತ ಹೆದ್ದಾರಿ
           bus_stop: ಬಸ್ ತಂಗುದಾಣ
+          footway: ಪಾದಚಾರಿ ಮಾರ್ಗ
           milestone: ಮೈಲಿಗಲ್ಲು
           path: ಕಾಲುದಾರಿ
           road: ರಸ್ತೆ
@@ -629,26 +662,37 @@ kn:
           archaeological_site: ಐತಿಹಾಸಿಕ ಸ್ಥಳ
           battlefield: ಯುದ್ಧಭೂಮಿ
           building: ಐತಿಹಾಸಿಕ ಕಟ್ಟಡ
+          church: ಚರ್ಚು
           fort: ಕೋಟೆ
           house: ಮನೆ
           milestone: ಐತಿಹಾಸಿಕ ಮೈಲಿಗಲ್ಲು
           mine: ಗಣಿ
+          monument: ಸ್ಮಾರಕ
           railway: ಐತಿಹಾಸಿಕ ರೈಲ್ವೆ
           roman_road: ರೋಮನ್ ರಸ್ತೆ
+          ruins: ಅವಶೇಷಗಳು
           stone: ಕಲ್ಲು
           tomb: ಸಮಾಧಿ
           tower: ಗೋಪುರ
+        information:
+          map: ಭೂಪಟ
+          office: ಪ್ರವಾಸಿ ಕಚೇರಿ
         junction:
           "yes": ಜಂಕ್ಷನ್
         landuse:
           cemetery: ಸ್ಮಶಾನ
           forest: ಅರಣ್ಯ
           grass: ‍ಹುಲ್ಲು
+          industrial: ಕೈಗಾರಿಕಾ ಪ್ರದೇಶ
+          military: ಸೇನಾ ಪ್ರದೇಶ
           mine: ಗಣಿ
           orchard: ತೋಟ
+          railway: ರೈಲ್ವೆ
+          recreation_ground: ಮನರಂಜನಾ ಮೈದಾನ
           reservoir: ಜಲಾಶಯ
         leisure:
           dog_park: ಶ್ವಾನ ಉದ್ಯಾನ
+          fishing: ಮೀನುಗಾರಿಕೆ ಪ್ರದೇಶ
           garden: ತೋಟ
           horse_riding: ಕುದುರೆ ಸವಾರಿ ಕೇಂದ್ರ
           park: ಉದ್ಯಾನ
@@ -878,6 +922,7 @@ kn:
       tab_title: ಲಾಗ್ ಇನ್
       password: ಪ್ರವೇಶಪದ
       login_button: ಲಾಗ್ ಇನ್
+      or: ಅಥವಾ
     destroy:
       title: ಲಾಗ್ ಔಟ್
       logout_button: ಲಾಗ್ ಔಟ್
@@ -957,6 +1002,9 @@ kn:
         school: ಪಾಠಶಾಲೆ
         university: ವಿಶ್ವವಿದ್ಯಾಲಯ
         station: ರೈಲು ನಿಲ್ದಾಣ
+  share_panes:
+    show:
+      image: ಚಿತ್ರ
   traces:
     new:
       help: ಸಹಾಯ
@@ -998,6 +1046,8 @@ kn:
     show:
       edit: ಸಂಪಾದಿಸಿ
   users:
+    new:
+      or: ಅಥವಾ
     show:
       my messages: ನನ್ನ ಸಂದೇಶಗಳು
       edits: ಸಂಪಾದನೆಗಳು
@@ -1012,6 +1062,8 @@ kn:
     show:
       created: 'ಸೃಷ್ಟಿಸಲ್ಪಟ್ಟಿದೆ:'
   notes:
+    index:
+      all: ಎಲ್ಲಾ
     show:
       title: 'ಟಿಪ್ಪಣಿ: %{id}'
       description: ವಿವರ
@@ -1020,6 +1072,7 @@ kn:
       hidden_title: 'ಅಡಗಿಸಿದ ಟಿಪ್ಪಣಿ #%{note_name}'
     new:
       title: ಹೊಸ ಟಿಪ್ಪಣಿ
+      anonymous_warning_log_in: ಲಾಗ್ ಇನ್
     notes_paging_nav:
       showing_page: ಪುಟ %{page}
   javascripts:

@@ -169,6 +169,8 @@ ml:
         pass_crypt: രഹസ്യവാക്ക്
         pass_crypt_confirmation: രഹസ്യവാക്ക് സ്ഥിരീകരിക്കുക
     help:
+      acl:
+        address: ഒരു ഐ.പി. വിലാസം അല്ലെങ്കിൽ സി.ഐ.ഡി.ആർ. നെറ്റ്‌വർക്ക്, ഉദാ. 192.0.2.0/24
       doorkeeper/application:
         redirect_uri: ഒരു യു.ആർ.ഐ.-ക്ക് ഒരു വരി ഉപയോഗിക്കുക
       trace:
@@ -212,6 +214,9 @@ ml:
         other: '%{count} വർഷങ്ങൾ  മുൻപ്'
     distance_in_words_in:
       half_a_minute: അര മിനിറ്റിനുള്ളിൽ
+      x_minutes:
+        one: '%{count} മിനിറ്റുനുള്ളിൽ'
+        other: '%{count} മിനിറ്റുകൾക്കുള്ളിൽ'
       x_days:
         one: '%{count} ദിവസത്തിനുള്ളിൽ'
         other: '%{count} ദിവസങ്ങൾക്കുള്ളിൽ'
@@ -243,8 +248,12 @@ ml:
       comment:
         opened_at_html: '%{when} സൃഷ്ടിച്ചു'
         commented_at_html: അപ്‌ഡേറ്റുചെയ്‌തു %{when}
+        closed_at_html: പരിഹരിച്ചു %{when}
+        reopened_at_html: വീണ്ടും സജീവമാക്കി %{when}
       rss:
         title: ഓപ്പൺസ്ട്രീറ്റ്‌മാപ്പ് കുറിപ്പുകൾ
+        opened: പുതിയ കുറിപ്പ് (%{place}-ന് സമീപം)
+        commented: പുതിയ കമന്റ് (%{place}-ന് സമീപം)
       entry:
         comment: അഭിപ്രായം
         full: പൂർണ്ണമായ കുറിപ്പ്
@@ -261,6 +270,7 @@ ml:
         consider_pd: പബ്ലിക് ഡൊമെയ്ൻ പരിഗണിക്കുക
       terms_of_use:
         heading: ഉപയോഗനിബന്ധനകൾ
+        agreed: നിങ്ങൾ %{date}-ൽ ഉപയോഗനിബന്ധനകൾ അംഗീകരിച്ചു.
         not_agreed: നിങ്ങൾ ഇതുവരെ ഉപയോഗനിബന്ധനകൾ അംഗീകരിച്ചിട്ടില്ല.
         review: നിബന്ധനകൾ അവലോകനം ചെയ്യുക
         review_and_accept: നിബന്ധനകൾ അവലോകനം ചെയ്ത് അംഗീകരിക്കുക
@@ -269,6 +279,11 @@ ml:
     go_public:
       heading: പൊതു തിരുത്തൽ
       find_out_why: എന്തുകൊണ്ടെന്ന് കണ്ടെത്തുക
+      email_not_revealed: |-
+        നിങ്ങൾ പബ്ലിക് ആകുമ്പോഴും നിങ്ങളുടെ
+        ഇമെയിൽ വിലാസം വെളിപ്പെടുത്തുകയില്ല.
+      not_reversible: ഈ പ്രവർത്തനം പഴയപടിയാക്കാൻ കഴിയില്ല, എല്ലാ പുതിയ ഉപയോക്താക്കളും
+        ഇപ്പോൾ സ്വതവേ പബ്ലിക് ആണ്.
       make_edits_public_button: എൻ്റെ എല്ലാ തിരുത്തലുകളും പരസ്യമാക്കുക
     update:
       success: ഉപയോക്തൃ വിവരങ്ങൾ വിജയകരമായി അപ്ഡേറ്റ് ചെയ്തു.
@@ -305,6 +320,8 @@ ml:
           france: ഫ്രാൻസ്
           italy: ഇറ്റലി
           rest_of_world: മറ്റ് ലോകഭാഗങ്ങൾ
+      update:
+        terms accepted: പുതിയ സംഭാവക നിബന്ധനകൾ അംഗീകരിച്ചതിന് നന്ദി!
       terms_declined_flash:
         terms_declined_link: ഈ വിക്കി താൾ
     pd_declarations:
