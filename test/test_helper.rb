@@ -447,5 +447,21 @@ module ActiveSupport
     def read_fixture_file(relpath)
       Rails.root.join("test", "fixtures", relpath).read
     end
+
+    def trigger_changeset_comment_notification(changeset_author: nil, commenter: nil, comment_attrs: {})
+      changeset_author ||= create(:user)
+      commenter ||= create(:user)
+      changeset = create(:changeset, :user => changeset_author)
+      create(:changeset_subscription, :changeset => changeset, :subscriber => changeset_author)
+
+      comment = create(:changeset_comment, :changeset => changeset, :author => commenter, **comment_attrs)
+      create(:changeset_subscription, :changeset => changeset, :subscriber => commenter)
+      perform_enqueued_jobs do
+        Nominatim.stub :describe_location, nil do
+          ChangesetCommentNotifier.with(:record => comment).deliver
+        end
+      end
+      comment
+    end
   end
 end
