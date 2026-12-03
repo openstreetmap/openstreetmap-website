@@ -14,10 +14,10 @@ export default function (map) {
     $(this).hide();
     div.find(".loader").prop("hidden", false);
 
-    fetchReplace(this, div);
+    fetchReplace(this, div, true);
   }
 
-  function fetchReplace({ href }, $target) {
+  function fetchReplace({ href }, $target, focusNewResults = false) {
     return fetch(href, {
       method: "POST",
       body: new URLSearchParams(OSM.csrf)
@@ -37,6 +37,11 @@ export default function (map) {
           const rowOffset = (offset + i) * sources.length;
           showSearchResult($(item), rowOffset + sourceIndex);
         });
+        if (focusNewResults) {
+          // The focused "More results" link was replaced, so continue at the first new result.
+          const $firstNewResult = source.find(".results-list > li").eq(offset).find("a.set_position").first();
+          $firstNewResult.trigger("focus");
+        }
       });
   }
 

@@ -85,6 +85,36 @@ class SearchTest < ApplicationSystemTestCase
     assert_equal 2, colors.first.uniq.size
   end
 
+  test "keyboard focus moves to the first result after loading more results" do
+    first_page = <<~XML
+      <?xml version="1.0" encoding="UTF-8"?>
+      <searchresults exclude_place_ids="1">
+        <place place_id="1" osm_type="node" osm_id="111" boundingbox="51,52,-1,0" lat="51.5" lon="-0.5" display_name="First result" class="place" type="town"/>
+      </searchresults>
+    XML
+    second_page = <<~XML
+      <?xml version="1.0" encoding="UTF-8"?>
+      <searchresults>
+        <place place_id="2" osm_type="node" osm_id="222" boundingbox="51,52,-1,0" lat="51.5" lon="-0.5" display_name="Second result" class="place" type="town"/>
+      </searchresults>
+    XML
+    stub_request(:get, %r{^https://nominatim\.openstreetmap\.org/search\?}).to_return do |request|
+      body = request.uri.query.include?("exclude_place_ids=1") ? second_page : first_page
+      { :status => 200, :body => body }
+    end
+
+    visit search_path(:query => "London")
+
+    within_sidebar do
+      assert_link "More results"
+    end
+
+    find_link("More results").send_keys(:enter)
+
+    assert_selector ".results-list > li", :count => 2
+    assert_equal "Second result", page.evaluate_script("document.activeElement.textContent.trim()")
+  end
+
   test "query search link sets search input value" do
     visit search_path(:query => "2.341, 7.896")
 
