@@ -1,0 +1,39 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 4,
+      "fingerprint": "07ffe72022bead2044b7039a5fea2ff458c71f020161fa2d63b74a1e30844a86",
+      "check_name": "LinkToHref",
+      "message": "Potentially unsafe model attribute in `link_to` href",
+      "file": "app/views/site/communities.html.erb",
+      "line": 14,
+      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
+      "code": "link_to(t(\"osm_community_index.communities.#{(Unresolved Model).new.id}.name\"), (Unresolved Model).new.url)",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "SiteController",
+          "method": "communities",
+          "line": 129,
+          "file": "app/controllers/site_controller.rb",
+          "rendered": {
+            "name": "site/communities",
+            "file": "app/views/site/communities.html.erb"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "site/communities"
+      },
+      "user_input": "(Unresolved Model).new.url",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": ""
+    }
+  ],
+  "brakeman_version": "8.1.1"
+}
