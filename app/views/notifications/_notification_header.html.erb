@@ -1,6 +1,12 @@
-<%# locals: (title:, uri: nil, timestamp:, missing_record: false) %>
+<%# locals: (title:, uri: nil, timestamp:, missing_record: false, read:) %>
 
 <header class="<%= class_names("row", "align-items-center", "text-secondary" => missing_record) %>">
-  <h2 class="col-8 h6"><%= link_to_if(uri, title, uri) %></h2>
+  <h2 class="col-8 h6">
+    <% if !read %>
+      <i class="bi bi-envelope" aria-hidden="true"></i>
+    <% end %>
+    <span class="visually-hidden"><%= t (read ? "notifications.index.read" : "notifications.index.unread") %></span>
+    <%= link_to_if(uri, title, uri) %>
+  </h2>
   <p class="col-4 text-end"><%= friendly_date_ago(timestamp) %></p>
 </header>
