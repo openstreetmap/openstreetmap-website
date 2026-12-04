@@ -7,7 +7,7 @@
     </div>
     <% short_link_origin = "#{Settings.server_protocol}://#{Settings.server_url.sub(/\Awww\.openstreetmap\.org/i, 'osm.org')}" %>
     <div class="btn-group btn-group-sm mb-2 nav nav-pills" id="nav-tab" role="tablist">
-      <a class="btn btn-primary flex-grow-0 active" id="long_link" href="/" data-bs-toggle="tab" data-bs-target="#nav-long-link" type="button" role="tab" aria-controls="nav-long-link" aria-selected="true"><%= t ".long_link" %></a>
+      <%= link_to t(".long_link"), root_path, :class => "btn btn-primary flex-grow-0 active", :id => "long_link", :type => "button", :role => "tab", :data => { :bs_toggle => "tab", :bs_target => "#nav-long-link" }, :aria => { :controls => "nav-long-link", :selected => true } %>
       <%= link_to t(".short_link"), short_link_origin, :class => "btn btn-primary flex-grow-0", :id => "short_link", :type => "button", :role => "tab", :data => { :bs_toggle => "tab", :bs_target => "#nav-short-link" }, :aria => { :controls => "nav-short-link", :selected => false } %>
       <span class="btn-group btn-group-sm" tabindex="0" data-bs-title="<%= t ".embed_html_disabled" %>" data-bs-toggle="tooltip">
         <%= link_to t(".embed"), export_embed_path, :class => "btn btn-primary", :id => "embed_link", :type => "button", :role => "tab", :data => { :bs_toggle => "tab", :bs_target => "#nav-embed" }, :aria => { :controls => "nav-embed", :selected => false } %>
