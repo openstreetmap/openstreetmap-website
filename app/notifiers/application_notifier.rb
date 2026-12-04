@@ -9,6 +9,7 @@ class ApplicationNotifier < Noticed::Event
 
   def self.web_notification_types
     %w[
+      ChangesetCommentMentionNotifier::Notification
       ChangesetCommentNotifier::Notification
       DiaryCommentNotifier::Notification
       GpxImportFailureNotifier::Notification
