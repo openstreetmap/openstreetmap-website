@@ -9,6 +9,10 @@ class RichTextTest < ActiveSupport::TestCase
     RichText.reset_state
   end
 
+  def teardown
+    RichText.reset_state
+  end
+
   def test_html_to_html
     r = RichText.new("html", "foo http://example.com/ bar")
     assert_html r do
