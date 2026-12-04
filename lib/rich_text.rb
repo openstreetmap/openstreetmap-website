@@ -140,7 +140,7 @@ module RichText
       # Does the text look like it contains a key=* or key=value pattern?
       wiki_safe_key_chars = "\\w[\\wÀ-ʯ,.:-]*\\w"
       wiki_safe_value_chars = "[\\p{Word},.:;+%/-]*\\p{Word}"
-      tag_pattern = /(?<=^|#{URL_UNSAFE_CHARS})\b(#{wiki_safe_key_chars}) ?= ?(\*|#{wiki_safe_value_chars})/
+      tag_pattern = /(?<=^|#{URL_UNSAFE_CHARS})\b(#{wiki_safe_key_chars}) ?= ?((\*|\.{3})|#{wiki_safe_value_chars})/
 
       match = text.match?(tag_pattern)
 
@@ -150,14 +150,15 @@ module RichText
       text.gsub(tag_pattern) do
         key = Regexp.last_match(1)
         value = Regexp.last_match(2)
+        value_placeholder = Regexp.last_match(3)
 
         key_link = TagParser.parse_key(key).then do |hash|
           @link_map[hash[:url]] = hash[:text] if hash[:url]
           hash[:url] || hash[:text]
         end
 
-        value_link = ["*"]
-        unless value == "*"
+        value_link = [value_placeholder]
+        unless value == value_placeholder
           value_link = TagParser.parse_value(key, value).filter_map do |hash|
             next if hash[:widget]
 

@@ -484,6 +484,11 @@ class RichTextTest < ActiveSupport::TestCase
       assert_dom "a", :count => 1
       assert_dom "a[href*='Key:boundary']", :text => "boundary"
     end
+    r = RichText.new("text", "foo boundary=... bar")
+    assert_html r do
+      assert_dom "a", :count => 1
+      assert_dom "a[href*='Key:boundary']", :text => "boundary"
+    end
   end
 
   def test_text_to_html_linkify_trims_punctuation
