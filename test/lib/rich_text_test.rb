@@ -552,6 +552,14 @@ class RichTextTest < ActiveSupport::TestCase
       assert_dom "a[href*='Key:waterway']", :text => "waterway"
       assert_dom "a[href*='Tag:waterway=river']", :text => "river"
     end
+    r = RichText.new("text", "I'd only tag 'highway=crossing +crossing=marked' here.")
+    assert_html r do
+      assert_dom "a", :count => 4
+      assert_dom "a[href*='Key:highway']", :text => "highway"
+      assert_dom "a[href*='Tag:highway=crossing']", :text => "crossing"
+      assert_dom "a[href*='Key:crossing']", :text => "crossing"
+      assert_dom "a[href*='Tag:crossing=marked']", :text => "marked"
+    end
   end
 
   def test_text_to_html_linkify_recognizes_non_standard_wiki_pages
