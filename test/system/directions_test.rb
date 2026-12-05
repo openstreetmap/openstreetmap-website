@@ -7,38 +7,56 @@ class DirectionsSystemTest < ApplicationSystemTestCase
     visit directions_path
     stub_straight_routing(:finish_instruction => "Arrive at ${points[1].lat}, ${points[1].lng}")
     stub_entrance_search([
+                           { :type => "main", :lat => "61.5", :lon => "31", :extratags => { :ref => "Office", :access => "private" } },
                            { :type => "yes", :lat => "61.1", :lon => "31", :extratags => { :ref => "West" } },
                            { :type => "main", :lat => "61.2", :lon => "31", :extratags => { :name => "North" } },
-                           { :type => "main", :lat => "61.3", :lon => "31", :extratags => { :access => "private" } }
+                           { :type => "service", :lat => "61.3", :lon => "31", :extratags => { :name => "Staff", :access => "private" } }
                          ])
 
     fill_in "route_from", :with => "60 30"
     fill_in("route_to", :with => "Museum").send_keys :tab
-    assert_select "Destination entrance", :options => ["Entrance (West)", "Main entrance (North)"], :selected => "Main entrance (North)"
+    assert_select "Entrance at destination", :selected => "Main entrance (North)"
+    within find(:select, "Entrance at destination") do
+      assert_selector "optgroup:first-child[label='Public entrances'] option", :count => 2, :visible => :all
+      assert_selector "optgroup:last-child[label='Other mapped entrances'] option", :text => "Office", :visible => :all
+      assert_selector "optgroup:last-child[label='Other mapped entrances'] option", :text => "Staff", :visible => :all
+    end
     assert_text "Arrive at 61.2, 31"
 
-    select "Entrance (West)", :from => "Destination entrance"
+    select "Entrance (West)", :from => "Entrance at destination"
     assert_text "Arrive at 61.1, 31"
     assert_field "route_to", :with => "Museum"
 
+    select "Entrance (Staff) — entrance=service, access=private", :from => "Entrance at destination"
+    assert_text "Arrive at 61.3, 31"
+
     fill_in("route_to", :with => "62 32").send_keys :tab
     assert_text "Arrive at 62, 32"
-    assert_no_select "Destination entrance"
+    assert_no_select "Entrance at destination"
   end
 
-  test "routes directly to the only eligible entrance or to the place when there are none" do
+  test "defaults to a single public entrance or the place when there are no public entrances" do
     visit directions_path
     stub_straight_routing(:finish_instruction => "Arrive at ${points[1].lat}, ${points[1].lng}")
     stub_entrance_search([{ :type => "yes", :lat => "61.1", :lon => "31" }])
     fill_in "route_from", :with => "60 30"
     fill_in("route_to", :with => "Museum").send_keys :tab
     assert_text "Arrive at 61.1, 31"
-    assert_no_select "Destination entrance"
+    assert_no_select "Entrance at destination"
+
+    stub_entrance_search([{ :type => "emergency", :lat => "61.4", :lon => "31", :extratags => { :ref => "East" } }])
+    fill_in("route_to", :with => "Theatre").send_keys :tab
+    assert_select "Entrance at destination", :selected => "Place location"
+    assert_text "Arrive at 61, 31"
+    select "Entrance (East) — entrance=emergency", :from => "Entrance at destination"
+    assert_text "Arrive at 61.4, 31"
+    select "Place location", :from => "Entrance at destination"
+    assert_text "Arrive at 61, 31"
 
     stub_entrance_search(nil)
     fill_in("route_to", :with => "Another museum").send_keys :tab
     assert_text "Arrive at 61, 31"
-    assert_no_select "Destination entrance"
+    assert_no_select "Entrance at destination"
   end
 
   test "updates route output on mode change" do
@@ -161,14 +179,17 @@ class DirectionsSystemTest < ApplicationSystemTestCase
   end
 
   def stub_routing(callback_code)
-    assert_selector ".routing_modes input:checked", :visible => :all
-    execute_script <<~SCRIPT
-      for (const engine of OSM.directionsEngines) {
-        engine.getRoute = function(points, signal) {
-          #{callback_code}
-        };
-      }
-    SCRIPT
+    page.evaluate_async_script(<<~JS)
+      const done = arguments[arguments.length - 1];
+      $(() => {
+        for (const engine of OSM.directionsEngines) {
+          engine.getRoute = function(points, signal) {
+            #{callback_code}
+          };
+        }
+        done();
+      });
+    JS
   end
 
   def stub_disable_reverse_geocoding

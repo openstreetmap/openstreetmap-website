@@ -1,7 +1,7 @@
 /* exported Endpoint */
 function Endpoint(map, input, marker, dragCallback, changeCallback) {
   const endpoint = {};
-  const picker = input.next("select");
+  const entrancePicker = input.next("select");
   let entrances = [];
 
   endpoint.marker = L.marker([0, 0], {
@@ -15,7 +15,7 @@ function Endpoint(map, input, marker, dragCallback, changeCallback) {
     endpoint.marker.on("dragend", markerDragListener);
     input.on("keydown", inputKeydownListener);
     input.on("change", inputChangeListener);
-    picker.on("change", entranceChangeListener);
+    entrancePicker.on("change", entranceChangeListener);
   };
 
   endpoint.disableListeners = function () {
@@ -23,18 +23,18 @@ function Endpoint(map, input, marker, dragCallback, changeCallback) {
     endpoint.marker.off("dragend", markerDragListener);
     input.off("keydown", inputKeydownListener);
     input.off("change", inputChangeListener);
-    picker.off("change", entranceChangeListener);
+    entrancePicker.off("change", entranceChangeListener);
   };
 
   function entranceChangeListener(e) {
-    picker.val(e.target.value);
+    entrancePicker.val(e.target.value);
     setLatLng(L.latLng(entrances[e.target.value]));
     changeCallback();
   }
 
   function clearEntrances() {
     entrances = [];
-    picker.empty().prop("hidden", true);
+    entrancePicker.empty().prop("hidden", true);
   }
 
   function markerDragListener(e) {
@@ -118,21 +118,39 @@ function Endpoint(map, input, marker, dragCallback, changeCallback) {
   };
 
   function setGeocodedLocation(place) {
-    entrances = (place.entrances || []).filter(e =>
-      ["main", "yes"].includes(e.type) &&
-      ["yes", "public", "permissive", "customers", "designated"].includes(e.extratags?.access || "yes")
-    );
-    const preferred = entrances.find(e => e.type === "main") || entrances[0];
-    setLatLng(L.latLng(preferred || place));
+    const publicEntrances = [], otherEntrances = [];
+    for (const entrance of place.entrances || []) {
+      const isPublic = ["main", "yes"].includes(entrance.type) &&
+        ["yes", "public", "permissive", "designated"].includes(entrance.extratags?.access || "yes");
+      (isPublic ? publicEntrances : otherEntrances).push(entrance);
+    }
 
-    if (entrances.length < 2) return;
+    const preferred = publicEntrances.find(e => e.type === "main") || publicEntrances[0] || place;
+    setLatLng(L.latLng(preferred));
+    if (!otherEntrances.length && publicEntrances.length < 2) return;
 
-    entrances.forEach((entrance, index) => {
-      const label = entrance.extratags?.name || entrance.extratags?.ref || `${entrance.lat}, ${entrance.lon}`;
-      const key = entrance.type === "main" ? "main_entrance" : "entrance";
-      picker.append(new Option(OSM.i18n.t("javascripts.directions." + key, { label }), index));
-    });
-    picker.val(String(entrances.indexOf(preferred))).prop("hidden", false);
+    // With only special-purpose or restricted doors, keep the place as the default.
+    entrances = preferred === place ? [place] : [];
+    if (preferred === place) entrancePicker.append(new Option(OSM.i18n.t("javascripts.directions.place_location"), 0));
+
+    for (const [group, items] of [["public_entrances", publicEntrances], ["other_entrances", otherEntrances]]) {
+      if (!items.length) continue;
+      const options = $("<optgroup>").attr("label", OSM.i18n.t("javascripts.directions." + group));
+      for (const entrance of items) {
+        const label = entrance.extratags?.name || entrance.extratags?.ref || `${entrance.lat}, ${entrance.lon}`;
+        const key = entrance.type === "main" ? "main_entrance" : "entrance";
+        let text = OSM.i18n.t("javascripts.directions." + key, { label });
+        if (items === otherEntrances) {
+          const tags = [`entrance=${entrance.type}`];
+          if (entrance.extratags?.access) tags.push(`access=${entrance.extratags.access}`);
+          text += ` — ${tags.join(", ")}`;
+        }
+        options.append(new Option(text, entrances.length));
+        entrances.push(entrance);
+      }
+      entrancePicker.append(options);
+    }
+    entrancePicker.val(String(entrances.indexOf(preferred))).prop("hidden", false);
   }
 
   function getGeocode() {
