@@ -1,6 +1,8 @@
 /* exported Endpoint */
 function Endpoint(map, input, marker, dragCallback, changeCallback) {
   const endpoint = {};
+  const entrancePicker = input.next("select");
+  let entrances = [];
 
   endpoint.marker = L.marker([0, 0], {
     icon: OSM.getMarker(marker),
@@ -13,6 +15,7 @@ function Endpoint(map, input, marker, dragCallback, changeCallback) {
     endpoint.marker.on("dragend", markerDragListener);
     input.on("keydown", inputKeydownListener);
     input.on("change", inputChangeListener);
+    entrancePicker.on("change", entranceChangeListener);
   };
 
   endpoint.disableListeners = function () {
@@ -20,7 +23,19 @@ function Endpoint(map, input, marker, dragCallback, changeCallback) {
     endpoint.marker.off("dragend", markerDragListener);
     input.off("keydown", inputKeydownListener);
     input.off("change", inputChangeListener);
+    entrancePicker.off("change", entranceChangeListener);
   };
+
+  function entranceChangeListener(e) {
+    entrancePicker.val(e.target.value);
+    setLatLng(L.latLng(entrances[e.target.value]));
+    changeCallback();
+  }
+
+  function clearEntrances() {
+    entrances = [];
+    entrancePicker.empty().prop("hidden", true);
+  }
 
   function markerDragListener(e) {
     const { lat, lng } = OSM.cropLocation(e.target.getLatLng(), map.getZoom());
@@ -29,6 +44,7 @@ function Endpoint(map, input, marker, dragCallback, changeCallback) {
     if (endpoint.geocodeRequest) endpoint.geocodeRequest.abort();
     delete endpoint.geocodeRequest;
 
+    clearEntrances();
     setLatLng(latlng);
     setInputValueFromLatLng(latlng);
     endpoint.value = input.val();
@@ -50,6 +66,7 @@ function Endpoint(map, input, marker, dragCallback, changeCallback) {
     if (endpoint.geocodeRequest) endpoint.geocodeRequest.abort();
     delete endpoint.geocodeRequest;
     input.removeClass("is-invalid");
+    clearEntrances();
 
     const coordinatesMatch = value.match(/^\s*([+-]?\d+(?:\.\d*)?)(?:\s+|\s*[/,]\s*)([+-]?\d+(?:\.\d*)?)\s*$/);
     const latlng = coordinatesMatch && L.latLng(coordinatesMatch[1], coordinatesMatch[2]);
@@ -84,6 +101,7 @@ function Endpoint(map, input, marker, dragCallback, changeCallback) {
   endpoint.clearValue = function () {
     if (endpoint.geocodeRequest) endpoint.geocodeRequest.abort();
     delete endpoint.geocodeRequest;
+    clearEntrances();
     removeLatLng();
     delete endpoint.value;
     input.val("");
@@ -99,15 +117,41 @@ function Endpoint(map, input, marker, dragCallback, changeCallback) {
     if (g1) endpoint.cachedReverseGeocode = g1;
   };
 
-  function findPreferredEntrance(entrances, types) {
-    if (!entrances) return null;
-
-    for (const t of types) {
-      const matchId = entrances.find(e => e.type === t);
-      if (matchId) return matchId;
+  function setGeocodedLocation(place) {
+    const publicEntrances = [],
+          otherEntrances = [];
+    for (const entrance of place.entrances || []) {
+      const isPublic = ["main", "yes"].includes(entrance.type) &&
+        ["yes", "public", "permissive", "designated"].includes(entrance.extratags?.access || "yes");
+      (isPublic ? publicEntrances : otherEntrances).push(entrance);
     }
 
-    return null;
+    const preferred = publicEntrances.find(e => e.type === "main") || publicEntrances[0] || place;
+    setLatLng(L.latLng(preferred));
+    if (!otherEntrances.length && publicEntrances.length < 2) return;
+
+    // With only special-purpose or restricted doors, keep the place as the default.
+    entrances = preferred === place ? [place] : [];
+    if (preferred === place) entrancePicker.append(new Option(OSM.i18n.t("javascripts.directions.place_location"), 0));
+
+    for (const [group, items] of [["public_entrances", publicEntrances], ["other_entrances", otherEntrances]]) {
+      if (!items.length) continue;
+      const options = $("<optgroup>").attr("label", OSM.i18n.t("javascripts.directions." + group));
+      for (const entrance of items) {
+        const label = entrance.extratags?.name || entrance.extratags?.ref || `${entrance.lat}, ${entrance.lon}`;
+        const key = entrance.type === "main" ? "main_entrance" : "entrance";
+        let text = OSM.i18n.t("javascripts.directions." + key, { label });
+        if (items === otherEntrances) {
+          const tags = [`entrance=${entrance.type}`];
+          if (entrance.extratags?.access) tags.push(`access=${entrance.extratags.access}`);
+          text += ` — ${tags.join(", ")}`;
+        }
+        options.append(new Option(text, entrances.length));
+        entrances.push(entrance);
+      }
+      entrancePicker.append(options);
+    }
+    entrancePicker.val(String(entrances.indexOf(preferred))).prop("hidden", false);
   }
 
   function getGeocode() {
@@ -129,7 +173,7 @@ function Endpoint(map, input, marker, dragCallback, changeCallback) {
         return;
       }
 
-      setLatLng(L.latLng(findPreferredEntrance(json[0].entrances, ["main", "yes"]) || json[0]));
+      setGeocodedLocation(json[0]);
 
       endpoint.value = json[0].display_name;
       input.val(json[0].display_name);
