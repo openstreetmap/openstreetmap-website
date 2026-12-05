@@ -16,7 +16,7 @@ class DirectionsSystemTest < ApplicationSystemTestCase
     fill_in "route_from", :with => "60 30"
     fill_in("route_to", :with => "Museum").send_keys :tab
     assert_select "Entrance at destination", :selected => "Main entrance (North)"
-    within find(:select, "Entrance at destination") do
+    within :select, "Entrance at destination" do
       assert_selector "optgroup:first-child[label='Public entrances'] option", :count => 2, :visible => :all
       assert_selector "optgroup:last-child[label='Other mapped entrances'] option", :text => "Office", :visible => :all
       assert_selector "optgroup:last-child[label='Other mapped entrances'] option", :text => "Staff", :visible => :all

@@ -118,7 +118,8 @@ function Endpoint(map, input, marker, dragCallback, changeCallback) {
   };
 
   function setGeocodedLocation(place) {
-    const publicEntrances = [], otherEntrances = [];
+    const publicEntrances = [],
+          otherEntrances = [];
     for (const entrance of place.entrances || []) {
       const isPublic = ["main", "yes"].includes(entrance.type) &&
         ["yes", "public", "permissive", "designated"].includes(entrance.extratags?.access || "yes");
