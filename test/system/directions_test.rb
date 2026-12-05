@@ -5,6 +5,7 @@ require "application_system_test_case"
 class DirectionsSystemTest < ApplicationSystemTestCase
   test "routes to a different mapped entrance" do
     visit directions_path
+    fill_in "route_from", :with => "60 30"
     stub_straight_routing(:finish_instruction => "Arrive at ${points[1].lat}, ${points[1].lng}")
     stub_entrance_search([
                            { :type => "main", :lat => "61.5", :lon => "31", :extratags => { :ref => "Office", :access => "private" } },
@@ -13,7 +14,6 @@ class DirectionsSystemTest < ApplicationSystemTestCase
                            { :type => "service", :lat => "61.3", :lon => "31", :extratags => { :name => "Staff", :access => "private" } }
                          ])
 
-    fill_in "route_from", :with => "60 30"
     fill_in("route_to", :with => "Museum").send_keys :tab
     assert_select "Entrance at destination", :selected => "Main entrance (North)"
     within :select, "Entrance at destination" do
@@ -37,9 +37,9 @@ class DirectionsSystemTest < ApplicationSystemTestCase
 
   test "defaults to a single public entrance or the place when there are no public entrances" do
     visit directions_path
+    fill_in "route_from", :with => "60 30"
     stub_straight_routing(:finish_instruction => "Arrive at ${points[1].lat}, ${points[1].lng}")
     stub_entrance_search([{ :type => "yes", :lat => "61.1", :lon => "31" }])
-    fill_in "route_from", :with => "60 30"
     fill_in("route_to", :with => "Museum").send_keys :tab
     assert_text "Arrive at 61.1, 31"
     assert_no_select "Entrance at destination"
@@ -179,17 +179,13 @@ class DirectionsSystemTest < ApplicationSystemTestCase
   end
 
   def stub_routing(callback_code)
-    page.evaluate_async_script(<<~JS)
-      const done = arguments[arguments.length - 1];
-      $(() => {
-        for (const engine of OSM.directionsEngines) {
-          engine.getRoute = function(points, signal) {
-            #{callback_code}
-          };
-        }
-        done();
-      });
-    JS
+    execute_script <<~SCRIPT
+      for (const engine of OSM.directionsEngines) {
+        engine.getRoute = function(points, signal) {
+          #{callback_code}
+        };
+      }
+    SCRIPT
   end
 
   def stub_disable_reverse_geocoding
