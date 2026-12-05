@@ -10,8 +10,8 @@
       :timestamp => record.timestamp
     ) %>
 
-<div class="row">
-  <div class="col-1 text-center">
+<div class="d-flex gap-3 flex-column flex-sm-row">
+  <div class="flex-shrink-1 text-center d-none d-sm-block">
     <% if Settings.status != "gpx_offline" %>
       <%= link_to(
             trace_icon(record),
@@ -20,7 +20,7 @@
           ) %>
     <% end %>
   </div>
-  <div class="col-11">
+  <div class="flex-grow-1">
     <%= render "notifications/gpx_details", :details => GpxImportNotificationDetails::Success.new(notification) %>
   </div>
 </div>

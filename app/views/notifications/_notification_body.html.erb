@@ -1,7 +1,7 @@
 <%# locals: (author: nil) %>
 
-<div class="row">
-  <div class="col-1 text-center">
+<div class="d-flex gap-3 flex-column flex-sm-row">
+  <div class="flex-shrink-1 text-center d-none d-sm-block">
     <% if author %>
       <%= link_to(
             user_thumbnail(author, :class => "img-fluid"),
@@ -10,7 +10,7 @@
           ) %>
     <% end %>
   </div>
-  <div class="col-11">
+  <div class="flex-grow-1">
     <%= yield %>
   </div>
 </div>
