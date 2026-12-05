@@ -1,3 +1,7 @@
+<% content_for :head do %>
+  <%= javascript_include_tag "messages" %>
+<% end %>
+
 <% content_for :heading do %>
   <h1><%= @message.title %></h1>
 <% end %>
@@ -11,7 +15,7 @@
     <%= link_to @message.recipient.display_name, @message.recipient %>
   <% end %>
   <span class="ms-auto">
-    <%= l @message.sent_on, :format => :friendly %>
+    <%= tag.time(l(@message.sent_on, :format => :friendly), :datetime => @message.sent_on.iso8601, :data => { :message_local_time => true }) %>
   </span>
 </div>
 
