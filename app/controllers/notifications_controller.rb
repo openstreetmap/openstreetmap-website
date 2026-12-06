@@ -17,4 +17,10 @@ class NotificationsController < ApplicationController
     @notifications = get_page_items(notifications)
     @params = params.permit
   end
+
+  def show
+    notification = current_user.web_notifications.find(params.expect(:id))
+    notification.mark_as_read if notification.unread? && database_status == "online"
+    redirect_to notification.target_path || notifications_path
+  end
 end

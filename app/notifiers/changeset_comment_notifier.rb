@@ -10,4 +10,10 @@ class ChangesetCommentNotifier < ApplicationNotifier
     config.method = "changeset_comment_notification"
     config.if = -> { recipient.notification_preferences.changeset_comment.include?("email") }
   end
+
+  notification_methods do
+    def target_path
+      changeset_path(record.changeset, :anchor => "c#{record.id}") if record
+    end
+  end
 end

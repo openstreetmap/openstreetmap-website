@@ -40,6 +40,19 @@ class GpxImportSuccessNotifierTest < ActiveSupport::TestCase
     assert_empty ActionMailer::Base.deliveries
   end
 
+  def test_target_path
+    trace = build_stubbed(:trace, :user => build_stubbed(:user, :display_name => "Tracer"))
+    notification = build_stubbed(:notification, :record => trace, :notifier_class => GpxImportSuccessNotifier)
+
+    assert_equal "/user/Tracer/traces/#{trace.id}", notification.target_path
+  end
+
+  def test_target_path_deleted_trace
+    notification = build_stubbed(:notification, :record => nil, :notifier_class => GpxImportSuccessNotifier)
+
+    assert_nil notification.target_path
+  end
+
   private
 
   def trigger_notification(trace_author)

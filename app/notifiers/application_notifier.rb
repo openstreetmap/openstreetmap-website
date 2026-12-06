@@ -5,6 +5,11 @@ class ApplicationNotifier < Noticed::Event
     def record_required?
       true
     end
+
+    # Path of the page the notification is about, if there is one
+    def target_path
+      nil
+    end
   end
 
   def self.web_notification_types

@@ -356,7 +356,7 @@ OpenStreetMap::Application.routes.draw do
   get "/preferences", :to => redirect(:path => "/preferences/basic"), :as => nil
   get "/preferences/edit", :to => redirect(:path => "/preferences/basic"), :as => nil
 
-  resources :notifications, :only => [:index]
+  resources :notifications, :only => [:index, :show], :id => /\d+/
   namespace :notifications do
     resource :reads, :only => [:create, :destroy]
   end

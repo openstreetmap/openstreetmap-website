@@ -26,7 +26,8 @@ module Notifications
 
       assert_dom ".web-notification" do
         assert_dom "h2", "GPS trace imported successfully"
-        assert_dom "h2 a[href='#{show_trace_path(trace.user, trace)}']"
+        assert_dom "h2 a[href='#{notification_path(notification)}']"
+        assert_dom "a[href='#{notification_path(notification)}'] img.trace_image"
         assert_dom "time", "less than 1 minute ago"
         assert_dom "dd", "test-trace-file.gpx"
         assert_dom "dd", "Test trace file"

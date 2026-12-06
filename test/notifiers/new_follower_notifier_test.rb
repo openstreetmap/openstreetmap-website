@@ -40,6 +40,12 @@ class NewFollowerNotifierTest < ActiveSupport::TestCase
     assert_empty ActionMailer::Base.deliveries
   end
 
+  def test_target_path
+    notification = build_stubbed(:notification, :record => build_stubbed(:follow), :notifier_class => NewFollowerNotifier)
+
+    assert_nil notification.target_path
+  end
+
   private
 
   def trigger_notification(followee)
