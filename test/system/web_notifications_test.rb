@@ -77,6 +77,7 @@ class WebNotificationsTest < ApplicationSystemTestCase
     notification = changeset_author.web_notifications.first
     sign_in_as(changeset_author)
     visit notifications_path
+    assert_selector ".bg-success-subtle .web-notification", :count => 1
 
     link = find(".web-notification h2 a", :text => "Changeset comment")
     assert_equal notification_path(notification), URI.parse(link[:href]).path
@@ -86,6 +87,7 @@ class WebNotificationsTest < ApplicationSystemTestCase
     page.go_back
     assert_current_path notifications_path
     assert_text "Changeset comment"
+    assert_no_selector ".bg-success-subtle .web-notification"
   end
 
   test "opening a notification marks only that one as read" do

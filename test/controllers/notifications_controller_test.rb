@@ -20,6 +20,7 @@ class NotificationsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_template "index"
+    assert_includes response.headers["Cache-Control"], "no-store"
   end
 
   def test_index_unauthorized

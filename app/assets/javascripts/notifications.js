@@ -15,6 +15,14 @@ $(function () {
     selectPageCheckbox().prop("indeterminate", false);
   });
 
+  // Opening a notification marks it read, so don't show a stale copy
+  // of this list restored from the back/forward cache
+  $(window).on("pageshow", function (evt) {
+    if (evt.originalEvent.persisted) {
+      location.reload();
+    }
+  });
+
   $(document).on("change", individualCheckboxesSelector, function () {
     if (allInPageSelected()) {
       selectPageCheckbox().prop("checked", true);

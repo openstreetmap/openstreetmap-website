@@ -13,6 +13,10 @@ class NotificationsController < ApplicationController
   before_action :check_database_readable
 
   def index
+    # Opening a notification marks it read, so make the browser fetch
+    # this list again when the user comes back to it
+    no_store
+
     notifications = current_user.web_notifications
     @notifications = get_page_items(notifications)
     @params = params.permit
