@@ -4,6 +4,8 @@ $(function () {
   function localizeMessageTimes(root = document) {
     const locale = document.documentElement.lang || "en";
     const formatter = new Intl.DateTimeFormat(locale, {
+      // Explicitly use the browser's local timezone.
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       year: "numeric",
       month: "short",
       day: "numeric",
