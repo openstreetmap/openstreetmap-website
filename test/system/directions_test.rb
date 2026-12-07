@@ -23,10 +23,10 @@ class DirectionsSystemTest < ApplicationSystemTestCase
 
   test "swaps route endpoints on reverse button click" do
     visit directions_path
+    stub_disable_reverse_geocoding
 
     fill_in "route_from", :with => "60 30"
     stub_straight_routing(:start_instruction => "Start popup text")
-    stub_disable_reverse_geocoding
     fill_in("route_to", :with => "61 31").send_keys :enter
 
     click_on :class => "reverse_directions"
@@ -109,28 +109,22 @@ class DirectionsSystemTest < ApplicationSystemTestCase
 
   def stub_routing(callback_code)
     execute_script <<~SCRIPT
-      $(() => {
-        for (const engine of OSM.directionsEngines) {
-          engine.getRoute = function(points, signal) {
-              #{callback_code}
-          };
-        }
-      });
+      for (const engine of OSM.directionsEngines) {
+        engine.getRoute = function(points, signal) {
+          #{callback_code}
+        };
+      }
     SCRIPT
   end
 
   def stub_disable_reverse_geocoding
     execute_script <<~SCRIPT
-      $(() => {
-        const originalFetch = window.fetch;
-        window.fetch = function(input, init) {
-          if (!input?.url?.startsWith(OSM.NOMINATIM_URL)) return originalFetch.apply(this, arguments);
-          return Promise.resolve(new Response(JSON.stringify({}), {
-            status: 200,
-            headers: { "Content-Type": "application/json" }
-          }));
-        };
-      });
+      const originalFetch = window.fetch;
+      window.fetch = function(input, init) {
+        const url = new URL(input.url || input, location.href);
+        if (url.href.startsWith(OSM.NOMINATIM_URL + "reverse?")) return Promise.resolve(Response.json({}));
+        return originalFetch.call(this, input, init);
+      };
     SCRIPT
   end
 end
