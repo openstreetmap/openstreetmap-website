@@ -335,7 +335,7 @@ class ApplicationController < ActionController::Base
         referer = nil
       end
 
-      referer = nil if referer&.path&.first != "/"
+      referer = nil if referer&.path&.first != "/" || referer&.path&.start_with?("//")
     rescue URI::InvalidURIError
       referer = nil
     end
