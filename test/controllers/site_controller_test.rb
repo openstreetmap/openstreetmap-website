@@ -463,6 +463,47 @@ class SiteControllerTest < ActionDispatch::IntegrationTest
     get welcome_path
     assert_response :success
     assert_template "welcome"
+    assert_select "a.btn-primary @href", :text => edit_path
+  end
+
+  # Test welcome page with valid return URLs
+  def test_welcome_valid_oath_return_url
+    session_for(create(:user))
+
+    %w[
+      /test/path
+      http://example.com/test/path
+      http://example.com:80/test/path
+      http://example.com:1234/test/path
+      https://example.com/test/path
+      https://example.com:443/test/path
+      https://example.com:1234/test/path
+    ].each do |url|
+      get welcome_path(:oauth_return_url => url)
+      assert_response :success
+      assert_template "welcome"
+      assert_select "a.btn-primary"
+      assert_select "a.btn-primary @href", :text => "/test/path"
+    end
+  end
+
+  # Test welcome page with invalid return URLs
+  def test_welcome_invalid_oath_return_url
+    session_for(create(:user))
+
+    %w[
+      file:///test/file
+      ftp://example.com/test/path
+      mailto:test@example.com
+      test/path
+      //example.com/test/path
+    ].each do |url|
+      get welcome_path(:oauth_return_url => url)
+      assert_response :success
+      assert_template "welcome"
+      assert_select "a.btn-primary"
+      assert_select "a.btn-primary @href", :text => edit_path
+    end
   end
 
   # Test the fixthemap page
