@@ -484,6 +484,11 @@ class RichTextTest < ActiveSupport::TestCase
       assert_dom "a", :count => 1
       assert_dom "a[href*='Key:boundary']", :text => "boundary"
     end
+    r = RichText.new("text", "foo boundary=... bar")
+    assert_html r do
+      assert_dom "a", :count => 1
+      assert_dom "a[href*='Key:boundary']", :text => "boundary"
+    end
   end
 
   def test_text_to_html_linkify_trims_punctuation
@@ -551,6 +556,14 @@ class RichTextTest < ActiveSupport::TestCase
       assert_dom "a", :count => 2
       assert_dom "a[href*='Key:waterway']", :text => "waterway"
       assert_dom "a[href*='Tag:waterway=river']", :text => "river"
+    end
+    r = RichText.new("text", "I'd only tag 'highway=crossing +crossing=marked' here.")
+    assert_html r do
+      assert_dom "a", :count => 4
+      assert_dom "a[href*='Key:highway']", :text => "highway"
+      assert_dom "a[href*='Tag:highway=crossing']", :text => "crossing"
+      assert_dom "a[href*='Key:crossing']", :text => "crossing"
+      assert_dom "a[href*='Tag:crossing=marked']", :text => "marked"
     end
   end
 
