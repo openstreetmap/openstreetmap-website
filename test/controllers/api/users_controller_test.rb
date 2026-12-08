@@ -425,90 +425,122 @@ module Api
       assert_select "user[id='#{user.id}']", :count => 1 do
         assert_select "description", :count => 1, :text => user.description
         assert_select "company", :count => 1, :text => user.company if user.company
-
-        if user.social_links.present?
-          assert_select "social-links link", :count => user.social_links.count do
-            user.social_links.each do |link|
-              details = link.parsed
-              assert_select "link[platform='#{details[:platform]}']", :count => 1, :text => details[:url]
-            end
-          end
-        else
-          assert_select "social-links link", :count => 0
-        end
-
-        assert_select "contributor-terms", :count => 1 do
-          if user.terms_agreed.present?
-            assert_select "[agreed='true']", :count => 1
-          else
-            assert_select "[agreed='false']", :count => 1
-          end
-
-          if include_private
-            assert_select "[pd='false']", :count => 1
-          else
-            assert_select "[pd]", :count => 0
-          end
-        end
-
+        check_xml_details_social_links(user)
+        check_xml_details_contributor_terms(user, include_private)
         assert_select "img", :count => 0
+        check_xml_details_roles
+        check_xml_details_changesets
+        check_xml_details_traces
+        check_xml_details_blocks
+        check_xml_details_home(user, include_private)
+        check_xml_details_languages(user, include_private)
+        check_xml_details_messages(user, include_private)
+        check_xml_details_email(user, include_email)
+      end
+    end
 
-        assert_select "roles", :count => 1 do
-          assert_select "role", :count => 0
-        end
-
-        assert_select "changesets", :count => 1 do
-          assert_select "[count='0']", :count => 1
-        end
-
-        assert_select "traces", :count => 1 do
-          assert_select "[count='0']", :count => 1
-        end
-
-        assert_select "blocks", :count => 1 do
-          assert_select "received", :count => 1 do
-            assert_select "[count='0'][active='0']", :count => 1
+    def check_xml_details_social_links(user)
+      if user.social_links.present?
+        assert_select "social-links link", :count => user.social_links.count do
+          user.social_links.each do |link|
+            details = link.parsed
+            assert_select "link[platform='#{details[:platform]}']", :count => 1, :text => details[:url]
           end
-
-          assert_select "issued", :count => 0
         end
+      else
+        assert_select "social-links link", :count => 0
+      end
+    end
 
-        if include_private && user.home_lat.present? && user.home_lon.present?
-          assert_select "home", :count => 1 do
-            assert_select "[lat='12.1'][lon='23.4'][zoom='3']", :count => 1
-          end
+    def check_xml_details_contributor_terms(user, include_private)
+      assert_select "contributor-terms", :count => 1 do
+        if user.terms_agreed.present?
+          assert_select "[agreed='true']", :count => 1
         else
-          assert_select "home", :count => 0
+          assert_select "[agreed='false']", :count => 1
         end
 
         if include_private
-          assert_select "languages", :count => 1 do
-            assert_select "lang", :count => user.languages.count
-
-            user.languages.each do |language|
-              assert_select "lang", :count => 1, :text => language
-            end
-          end
-
-          assert_select "messages", :count => 1 do
-            assert_select "received", :count => 1 do
-              assert_select "[count='#{user.messages.count}'][unread='0']", :count => 1
-            end
-
-            assert_select "sent", :count => 1 do
-              assert_select "[count='#{user.sent_messages.count}']", :count => 1
-            end
-          end
+          assert_select "[pd='false']", :count => 1
         else
-          assert_select "languages", :count => 0
-          assert_select "messages", :count => 0
+          assert_select "[pd]", :count => 0
+        end
+      end
+    end
+
+    def check_xml_details_roles
+      assert_select "roles", :count => 1 do
+        assert_select "role", :count => 0
+      end
+    end
+
+    def check_xml_details_changesets
+      assert_select "changesets", :count => 1 do
+        assert_select "[count='0']", :count => 1
+      end
+    end
+
+    def check_xml_details_traces
+      assert_select "traces", :count => 1 do
+        assert_select "[count='0']", :count => 1
+      end
+    end
+
+    def check_xml_details_blocks
+      assert_select "blocks", :count => 1 do
+        assert_select "received", :count => 1 do
+          assert_select "[count='0'][active='0']", :count => 1
         end
 
-        if include_email
-          assert_select "email", :count => 1, :text => user.email
-        else
-          assert_select "email", :count => 0
+        assert_select "issued", :count => 0
+      end
+    end
+
+    def check_xml_details_home(user, include_private)
+      if include_private && user.home_lat.present? && user.home_lon.present?
+        assert_select "home", :count => 1 do
+          assert_select "[lat='12.1'][lon='23.4'][zoom='3']", :count => 1
         end
+      else
+        assert_select "home", :count => 0
+      end
+    end
+
+    def check_xml_details_languages(user, include_private)
+      if include_private
+        assert_select "languages", :count => 1 do
+          assert_select "lang", :count => user.languages.count
+
+          user.languages.each do |language|
+            assert_select "lang", :count => 1, :text => language
+          end
+        end
+      else
+        assert_select "languages", :count => 0
+      end
+    end
+
+    def check_xml_details_messages(user, include_private)
+      if include_private
+        assert_select "messages", :count => 1 do
+          assert_select "received", :count => 1 do
+            assert_select "[count='#{user.messages.count}'][unread='0']", :count => 1
+          end
+
+          assert_select "sent", :count => 1 do
+            assert_select "[count='#{user.sent_messages.count}']", :count => 1
+          end
+        end
+      else
+        assert_select "messages", :count => 0
+      end
+    end
+
+    def check_xml_details_email(user, include_email)
+      if include_email
+        assert_select "email", :count => 1, :text => user.email
+      else
+        assert_select "email", :count => 0
       end
     end
 
