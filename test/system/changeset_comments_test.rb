@@ -185,6 +185,21 @@ class ChangesetCommentsTest < ApplicationSystemTestCase
     end
   end
 
+  test "shows a tooltip on the comment link" do
+    changeset = create(:changeset, :closed)
+    comment = create(:changeset_comment, :changeset => changeset, :body => "Linked changeset comment")
+    visit changeset_path(changeset)
+
+    within_sidebar do
+      assert_text "Linked changeset comment"
+    end
+    assert_no_selector ".tooltip"
+
+    find_link("Link to this comment", :href => "#c#{comment.id}").hover
+
+    assert_selector ".tooltip", :text => "Link to this comment"
+  end
+
   private
 
   # Wait until changeset.js init() has run. Only then typing enables Comment.
