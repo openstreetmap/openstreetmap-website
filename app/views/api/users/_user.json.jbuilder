@@ -76,6 +76,10 @@ json.user do
       end
     end
 
+    json.notifications do
+      json.unread user.web_notifications.unread.size
+    end
+
     json.email user.email if scope_enabled?(:read_email)
   end
 end
