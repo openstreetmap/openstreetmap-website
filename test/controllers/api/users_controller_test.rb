@@ -547,12 +547,34 @@ module Api
     def check_json_details(js, user, include_private, include_email)
       assert_equal user.id, js["user"]["id"]
       assert_equal user.description, js["user"]["description"]
+
+      check_json_details_company(js, user)
+      check_json_details_social_links(js, user)
+      check_json_details_contributor_terms(js, include_private)
+
+      assert_nil js["user"]["img"]
+      assert_empty js["user"]["roles"]
+      assert_equal 0, js["user"]["changesets"]["count"]
+      assert_equal 0, js["user"]["traces"]["count"]
+      assert_equal 0, js["user"]["blocks"]["received"]["count"]
+      assert_equal 0, js["user"]["blocks"]["received"]["active"]
+      assert_nil js["user"]["blocks"]["issued"]
+
+      check_json_details_home(js, user, include_private)
+      check_json_details_languages(js, user, include_private)
+      check_json_details_messages(js, user, include_private)
+      check_json_details_email(js, user, include_email)
+    end
+
+    def check_json_details_company(js, user)
       if user.company
         assert_equal user.company, js["user"]["company"]
       else
         assert_nil js["user"]["company"]
       end
+    end
 
+    def check_json_details_social_links(js, user)
       if user.social_links.present?
         ordered_js_links = js.dig("user", "social_links").sort_by { |link| link["url"] }
         ordered_user_links = user.social_links.sort_by(&:url).map(&:parsed)
@@ -566,7 +588,9 @@ module Api
       else
         assert_empty js["user"]["social_links"]
       end
+    end
 
+    def check_json_details_contributor_terms(js, include_private)
       assert_operator js["user"]["contributor_terms"], :[], "agreed"
 
       if include_private
@@ -574,15 +598,9 @@ module Api
       else
         assert_nil js["user"]["contributor_terms"]["pd"]
       end
+    end
 
-      assert_nil js["user"]["img"]
-      assert_empty js["user"]["roles"]
-      assert_equal 0, js["user"]["changesets"]["count"]
-      assert_equal 0, js["user"]["traces"]["count"]
-      assert_equal 0, js["user"]["blocks"]["received"]["count"]
-      assert_equal 0, js["user"]["blocks"]["received"]["active"]
-      assert_nil js["user"]["blocks"]["issued"]
-
+    def check_json_details_home(js, user, include_private)
       if include_private && user.home_lat.present? && user.home_lon.present?
         assert_in_delta 12.1, js["user"]["home"]["lat"]
         assert_in_delta 23.4, js["user"]["home"]["lon"]
@@ -590,13 +608,17 @@ module Api
       else
         assert_nil js["user"]["home"]
       end
+    end
 
+    def check_json_details_languages(js, user, include_private)
       if include_private && user.languages.present?
         assert_equal user.languages, js["user"]["languages"]
       else
         assert_nil js["user"]["languages"]
       end
+    end
 
+    def check_json_details_messages(js, user, include_private)
       if include_private
         assert_equal user.messages.count, js["user"]["messages"]["received"]["count"]
         assert_equal 0, js["user"]["messages"]["received"]["unread"]
@@ -604,7 +626,9 @@ module Api
       else
         assert_nil js["user"]["messages"]
       end
+    end
 
+    def check_json_details_email(js, user, include_email)
       if include_email
         assert_equal user.email, js["user"]["email"]
       else
