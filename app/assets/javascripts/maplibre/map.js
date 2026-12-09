@@ -50,6 +50,13 @@ OSM.MapLibre.Map = class extends maplibregl.Map {
       map.touchZoomRotate.disableRotation();
       map.keyboard.disableRotation();
     }
+    map.on("error", (event) => {
+      // MapLibre only logs errors to the console when nothing listens for them
+      console.error(event.error); // eslint-disable-line no-console
+      // A failed tile load doesn't trigger a render, so if the last pending tile
+      // fails then the "load" and "idle" events never fire without a repaint
+      map.triggerRepaint();
+    });
     return map;
   }
 
