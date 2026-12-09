@@ -101,6 +101,7 @@ class UsersController < ApplicationController
         referer = welcome_path(welcome_options(params[:referer]))
 
         if @user.status == "active"
+          sign_in(@user)
           successful_login(@user, referer)
         else
           session[:pending_user] = @user.id
@@ -170,6 +171,7 @@ class UsersController < ApplicationController
         elsif user.deleted?
           failed_login(t("sessions.new.auth failure"), user.display_name, referer)
         else
+          sign_in(user)
           successful_login(user, referer)
         end
       else
