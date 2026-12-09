@@ -26,6 +26,19 @@ class ChangesetCommentNotifierTest < ActiveSupport::TestCase
     assert_empty ActionMailer::Base.deliveries
   end
 
+  def test_target_path
+    changeset_comment = build_stubbed(:changeset_comment)
+    notification = build_stubbed(:notification, :record => changeset_comment)
+
+    assert_equal "/changeset/#{changeset_comment.changeset.id}#c#{changeset_comment.id}", notification.target_path
+  end
+
+  def test_target_path_deleted_comment
+    notification = build_stubbed(:notification, :record => nil, :notifier_class => ChangesetCommentNotifier)
+
+    assert_nil notification.target_path
+  end
+
   private
 
   def trigger_notification(changeset_author)

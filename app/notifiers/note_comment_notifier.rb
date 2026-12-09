@@ -10,4 +10,10 @@ class NoteCommentNotifier < ApplicationNotifier
     config.method = "note_comment_notification"
     config.if = -> { recipient.notification_preferences.note_comment.include?("email") }
   end
+
+  notification_methods do
+    def target_path
+      note_path(record.note, :anchor => "c#{record.id}") if record
+    end
+  end
 end

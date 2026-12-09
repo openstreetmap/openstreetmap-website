@@ -26,6 +26,12 @@ class GpxImportFailureNotifierTest < ActiveSupport::TestCase
     assert_empty ActionMailer::Base.deliveries
   end
 
+  def test_target_path
+    notification = build_stubbed(:gpx_import_failure_notification)
+
+    assert_nil notification.target_path
+  end
+
   private
 
   def trigger_notification(trace_author)

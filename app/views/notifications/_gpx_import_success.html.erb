@@ -3,10 +3,7 @@
 <%= render(
       "notifications/notification_header",
       :title => t(".headline"),
-      :uri => show_trace_path(
-        record.user,
-        record
-      ),
+      :uri => notification_path(notification),
       :timestamp => record.timestamp
     ) %>
 
@@ -15,7 +12,7 @@
     <% if Settings.status != "gpx_offline" %>
       <%= link_to(
             trace_icon(record),
-            show_trace_path(record.user, record),
+            notification_path(notification),
             :class => "d-inline-block"
           ) %>
     <% end %>

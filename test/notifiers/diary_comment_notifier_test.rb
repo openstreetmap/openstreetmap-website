@@ -26,6 +26,21 @@ class DiaryCommentNotifierTest < ActiveSupport::TestCase
     assert_empty ActionMailer::Base.deliveries
   end
 
+  def test_target_path
+    diary_author = build_stubbed(:user, :display_name => "Diarist")
+    diary_entry = build_stubbed(:diary_entry, :user => diary_author)
+    diary_comment = build_stubbed(:diary_comment, :diary_entry => diary_entry)
+    notification = build_stubbed(:notification, :record => diary_comment)
+
+    assert_equal "/user/Diarist/diary/#{diary_entry.id}#c#{diary_comment.id}", notification.target_path
+  end
+
+  def test_target_path_deleted_comment
+    notification = build_stubbed(:notification, :record => nil, :notifier_class => DiaryCommentNotifier)
+
+    assert_nil notification.target_path
+  end
+
   private
 
   def trigger_notification(diary_author)

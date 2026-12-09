@@ -74,17 +74,52 @@ class WebNotificationsTest < ApplicationSystemTestCase
     changeset_author = create(:user)
     commenter = create(:user, :display_name => "Commenter")
     comment = setup_changeset_comment(:changeset_author => changeset_author, :commenter => commenter)
+    notification = changeset_author.web_notifications.first
     sign_in_as(changeset_author)
     visit notifications_path
+    assert_selector ".bg-success-subtle .web-notification", :count => 1
 
     link = find(".web-notification h2 a", :text => "Changeset comment")
-    assert_equal changeset_path(comment.changeset, :anchor => "c#{comment.id}"), URI.parse(link[:href]).request_uri + "##{URI.parse(link[:href]).fragment}"
+    assert_equal notification_path(notification), URI.parse(link[:href]).path
     link.click
     assert_selector "#map .leaflet-pane"
     assert_selector "article#c#{comment.id}", :text => comment.body
     page.go_back
     assert_current_path notifications_path
     assert_text "Changeset comment"
+    assert_no_selector ".bg-success-subtle .web-notification"
+  end
+
+  test "opening a notification marks only that one as read" do
+    changeset_author = create(:user)
+    commenter = create(:user)
+    setup_changeset_comment(
+      :changeset_author => changeset_author,
+      :commenter => commenter,
+      :comment_attrs => { :body => "First comment" }
+    )
+    second_comment = setup_changeset_comment(
+      :changeset_author => changeset_author,
+      :commenter => commenter,
+      :comment_attrs => { :body => "Second comment" }
+    )
+
+    sign_in_as(changeset_author)
+    visit notifications_path
+    assert_selector ".bg-success-subtle .web-notification", :count => 2
+
+    within ".web-notification", :text => "Second comment" do
+      click_on "Changeset comment"
+    end
+    assert_selector "article#c#{second_comment.id}"
+
+    visit notifications_path
+    assert_selector ".web-notification", :count => 2
+    assert_selector ".bg-success-subtle .web-notification", :count => 1
+    assert_selector ".bg-success-subtle .web-notification", :text => "First comment"
+
+    find(".user-menu.dropdown [data-bs-toggle]").click
+    assert_selector ".badge-user-notifications", :text => 1
   end
 
   test "mark multiple notifications as read/unread" do

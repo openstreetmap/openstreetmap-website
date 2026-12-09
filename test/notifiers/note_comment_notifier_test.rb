@@ -26,6 +26,19 @@ class NoteCommentNotifierTest < ActiveSupport::TestCase
     assert_empty ActionMailer::Base.deliveries
   end
 
+  def test_target_path
+    note_comment = build_stubbed(:note_comment)
+    notification = build_stubbed(:notification, :record => note_comment)
+
+    assert_equal "/note/#{note_comment.note.id}#c#{note_comment.id}", notification.target_path
+  end
+
+  def test_target_path_deleted_comment
+    notification = build_stubbed(:notification, :record => nil, :notifier_class => NoteCommentNotifier)
+
+    assert_nil notification.target_path
+  end
+
   private
 
   def trigger_notification(note_author)

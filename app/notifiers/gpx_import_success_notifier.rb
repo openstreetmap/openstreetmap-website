@@ -10,4 +10,10 @@ class GpxImportSuccessNotifier < ApplicationNotifier
     config.method = "gpx_success"
     config.if = -> { record && recipient.notification_preferences.gpx_import_success.include?("email") }
   end
+
+  notification_methods do
+    def target_path
+      show_trace_path(record.user, record) if record
+    end
+  end
 end
