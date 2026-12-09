@@ -324,6 +324,8 @@ class ApplicationController < ActionController::Base
 
   # clean any referer parameter
   def safe_referer(referer)
+    return nil if referer.blank?
+
     begin
       referer = URI.parse(referer)
 
