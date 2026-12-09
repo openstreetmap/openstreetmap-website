@@ -42,6 +42,7 @@ module Api
                       create(:social_link, :user => user, :url => "https://twitter.com/testuser")
                       create(:social_link, :user => user, :url => "https://github.com/testuser")
                     end
+      trigger_changeset_comment_notification(:changeset_author => user)
 
       # check that a visible user is returned properly
       get api_user_path(:id => user.id)
@@ -80,11 +81,13 @@ module Api
       user = create(:user,
                     :home_lat => 12.1, :home_lon => 23.4,
                     :languages => ["en"])
+      trigger_changeset_comment_notification(:changeset_author => user)
       good_auth = bearer_authorization_header(user, :scopes => %w[read_prefs])
       bad_auth = bearer_authorization_header(user, :scopes => %w[])
       other_user = create(:user,
                           :home_lat => 12.1, :home_lon => 23.4,
                           :languages => ["en"])
+      trigger_changeset_comment_notification(:changeset_author => other_user)
 
       # check that we can fetch our own details as XML with read_prefs
       get api_user_path(:id => user.id), :headers => good_auth
@@ -155,6 +158,7 @@ module Api
                     :languages => ["en"])
       create(:message, :read, :recipient => user)
       create(:message, :sender => user)
+      trigger_changeset_comment_notification(:changeset_author => user)
 
       # check that nothing is returned when not logged in
       get api_user_details_path
@@ -200,6 +204,7 @@ module Api
       user = create(:user,
                     :home_lat => 12.1, :home_lon => 23.4,
                     :languages => ["en"])
+      trigger_changeset_comment_notification(:changeset_author => user)
       good_auth = bearer_authorization_header(user, :scopes => %w[read_prefs])
       bad_auth = bearer_authorization_header(user, :scopes => %w[])
       email_auth = bearer_authorization_header(user, :scopes => %w[read_prefs read_email])
@@ -257,6 +262,9 @@ module Api
       user1 = create(:user, :description => "test1", :terms_agreed => Date.yesterday)
       user2 = create(:user, :description => "test2", :terms_agreed => Date.yesterday)
       user3 = create(:user, :description => "test3", :terms_agreed => Date.yesterday)
+      [user1, user2, user3].each do |user|
+        trigger_changeset_comment_notification(:changeset_author => user)
+      end
 
       get api_users_path, :params => { :users => user1.id }
       assert_response :success
@@ -330,6 +338,9 @@ module Api
       user1 = create(:user, :description => "test1", :terms_agreed => Date.yesterday)
       user2 = create(:user, :description => "test2", :terms_agreed => Date.yesterday)
       user3 = create(:user, :description => "test3", :terms_agreed => Date.yesterday)
+      [user1, user2, user3].each do |user|
+        trigger_changeset_comment_notification(:changeset_author => user)
+      end
       good_auth = bearer_authorization_header(user1, :scopes => %w[read_prefs])
       bad_auth = bearer_authorization_header(user1, :scopes => %w[])
 
@@ -435,6 +446,7 @@ module Api
         check_xml_details_home(user, include_private)
         check_xml_details_languages(user, include_private)
         check_xml_details_messages(user, include_private)
+        check_xml_details_notifications(include_private)
         check_xml_details_email(user, include_email)
       end
     end
@@ -476,7 +488,7 @@ module Api
 
     def check_xml_details_changesets
       assert_select "changesets", :count => 1 do
-        assert_select "[count='0']", :count => 1
+        assert_select "[count='1']", :count => 1
       end
     end
 
@@ -536,6 +548,14 @@ module Api
       end
     end
 
+    def check_xml_details_notifications(include_private)
+      if include_private
+        assert_select "notifications > @unread", "1"
+      else
+        assert_select "notifications", :count => 0
+      end
+    end
+
     def check_xml_details_email(user, include_email)
       if include_email
         assert_select "email", :count => 1, :text => user.email
@@ -554,7 +574,7 @@ module Api
 
       assert_nil js["user"]["img"]
       assert_empty js["user"]["roles"]
-      assert_equal 0, js["user"]["changesets"]["count"]
+      assert_equal 1, js["user"]["changesets"]["count"]
       assert_equal 0, js["user"]["traces"]["count"]
       assert_equal 0, js["user"]["blocks"]["received"]["count"]
       assert_equal 0, js["user"]["blocks"]["received"]["active"]
@@ -563,6 +583,7 @@ module Api
       check_json_details_home(js, user, include_private)
       check_json_details_languages(js, user, include_private)
       check_json_details_messages(js, user, include_private)
+      check_json_details_notifications(js, include_private)
       check_json_details_email(js, user, include_email)
     end
 
@@ -625,6 +646,14 @@ module Api
         assert_equal user.sent_messages.count, js["user"]["messages"]["sent"]["count"]
       else
         assert_nil js["user"]["messages"]
+      end
+    end
+
+    def check_json_details_notifications(js, include_private)
+      if include_private
+        assert_equal 1, js["user"]["notifications"]["unread"]
+      else
+        assert_nil js["user"]["notifications"]
       end
     end
 
