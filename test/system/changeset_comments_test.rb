@@ -150,7 +150,7 @@ class ChangesetCommentsTest < ApplicationSystemTestCase
     visit node_path(node)
 
     within_sidebar do
-      click_on changeset.id.to_s
+      click_link changeset.id.to_s, :href => changeset_path(changeset)
       assert_comment_can_be_written
 
       click_on "Subscribe"
