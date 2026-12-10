@@ -134,42 +134,39 @@ class I18nTest < ActiveSupport::TestCase
   end
 
   def check_values_for_raw_html(hash)
-    hash.each_pair do |k, v|
-      if v.is_a? Hash
-        check_values_for_raw_html(v)
-      else
-        next unless k.to_s.end_with?("_html")
-        raise "Avoid using raw html in '#{k}: #{v}'" if v.include? "<"
-      end
+    each_leaf(hash) do |key, value|
+      next unless key.end_with?("_html")
+
+      raise "Avoid using raw html in '#{key}: #{value}'" if value.include? "<"
     end
   end
 
   def check_values_for_mediawiki_magic(hash)
-    hash.each_pair do |k, v|
-      if v.is_a? Hash
-        check_values_for_mediawiki_magic(v)
-      else
-        raise "Avoid using mediawiki magic in '#{k}: #{v}'" if v.match?(/\{\{(PLURAL|GENDER|GRAMMAR)[|:]/)
-      end
+    each_leaf(hash) do |key, value|
+      raise "Avoid using mediawiki magic in '#{key}: #{value}'" if value.match?(/\{\{(PLURAL|GENDER|GRAMMAR)[|:]/)
     end
   end
 
   def check_values_for_nil(hash)
-    hash.each_pair do |k, v|
-      if v.is_a? Hash
-        check_values_for_nil(v)
-      else
-        raise "Avoid nil values in '#{k}: nil'" if v.nil?
-      end
+    each_leaf(hash) do |key, value|
+      raise "Avoid nil values in '#{key}: nil'" if value.nil?
     end
   end
 
   def check_keys_for_zero(hash)
+    each_leaf(hash) do |key, value|
+      raise "Avoid using 'zero' key in '#{key}: #{value}'" if key.end_with?(".zero")
+    end
+  end
+
+  # Yields the full dotted key and value of every leaf in a nested hash
+  def each_leaf(hash, scope = nil, &)
     hash.each_pair do |k, v|
+      key = scope ? "#{scope}.#{k}" : k.to_s
       if v.is_a? Hash
-        check_keys_for_zero(v)
+        each_leaf(v, key, &)
       else
-        raise "Avoid using 'zero' key in '#{k}: #{v}'" if k.to_s == "zero"
+        yield key, v
       end
     end
   end
