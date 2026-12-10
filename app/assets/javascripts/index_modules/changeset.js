@@ -60,6 +60,8 @@ export default function (map) {
         form.comment.disabled = disabled;
       });
 
+      content.find("[data-bs-toggle='tooltip']").tooltip();
+
       content.find("textarea").val("").trigger("input");
       map.addObject(changesetData, function (bounds) {
         if (!hashParams.center && bounds.isValid()) {
