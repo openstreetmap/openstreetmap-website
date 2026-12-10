@@ -25,6 +25,10 @@ PreCommit:
     command: ["bin/yarn", "eslint", "-c", "config/eslint.config.mjs"]
     exclude:
       - vendor/**/*.js
+  HerbLint:
+    enabled: true
+    command: ["bin/yarn", "--silent", "herb-lint", "--fail-level=info"]
+    required_executable: false
   RailsSchemaUpToDate:
     enabled: true
   RuboCop:
