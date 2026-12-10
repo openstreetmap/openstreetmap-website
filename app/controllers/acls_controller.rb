@@ -15,8 +15,19 @@ class AclsController < ApplicationController
   before_action :set_acl, :only => [:edit, :update, :destroy]
 
   def index
-    @params = params.permit(:before, :after)
-    @acls = get_page_items(Acl.all)
+    @params = params.permit(:address, :domain, :mx, :k, :v, :before, :after)
+
+    acls = Acl.all
+    acls = acls.where("address <<= ? OR address >>= ?", @params[:address], @params[:address]) if @params[:address].present?
+    acls = acls.where(:domain => @params[:domain]) if @params[:domain].present?
+    acls = acls.where(:mx => @params[:mx]) if @params[:mx].present?
+    acls = acls.where(:k => @params[:k]) if @params[:k].present?
+    acls = acls.where(:v => @params[:v]) if @params[:v].present?
+
+    @acls_count = acls.limit(501).count
+    @acls_count = I18n.t("count.at_least_pattern", :count => 500) if @acls_count > 500
+
+    @acls = get_page_items(acls)
   end
 
   def new

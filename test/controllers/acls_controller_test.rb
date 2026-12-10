@@ -64,6 +64,53 @@ class AclsControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  def test_index_filters
+    address_acl = create(:acl, :address => "10.0.0.0/16", :k => "no_account_creation", :v => "a")
+    domain_acl = create(:acl, :domain => "example.com", :k => "no_note_comment", :v => "b")
+    mx_acl = create(:acl, :mx => "mail.example.com", :k => "no_trace_download", :v => "c")
+
+    session_for(create(:administrator_user))
+
+    get acls_path
+    assert_response :success
+
+    get acls_path, :params => { :address => "10.0.0.0/8" }
+    assert_response :success
+    assert_select "table#acl_list tbody tr", :count => 1 do
+      assert_select "a[href='#{edit_acl_path(address_acl)}']", :count => 1
+    end
+
+    get acls_path, :params => { :address => "10.0.0.1" }
+    assert_response :success
+    assert_select "table#acl_list tbody tr", :count => 1 do
+      assert_select "a[href='#{edit_acl_path(address_acl)}']", :count => 1
+    end
+
+    get acls_path, :params => { :domain => "example.com" }
+    assert_response :success
+    assert_select "table#acl_list tbody tr", :count => 1 do
+      assert_select "a[href='#{edit_acl_path(domain_acl)}']", :count => 1
+    end
+
+    get acls_path, :params => { :mx => "mail.example.com" }
+    assert_response :success
+    assert_select "table#acl_list tbody tr", :count => 1 do
+      assert_select "a[href='#{edit_acl_path(mx_acl)}']", :count => 1
+    end
+
+    get acls_path, :params => { :k => "no_account_creation" }
+    assert_response :success
+    assert_select "table#acl_list tbody tr", :count => 1 do
+      assert_select "a[href='#{edit_acl_path(address_acl)}']", :count => 1
+    end
+
+    get acls_path, :params => { :v => "b" }
+    assert_response :success
+    assert_select "table#acl_list tbody tr", :count => 1 do
+      assert_select "a[href='#{edit_acl_path(domain_acl)}']", :count => 1
+    end
+  end
+
   def test_new
     get new_acl_path
     assert_redirected_to login_path(:referer => new_acl_path)
