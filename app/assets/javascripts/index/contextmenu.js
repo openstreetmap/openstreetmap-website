@@ -138,9 +138,7 @@ OSM.ContextMenu = class {
 
   _updatePopper(e) {
     const getVirtualReference = (x, y) => ({
-      getBoundingClientRect: () => ({
-        width: 0, height: 0, top: y, left: x, right: x, bottom: y
-      })
+      getBoundingClientRect: () => ({ width: 0, height: 0, top: y, left: x, right: x, bottom: y })
     });
 
     if (this._popperInstance) {
