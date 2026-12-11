@@ -67,7 +67,7 @@ br:
             url:
               http_parse_error: An URL a rank komañs gant http:// pe https://
     models:
-      acl: Roll kontrollañ ar monedoù
+      acl: Roll kontrollañ ar monedoù (ACL)
       changeset: Hollad cheñchamantoù
       changeset_tag: Tikedenn an hollad cheñchamantoù
       country: Bro
@@ -103,6 +103,12 @@ br:
       way_node: Skoulm an hent
       way_tag: Tikedenn an hent
     attributes:
+      acl:
+        address: Chomlec'h
+        domain: Domani
+        mx: Servijer MX
+        k: Alc'hwez
+        v: Talvoud
       diary_comment:
         body: Korf
       diary_entry:
@@ -132,6 +138,12 @@ br:
         gpx_file: Dibab ar restr roudoù GPS
         visibility: Gwelusted
         tagstring: Tikedennoù
+      moderation_zone:
+        name: Anv
+        reason: Abeg
+        zone: Takad
+        period: Prantad
+        ends_at: Deiziad hag amzer termen
       message:
         sender: Kaser
         title: Titl
@@ -244,6 +256,8 @@ br:
         few: '%{count} bloaz zo'
         many: '%{count} bloaz zo'
         other: '%{count} bloaz zo'
+    distance_in_words_in:
+      half_a_minute: a-benn un hanter vunutenn
   editor:
     default: Dre ziouer (%{name} er mare-mañ)
     id:
@@ -342,6 +356,7 @@ br:
           anezho, a vo miret met kuzhet e vint.
         retain_changeset_discussions: Ho kaozeadennoù, ma'z eus anezho, a vo miret.
         retain_email: Ho chomlec'h postel a vo miret.
+        settings_page: Arventennoù ar gont
         confirm_delete: Sur oc'h?
         cancel: Nullañ
     terms:
@@ -463,6 +478,9 @@ br:
       colour_preview: Rakwel al liv %{colour_value}
       email_link: Chomlec'h postel %{email}
     versions_navigation:
+      node_versions: Stummoù ar skoulm
+      way_versions: Stummoù ar roudenn
+      relation_versions: Stummoù an darempred
       node: Skoulm
       way: Hent
       relation: Darempred
@@ -479,10 +497,13 @@ br:
     index:
       node:
         title_html: 'Istor ar skoulm: %{name}'
+        actions: Oberoù ar skoulm
       way:
         title_html: 'Istor an hent: %{name}'
+        actions: Oberoù ar roudenn
       relation:
         title_html: 'Istor an darempred: %{name}'
+        actions: Oberoù an darempred
       older_versions: Stummoù koshoc'h
       newer_versions: Stummoù nevesoc'h
   nodes:
@@ -607,6 +628,7 @@ br:
       latest_edit_html: 'Kemm diwezhañ (%{ago}) :'
       no_edits: (aozadenn ebet)
       view_changeset_details: Gwelet munudoù an hollad cheñchamantoù
+      actions: Oberoù an implijer
     popup:
       your location: Ho lec'hiadur
       nearby mapper: Kartennour en ardremez
@@ -620,9 +642,56 @@ br:
       no followings: N'emaoc'h o heuliañ den ebet c'hoazh.
       nearby users: 'Implijerien all tost deoc''h :'
       no nearby users: N'eus implijer ebet all en ardremez c'hoazh.
+      followed_actions: Oberoù evit an implijerien a heuilhit
       followed_changesets: Holladoù cheñchamantoù
       nearby_changesets: Strolladoù kemmoù an implijer tro-war-dro
       nearby_diaries: Enmonedoù deizlevr an implijerien tro-war-dro
+  notifications:
+    index:
+      title: Kemennadennoù
+      no_notifications: N'ho peus kemennadenn ebet evit ar mare
+      point_to_preferences_html: Gallout a rit cheñch penaos eo resevet ar c'hemennoù
+        ganeoc'h e %{link}.
+      link_text: kevrenn ar penndibaboù
+      mark_selected_read: Merkañ ar re diuzet evel lennet
+      mark_selected_unread: Merkañ ar re diuzet evel anlennet
+    changeset_comment:
+      headline: Evezhiadenn an hollad cheñchamantoù
+      description_with_summary_html: An implijer %{commenter_name_with_link} en/he
+        deus skrivet un evezhiadenn war  an hollad cheñchamantoù %{changeset_id_with_link}
+        ("%{changeset_summary}")
+      description_without_summary_html: An implijer %{commenter_name_with_link} en/he
+        deus skrivet un evezhiadenn war  an hollad cheñchamantoù %{changeset_id_with_link}
+    gpx_details:
+      filename: Anv ar restr
+      description: Deskrivadur
+      tags: Tikedennoù
+      total_points: Niver hollek a boentoù
+      imported_points: Niver a boentoù enporzhiet
+    gpx_import_failure:
+      headline: N'haller ket enporzhiañ ar roud GPS
+      error_message: Kemennadenn ar fazi
+    gpx_import_success:
+      headline: Roud GPS enporzhiet gant berzh
+    new_follower:
+      headline: Heulier nevez
+      description_html: Emañ an implijer %{follower_name_with_link} o heuliañ ac'hanoc'h
+        bremañ. Gallout a rit %{link} ma fell deoc'h.
+      link_text: heuliañ anezhañ/anezhi d'ho tro
+    note_comment:
+      headline:
+        commented: Evezhiadenn an notenn
+        closed: Notenn diskoulmet
+        reopened: Notenn addigoret
+      description:
+        commented_html: An implijer %{commenter_name_with_link} en/he deus skrivet
+          un evezhiadenn war an notenn %{note_id_with_link} ("%{note_text}")
+        closed_html: An implijer %{commenter_name_with_link} en/he deus diskoulmet
+          an notenn %{note_id_with_link} ("%{note_text}")
+        reopened_html: An implijer %{commenter_name_with_link} en/he deus addigoret
+          an notenn %{note_id_with_link} ("%{note_text}")
+    diary_comment:
+      headline: Evezhiadenn an deizlevr
   diary_entries:
     new:
       title: Enmoned nevez en deizlevr
@@ -698,6 +767,7 @@ br:
     unsubscribe:
       button: Digoumanantiñ diouzh ar gaozeadenn
     navigation:
+      actions: Oberoù ar deizlevr
       my_diary: Ma deizlevr
       new: Enmont nevez en deizlevr
       new_title: Ouzhpennañ un enmont nevez d'ho teizlevr
@@ -1715,6 +1785,7 @@ br:
         az: Azereg
         id: Indonezeg
         ms: Malezeg
+        bcl: Bikoleg Kreiz
         bs: Bosneg
         br: Brezhoneg
         ca: Katalaneg
@@ -1782,6 +1853,7 @@ br:
         be-Tarask: Belaruseg (Tarašk.)
         bg: Bulgareg
         mk: Makedoneg
+        mt: Malteg
         mo: Moldoveg
         ce: Tchetcheneg
         ru: Ruseg
@@ -1807,11 +1879,14 @@ br:
         ta: Tamileg
         te: Telougou
         kn: Kannadeg
+        ml: Malayalameg
         th: Thai
         my: Birmaneg
+        shn: Shan
         xmf: Megreleg
         ka: Jorjianeg
         km: Khmer
+        sat: Santali
         zh-CN: Sinaeg (eeunaet)
         zh-TW: Sinaeg (hengounel)
         zh-HK: Sinaeg (Hong Kong)
@@ -2162,7 +2237,9 @@ br:
         save: Hizivaat ar penndibaboù
     notification_preferences:
       show:
+        changeset_comment: Evezhiadennoù an hollad cheñchamantoù
         diary_comment: Evezhiadennoù an deizlevr
+        direct_message: Kemennadennoù war-eeun
         new_follower: Heulierien nevez
         note_comment: Evezhiadennoù an notenn
         save: Hizivaat ar penndibaboù
@@ -2776,6 +2853,17 @@ br:
       remove_tag_filter: Lemel ar sil tikedennoù
     destroy:
       scheduled_for_deletion: Roudenn da vezañ dilamet
+    legacy_visibilities:
+      edit:
+        filter:
+          visibility: Gwelusted a-vremañ
+          any: Prevez ha publik
+          apply: Silañ
+        new_visibility: Gwelusted nevez
+        no_undo: Ne c'hall ket ar c'hemm-mañ bezañ nullet.
+        confirmation:
+          cancel: Nullañ
+          confirm: Cheñch ar gwelusted
     offline_warning:
       message: Ne'z a ket ar sistem enporzhiañ restroù GPX en-dro evit ar poent
     offline:
@@ -2862,30 +2950,52 @@ br:
       link: Liamm
       text: Testenn
       image: Skeudenn
+      alt: Testenn all
       url: URL
       codeblock: Bloc'had kod
     richtext_field:
+      edit: Kemmañ
       preview: Rakwelet
+      help: Skoazell
     pagination:
+      label: Merdeiñ war ar bajenn
+      acls:
+        older: ACLoù koshoc'h
+        newer: ACLoù nevesoc'h
+        oldest: ACLoù koshañ
+        newest: ACLoù nevesañ
       changeset_comments:
+        older: Evezhiadennoù koshoc'h
+        newer: Evezhiadennoù nevesoc'h
+        oldest: Evezhiadennoù koshañ
         newest: Evezhiadennoù nevesañ
       diary_comments:
         older: Evezhiadennoù koshañ
+        newer: Evezhiadennoù nevesañ
         oldest: Evezhiadennoù koshañ
         newest: Evezhiadennoù nevesañ
       diary_entries:
         newer: Enmont nevesañ
+      notifications:
+        older: Kemennoù koshoc'h
+        newer: Kemennoù nevesoc'h
+        oldest: Kemennoù koshañ
+        newest: Kemennoù nevesañ
       issues:
+        older: Kudennoù koshoc'h
         newer: Kudennoù nevesoc'h
         oldest: Kudennoù koshañ
         newest: Kudennoù nevesañ
       traces:
+        older: Roudoù koshoc'h
         newer: ↓Roudoù nevez
         oldest: Roudoù koshañ
         newest: Roudoù nevesañ
       user_blocks:
+        older: Stankadurioù koshoc'h
         newer: Stankadurioù nevesañ
         oldest: Stankadurioù koshañ
+        newest: Stankadurioù nevesañ
       users:
         older: Implijerien goshoc'h
         newer: Implijerien nevesoc'h
@@ -2993,11 +3103,14 @@ br:
         mat, pe marteze hoc'h eus kliket war ul liamm fall.
       deleted: dilamet
     show:
+      actions: Oberoù
+      admin_actions: Oberoù melestradurel
       my diary: Ma deizlevr
       my edits: Ma c'hemmoù
       my traces: Ma roudoù
       my notes: Ma notennoù
       my messages: Ma c'hemennadennoù
+      my_notifications: Ma c'hemennoù
       my profile: Ma frofil
       my_account: Ma c'hont
       my comments: Ma evezhiadennoù
@@ -3369,6 +3482,7 @@ br:
     new_readonly:
       title: Notenn nevez
     notes_paging_nav:
+      label: Merdeiñ war ar bajenn
       showing_page: Pajenn %{page}
       next: War-lerc'h
       previous: Kent
@@ -3601,9 +3715,58 @@ br:
         skridaozadenn-mañ a-raok he distruj.
       flash: Skridaozadenn foeltret.
       error: Ur fazi a zo bet e-ser foeltrañ ar skridaozadenn-mañ
+  acls:
+    navigation:
+      new_title: Ouzhpennañ un ACL nevez
+      new: ACL nevez
+      actions: Oberoù an ACL
+    index:
+      title: ACLoù
+      empty: ACL ebet da ziskouez.
+    page:
+      address: Chomlec'h
+      domain: Domani
+      mx: Servijer MX
+      k: Alc'hwez
+      v: Talvoud
+      actions: Oberoù
+    acl:
+      edit_button: Kemmañ
+      destroy_button: Dilemel
+      confirm: Ha sur oc'h ?
+    form:
+      cancel: Nullañ
+    new:
+      title: ACL nevez
+    create:
+      success: ACL krouet.
+    edit:
+      title: O kemmañ an ACL
+    update:
+      success: ACL hizivaet.
+    destroy:
+      success: ACL dilamet.
   validations:
     leading_whitespace: en deus esaouennoù en deroù
     trailing_whitespace: en deus esaouennoù en dibenn
     invalid_characters: zo arouezennoù direizh ennañ
     url_characters: zo arouezennoù URL ispisial%{characters} ennañ
+  moderation_zones:
+    index:
+      name: Anv
+      reason: Abeg
+      creator: Krouer
+      start: Deroù
+      end: Dibenn
+      status: Statud
+    moderation_zone:
+      edit: Kemmañ
+    helper:
+      short:
+        ended: echu
+        active: oberiant
+    form:
+      expiration: Deiziad termen
+      relative_expiration: Evit ur prantad
+      absolute_expiration: Betek un deiziad hag un eur resis
 ...
