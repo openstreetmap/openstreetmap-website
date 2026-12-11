@@ -6,8 +6,47 @@
   <%= render "navigation" %>
 <% end %>
 
-<% if @acls.items.empty? %>
-  <p><%= t(".empty") %></p>
-<% else %>
-  <%= render "page", :acls => @acls, :params => @params %>
-<% end %>
+<%= form_tag(acls_path, :method => :get, :data => { "turbo" => true, "turbo-frame" => "pagination", "turbo-action" => "advance" }) do %>
+  <div class="row gx-1">
+    <div class="mb-3 col-md">
+      <%= text_field_tag :address,
+                         params[:address],
+                         :placeholder => t(".ip_address"),
+                         :autocomplete => "on",
+                         :class => "form-control" %>
+    </div>
+    <div class="mb-3 col-md">
+      <%= text_field_tag :domain,
+                         params[:domain],
+                         :placeholder => t(".domain_name"),
+                         :autocomplete => "on",
+                         :class => "form-control" %>
+    </div>
+    <div class="mb-3 col-md">
+      <%= text_field_tag :mx,
+                         params[:mx],
+                         :placeholder => t(".mx_server"),
+                         :autocomplete => "on",
+                         :class => "form-control" %>
+    </div>
+    <div class="mb-3 col-md-auto">
+      <%= select_tag :k,
+                     options_for_select([[t(".allow_account_creation"), "allow_account_creation"], [t(".no_account_creation"), "no_account_creation"], [t(".no_note_comment"), "no_note_comment"], [t(".no_trace_download"), "no_trace_download"]], params[:k]),
+                     :include_blank => t(".key"),
+                     :data => { :behavior => "category_dropdown" },
+                     :class => "form-select" %>
+    </div>
+    <div class="mb-3 col-md">
+      <%= text_field_tag :v,
+                         params[:v],
+                         :placeholder => t(".value"),
+                         :autocomplete => "on",
+                         :class => "form-control" %>
+    </div>
+    <div class="mb-3 col-md-auto">
+      <%= submit_tag t(".search"), :name => nil, :class => "btn btn-primary" %>
+    </div>
+  </div>
+<% end -%>
+
+<%= render "page", :acls => @acls, :acls_count => @acls_count, :params => @params %>
