@@ -47,8 +47,6 @@ export default [
       reportUnusedDisableDirectives: "off"
     },
     rules: {
-      "@stylistic/array-bracket-newline": ["error", "consistent"],
-      "@stylistic/array-bracket-spacing": "error",
       "@stylistic/arrow-spacing": "error",
       "@stylistic/block-spacing": "error",
       "@stylistic/brace-style": ["error", "1tbs", { allowSingleLine: true }],
@@ -68,6 +66,11 @@ export default [
       }],
       "@stylistic/key-spacing": "error",
       "@stylistic/keyword-spacing": "error",
+      "@stylistic/list-style": ["error", {
+        overrides: {
+          "()": "off"
+        }
+      }],
       "@stylistic/max-statements-per-line": "error",
       "@stylistic/no-floating-decimal": "error",
       "@stylistic/no-mixed-operators": "error",
@@ -75,9 +78,6 @@ export default [
       "@stylistic/no-multiple-empty-lines": ["error", { max: 1 }],
       "@stylistic/no-trailing-spaces": "error",
       "@stylistic/no-whitespace-before-property": "error",
-      "@stylistic/object-curly-newline": ["error", { consistent: true }],
-      "@stylistic/object-curly-spacing": ["error", "always"],
-      "@stylistic/object-property-newline": ["error", { allowAllPropertiesOnSameLine: true }],
       "@stylistic/one-var-declaration-per-line": "error",
       "@stylistic/operator-linebreak": ["error", "after"],
       "@stylistic/padded-blocks": ["error", "never"],
