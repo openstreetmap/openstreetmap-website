@@ -103,6 +103,33 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     assert_equal(I18n.t("sessions.new.auth failure"), flash[:error])
   end
 
+  def test_login_empty_password
+    user = create(:user)
+
+    post login_path, :params => { :username => user.display_name, :password => "", :remember_me => "0" }
+    assert_redirected_to login_path(:username => user.display_name, :remember_me => false)
+    assert_equal(I18n.t("sessions.new.auth failure"), flash[:error])
+    assert_nil session[:user]
+  end
+
+  def test_login_missing_password
+    user = create(:user)
+
+    post login_path, :params => { :username => user.display_name, :remember_me => "0" }
+    assert_redirected_to login_path(:username => user.display_name, :remember_me => false)
+    assert_equal(I18n.t("sessions.new.auth failure"), flash[:error])
+    assert_nil session[:user]
+  end
+
+  def test_login_nil_password
+    user = create(:user)
+
+    post login_path, :params => { :username => user.display_name, :password => nil, :remember_me => "0" }
+    assert_redirected_to login_path(:username => user.display_name, :remember_me => false)
+    assert_equal(I18n.t("sessions.new.auth failure"), flash[:error])
+    assert_nil session[:user]
+  end
+
   def test_login_expired_password
     user = create(:user, :pass_crypt => "expired password")
 
