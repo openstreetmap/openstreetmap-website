@@ -21,6 +21,29 @@ class DirectionsSystemTest < ApplicationSystemTestCase
     end
   end
 
+  test "changing modes cancels the previous route and keeps the new one loading" do
+    visit directions_path
+
+    stub_disable_reverse_geocoding
+    stub_routing <<~JS
+      return new Promise((resolve, reject) => {
+        signal.addEventListener("abort", () => reject(signal.reason));
+        if (this.mode === "bicycle") window.failBicycleRoute = () => reject(new Error());
+      });
+    JS
+
+    fill_in "route_from", :with => "60 30"
+    fill_in("route_to", :with => "61 31").send_keys :tab
+    assert_selector "#directions_loader"
+
+    choose :option => "bicycle", :allow_label_click => true
+    choose :option => "foot", :allow_label_click => true
+    execute_script "window.failBicycleRoute()"
+
+    assert_selector "#directions_loader"
+    assert_no_selector "#directions_error"
+  end
+
   test "swaps route endpoints on reverse button click" do
     visit directions_path
 

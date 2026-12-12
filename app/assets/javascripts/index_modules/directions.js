@@ -111,9 +111,12 @@ export default function (map) {
     $("#directions_error").prop("hidden", true).empty();
     $("#directions_route").prop("hidden", true);
     map.setSidebarOverlaid(false);
-    controller = new AbortController();
-    chosenEngine.getRoute(points, controller.signal).then(async function (route) {
+    const request = new AbortController();
+    controller = request;
+    chosenEngine.getRoute(points, request.signal).then(async function (route) {
       await sidebarLoaded();
+      if (request.signal.aborted) return;
+
       $("#directions_route").prop("hidden", false);
       routeOutput.write(route);
 
@@ -124,6 +127,8 @@ export default function (map) {
       if (error.name === "AbortError") return;
 
       await sidebarLoaded();
+      if (request.signal.aborted) return;
+
       routeOutput.remove();
 
       if (reportErrors) {
@@ -132,6 +137,8 @@ export default function (map) {
           .html("<div class=\"alert alert-danger\">" + OSM.i18n.t("javascripts.directions.errors.no_route") + "</div>");
       }
     }).finally(function () {
+      if (controller !== request) return;
+
       $("#directions_loader").prop("hidden", true);
       controller = null;
     });
