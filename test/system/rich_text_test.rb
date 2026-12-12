@@ -7,6 +7,36 @@ class RichTextSystemTest < ApplicationSystemTestCase
     create(:language, :code => "en")
   end
 
+  test "a late preview cannot replace the preview of newer text" do
+    sign_in_as create(:user)
+    visit new_diary_entry_path
+
+    execute_script <<~JS
+      const originalFetch = window.fetch;
+      window.fetch = (...args) => {
+        if (args[0] !== document.querySelector("[data-preview-url]").dataset.previewUrl) {
+          return originalFetch(...args);
+        }
+
+        window.fetch = originalFetch;
+        const text = new Promise(resolve => {
+          window.finishPreview = () => resolve("<p>First draft</p>");
+        });
+        return Promise.resolve({ text: () => text });
+      };
+    JS
+
+    fill_in "Body", :with => "First draft"
+    click_on "Preview"
+    click_button "Edit"
+    fill_in "Body", :with => "Second draft"
+    click_on "Preview"
+    assert_selector ".richtext", :text => "Second draft"
+
+    execute_script "window.finishPreview()"
+    assert_selector ".richtext", :text => "Second draft"
+  end
+
   test "switches to edit pane on validation failure" do
     sign_in_as create(:user)
     visit new_diary_entry_path
