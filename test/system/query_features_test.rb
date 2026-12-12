@@ -3,6 +3,21 @@
 require "application_system_test_case"
 
 class QueryFeaturesSystemTest < ApplicationSystemTestCase
+  test "highlights a node on the equator when hovering over the result" do
+    visit "/#map=16/0/30"
+
+    within "#map" do
+      click_on "Query features"
+      stub_overpass :nearby_elements => [
+        { "type" => "node", "id" => 1, "lat" => 0, "lon" => 30, "tags" => { "name" => "Equator" } }
+      ]
+      click
+    end
+
+    find_link("Equator").hover
+    assert_selector "#map .leaflet-overlay-pane path:not(.query-marker)"
+  end
+
   test "sorts enclosing features correctly" do
     visit "/#map=15/54.18315/7.88473"
 

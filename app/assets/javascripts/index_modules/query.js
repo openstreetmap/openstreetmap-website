@@ -43,7 +43,7 @@ export default function (map) {
   function featureGeometry(feature) {
     switch (feature.type) {
       case "node":
-        if (!feature.lat || !feature.lon) return;
+        if (!Number.isFinite(feature.lat) || !Number.isFinite(feature.lon)) return;
         return L.circleMarker([feature.lat, feature.lon], featureStyle);
       case "way":
         if (!feature.geometry?.length) return;
