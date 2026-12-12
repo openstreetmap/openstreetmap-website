@@ -91,6 +91,11 @@ describe("OSM", function () {
       expect(params).to.have.property("zoom", 16);
     });
 
+    it("keeps an explicit zoom level of 0 in geoURIs", function () {
+      const params = OSM.mapParams("?geouri=geo%3A57.6247%2C-3.6845%3Fz%3D0");
+      expect(params).to.have.property("zoom", 0);
+    });
+
     it("parses uncertainty in geoURIs", function () {
       const params = OSM.mapParams("?geouri=geo%3A57.6247%2C-3.6845%3Bu%3D100");
       const expected = L.latLngBounds([57.62290336944585, -3.6878552857327764], [57.62649663055414, -3.6811447142672233]);
