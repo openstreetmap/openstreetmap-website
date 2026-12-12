@@ -69,8 +69,9 @@ export default function (map) {
   }
 
   function validateControls() {
-    $("#export_osm_too_large").toggle(getBounds().getSize() > OSM.MAX_REQUEST_AREA);
-    $("#export_commit").toggle(getBounds().getSize() < OSM.MAX_REQUEST_AREA);
+    const tooLarge = getBounds().getSize() > OSM.MAX_REQUEST_AREA;
+    $("#export_osm_too_large").toggle(tooLarge);
+    $("#export_commit").toggle(!tooLarge);
   }
 
   function checkSubmit(e) {
