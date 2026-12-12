@@ -36,16 +36,34 @@
     if (preview.children(".richtext").contents().length === 0) {
       preview.children(".richtext_placeholder").removeAttr("hidden").addClass("delayed-fade-in");
 
+      const controller = new AbortController();
+      preview.data("previewController", controller);
+
       fetch(editor.data("previewUrl"), {
         method: "POST",
-        body: new URLSearchParams({ text: editor.val(), ...OSM.csrf })
+        body: new URLSearchParams({ text: editor.val(), ...OSM.csrf }),
+        signal: controller.signal
       })
         .then(r => r.text())
         .then(html => {
           preview.children(".richtext").html(html);
           preview.children(".richtext_placeholder").attr("hidden", true).removeClass("delayed-fade-in");
+        })
+        .catch(error => {
+          if (error.name !== "AbortError") throw error;
         });
     }
+  });
+
+  /*
+   * Install a handler to cancel any preview request still in
+   * progress when switching away from a preview pane
+   */
+  $(document).on("hide.bs.tab", ".richtext_container button[data-bs-target$='_preview']", function () {
+    const container = $(this).closest(".richtext_container");
+    const preview = container.find(".tab-pane[id$='_preview']");
+
+    preview.data("previewController")?.abort();
   });
 
   $(window).on("resize", updateHelp);
