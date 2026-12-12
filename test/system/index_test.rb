@@ -3,6 +3,28 @@
 require "application_system_test_case"
 
 class IndexTest < ApplicationSystemTestCase
+  test "allows exporting an area exactly at the API limit" do
+    visit "/export#map=9/51.25/0.25"
+
+    within ".export_form" do
+      click_on "Manually select a different area"
+      assert_selector "#export_osm_too_large"
+
+      # Set the bounds together so that map movements cannot reset individual fields.
+      execute_script <<~JS
+        const fields = document.querySelector(".export_form").elements;
+        fields.minlon.value = 0;
+        fields.maxlon.value = 0.5;
+        fields.minlat.value = 51;
+        fields.maxlat.value = 51.5;
+        fields.maxlat.dispatchEvent(new Event("change"));
+      JS
+
+      assert_button "Export"
+      assert_no_selector "#export_osm_too_large"
+    end
+  end
+
   test "should remove and add an overlay on share button click" do
     node = create(:node)
 
