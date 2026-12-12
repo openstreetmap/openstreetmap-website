@@ -36,12 +36,15 @@
     if (preview.children(".richtext").contents().length === 0) {
       preview.children(".richtext_placeholder").removeAttr("hidden").addClass("delayed-fade-in");
 
+      const text = editor.val();
       fetch(editor.data("previewUrl"), {
         method: "POST",
-        body: new URLSearchParams({ text: editor.val(), ...OSM.csrf })
+        body: new URLSearchParams({ text, ...OSM.csrf })
       })
         .then(r => r.text())
         .then(html => {
+          if (editor.val() !== text) return;
+
           preview.children(".richtext").html(html);
           preview.children(".richtext_placeholder").attr("hidden", true).removeClass("delayed-fade-in");
         });
