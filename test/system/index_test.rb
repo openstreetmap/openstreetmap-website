@@ -3,6 +3,23 @@
 require "application_system_test_case"
 
 class IndexTest < ApplicationSystemTestCase
+  test "allows exporting an area exactly at the API limit" do
+    visit "/export#map=9/51.25/0.25"
+
+    within ".export_form" do
+      click_on "Manually select a different area"
+      assert_selector "#export_osm_too_large"
+
+      fill_in "minlon", :with => "0"
+      fill_in "maxlon", :with => "0.5"
+      fill_in "minlat", :with => "51"
+      fill_in("maxlat", :with => "51.5").send_keys :tab
+
+      assert_button "Export"
+      assert_no_selector "#export_osm_too_large"
+    end
+  end
+
   test "should remove and add an overlay on share button click" do
     node = create(:node)
 
