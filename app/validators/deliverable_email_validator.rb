@@ -28,6 +28,7 @@ class DeliverableEmailValidator < ActiveModel::EachValidator
 
     errors << I18n.t("validations.email_characters", :characters => INVALID_LOCAL_PART_CHARS) if /[#{INVALID_LOCAL_PART_CHARS}]/o.match?(local_part)
     errors << I18n.t("validations.invalid_characters") if INVALID_LOCAL_PART.match?(local_part)
+    errors << I18n.t("validations.invalid_characters") if Mail::Encodings.value_decode(value) != value
 
     errors
   end
