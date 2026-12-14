@@ -373,6 +373,11 @@ ka:
         retain_changeset_discussions: თქვენი ცვლილებათა პაკეტების განხილვები, ასეთის
           არსებობის შემთხვევაში, შენარჩუნდება.
         retain_email: თქვენი ელფოსტის მისამართი შენახული იქნება.
+        details_change_html: გამოიყენეთ %{settings_link} გვერდი თქვენი საჩვენებელი
+          სახელის ან ელექტრონული ფოსტის მისამართის შესაცვლელად, ან თქვენი ანგარიშის
+          მესამე მხარის შესვლის სისტემასთან დასაკავშირებლად. ამ პარამეტრების შესაცვლელად
+          თქვენი ანგარიშის წაშლა და ხელახლა შექმნა არ გჭირდებათ.
+        settings_page: ანგარიშის პარამეტრები
         recent_editing_html: ვინაიდან თქვენი ანგარიში ახლახან დაარედაქტირეთ, მისი
           წაშლა ამჟამად შეუძლებელია. წაშლა შესაძლებელი იქნება %{time}-ში.
         confirm_delete: დარწმუნებული ხარ?
@@ -462,6 +467,9 @@ ka:
     relation:
       title_html: 'ურთიერთობა: %{name}'
       members: წევრები
+      members_count:
+        one: '%{count} წევრი'
+        other: '%{count} წევრი'
     relation_member:
       entry_role_html: '%{type} %{name} როგორც %{role}'
       type:
@@ -469,10 +477,13 @@ ka:
         way: გზა
         relation: ურთიერთობა
     containing_relation:
-      entry_role_html: ურთიერთობა %{relation_name} (როგორც %{relation_role})
+      entry_role_html: '%{relation_name} (როგორც %{relation_role})'
+    not_found:
+      title: ვერ მოიძებნა
     timeout:
-      sorry: უკაცრავად, მონაცემები %{type}-თვის იდენტიფიკატორით %{id}, საკმაოდ გრძელია
-        საპოვნელად.
+      title: დროის ამოწურვის შეცდომა
+      sorry: უკაცრავად, %{type}-ის მონაცემების მიღებას id-ით %{id} ძალიან დიდი დრო
+        დასჭირდა.
       type:
         node: კვანძი
         way: გზა
@@ -481,24 +492,70 @@ ka:
         note: შენიშვნა
     redacted:
       redaction: რედაქცია %{id}
+      message_html: ამ %{type}-ის %{version} ვერსიის ჩვენება შეუძლებელია, რადგან იგი
+        რედაქტირებულია (დაფარულია). დეტალებისთვის იხილეთ %{redaction_link}.
       type:
         node: კვანძი
         way: გზა
         relation: ურთიერთობა
     start_rjs:
+      feature_warning: იტვირთება %{num_features} ობიექტი, რამაც შესაძლოა ბრაუზერი
+        შეანელოს ან არააქტიური გახადოს. ნამდვილად გსურთ ამ მონაცემების ჩვენება?
+      feature_error: 'ფუნქციების ჩატვირთვა ვერ მოხერხდა: %{message}'
       load_data: მონაცემების ატვირთვა
       loading: იტვირთება...
     tag_details:
+      tags: თეგები
+      wiki_link:
+        key: ვიკი-აღწერის გვერდი %{key} თეგისთვის
+        tag: ვიკი-აღწერის გვერდი %{key}=%{value} თეგისთვის
+      wikidata_link: '%{page} ელემენტი ვიკიმონაცემებზე'
+      wikidata_preview:
+        one: ვიკიმონაცემების ელემენტის წინასწარი გადახედვა
+        other: ვიკიმონაცემების ელემენტების წინასწარი გადახედვა
       wikipedia_link: სტატია %{page} ვიკიპედიაში
+      wikimedia_commons_link: '%{page} ელემენტი ვიკიმედიის საერთო სივრცეზე'
       telephone_link: დარეკეთ %{phone_number}
+      colour_preview: ფერის %{colour_value} წინასწარი გადახედვა
+      email_link: ელ. ფოსტა %{email}
+    versions_navigation:
+      node_versions: წერტილის ვერსიები
+      way_versions: ხაზის ვერსიები
+      relation_versions: ურთიერთობის ვერსიები
+      node: წერტილი
+      way: ხაზი
+      relation: ურთიერთობა
+      history: ისტორია
+      version: 'ვერსია #%{version}'
+      versions_label: 'ვერსიები:'
+  feature_queries:
+    show:
+      title: ობიექტების მოძიება
+      introduction: დააწკაპუნეთ რუკაზე ახლომდებარე ობიექტების საპოვნელად.
+      nearby: ახლომდებარე ობიექტები
+      enclosing: მომცველი ობიექტები
   old_elements:
     index:
       node:
         title_html: 'წერტილის ისტორია: %{name}'
+        actions: წერტილის მოქმედებები
       way:
         title_html: 'ხაზის ისტორია: %{name}'
+        actions: ხაზის მოქმედებები
       relation:
         title_html: 'ურთიერთობის ისტორია: %{name}'
+        actions: ურთიერთობის მოქმედებები
+      older_versions: ძველი ვერსიები
+      newer_versions: ახალი ვერსიები
+    actions:
+      view_redacted_data: დამალული მონაცემების ნახვა
+      view_redaction_message: დამალვის შეტყობინების ნახვა
+  nodes:
+    not_found_message:
+      sorry: 'უკაცრავად, წერტილი #%{id} ვერ მოიძებნა.'
+    timeout:
+      sorry: უკაცრავად, წერტილის (ID %{id}) მონაცემების მიღებას ზედმეტად დიდი დრო
+        დასჭირდა.
   changeset_comments:
     feeds:
       comment:
@@ -568,6 +625,22 @@ ka:
       location: 'მდებარეობა:'
     navigation:
       new: დღიურში ახალი ჩანაწერის გაკეთება
+  doorkeeper:
+    errors:
+      messages:
+        consent_required: ავტორიზაციის სერვერს საბოლოო მომხმარებლის თანხმობა სჭირდება
+        interaction_required: ავტორიზაციის სერვერს საბოლოო მომხმარებლის ურთიერთქმედება
+          სჭირდება
+        login_required: ავტორიზაციის სერვერს სჭირდება საბოლოო მომხმარებლის ავტორიზაცია
+    flash:
+      applications:
+        create:
+          notice: განაცხადი რეგისტრირებულია.
+    openid_connect:
+      errors:
+        messages:
+          auth_time_from_resource_owner_not_configured: შეცდომა Doorkeeper::OpenidConnect.configure.auth_time_from_resource_owner
+            კონფიგურაციის არარსებობის გამო.
   geocoder:
     search_osm_nominatim:
       prefix:
