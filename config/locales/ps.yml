@@ -19,7 +19,7 @@ ps:
   time:
     formats:
       friendly: '%e %B %Y په %H:%M'
-      blog: '%e %B %Y'
+      blog: '%e %B %Y%'
   count:
     at_least_pattern: '%{count}+'
   helpers:
@@ -154,7 +154,7 @@ ps:
         details: مهرباني وکړئ د ستونزې په اړه لږ نور مالومات هم ورکړئ (اړین دي).
       user:
         auth_provider: تاييد چمتو کوونکی
-        auth_uid: تاييدونکی کاريال
+        auth_uid: تاييدونکی کارن‌پېژند
         email: بریښنالیک
         new_email: د نوي بریښنالیک پته
         active: فعال
@@ -293,7 +293,7 @@ ps:
       title: اکاونټ سمول
       my_account: زمـــا اکاونټ
       current email address: اوسنۍ بریښنالیک پته
-      external auth: بهرنۍ پېژندنه
+      external auth: بېرونۍ تاييدي
       contributor_terms:
         heading: د ونډه‌اخېستونکي شرطونه
         agreed: تاسو په %{date} د ونډه‌اخيستونکو منښتونو سره همغږي وښوده.
@@ -334,7 +334,7 @@ ps:
           tou: د کارولو شرطونه
         readable_summary: د انسان په واسطه د لوستلو وړ لنډیز
         informal_translations: نارسمي ژباړې
-        continue: پر مخ تلل →
+        continue: دوام ورکول
         cancel: لغوه کول
         legale_select: 'د اوسېدو هېواد:'
         legale_names:
@@ -367,6 +367,8 @@ ps:
     download_xml: XML راکښته‌کول
     view_unredacted_history: د نه سانسور شوې تاریخچې کتل
     location: 'ځای:'
+    node:
+      title_html: 'غوټه: %{name}'
     way:
       title_html: 'لاره: %{name}'
       nodes: غوټې
@@ -383,6 +385,8 @@ ps:
         one: '%{count} غړی'
         other: '%{count} غړي'
     relation_member:
+      entry_html: د %{type} %{name}
+      entry_role_html: د %{role} په توگه د %{type} %{name}
       type:
         node: غوټه
         way: لاره
@@ -393,6 +397,7 @@ ps:
       title: ونه موندل شو
     timeout:
       title: د وخت د پای تېروتنه
+      sorry: وبښئ، د %{id} پېژند لرونکې %{type} اومتوک بياترلاسنې ډېر وخت ونيو.
       type:
         node: غوټه
         way: لاره
@@ -402,6 +407,7 @@ ps:
     redacted:
       redaction: ليک‌ سمون %{id}
       type:
+        node: غوټه
         way: لاره
         relation: اړيکه
     start_rjs:
@@ -409,6 +415,7 @@ ps:
       loading: د رابسیره کېدو په حال کې...
     tag_details:
       tags: نښلنونه
+      wikidata_link: ويکي‌اومتوک کې د دې %{page} توکی
       email_link: بریښنالیک %{email}
     versions_navigation:
       node_versions: د غوټې بل‌بڼې
@@ -417,7 +424,7 @@ ps:
       node: غوټه
       way: لاره
       relation: اړيکه
-      history: تېر پېښليک
+      history: پېښليک
       version: 'بڼه #%{version}'
       versions_label: 'بڼې:'
   feature_queries:
@@ -499,8 +506,13 @@ ps:
       comment: څرگندونه
       changesetxml: بدلون‌‌ټولگې اېکس‌اېم‌اېل
     paging_nav:
+      nodes_title: غوټې
+      nodes_paginated: له %{count} څخه %{x}-%{y} غوټې
       ways_title: لارې
+      ways_paginated: له %{count} څخه %{x}-%{y} لارې
       relations_title: اړيکې
+      relations_paginated: له %{count} څخه %{x}-%{y} اړيکې
+      range: له %{count} څخه %{x}-%{y}
     not_found_message:
       sorry: 'بښنه غواړم، د بدلون ټولګه #%{id} ونه موندل شوه.'
     timeout:
@@ -542,6 +554,7 @@ ps:
       no nearby users: نور کارنان نشته چې د څېرمه‌ځايونو د نخشه‌کولو اعتراف وکړي.
       followed_actions: د هغه کارنانو چارې چې تاسو يې څارئ
       followed_changesets: بدلون‌ټولگې
+      followed_diaries: ورځني يادښتونه
       nearby_actions: څېرمه کارنانو لپاره چارې
   notifications:
     missing_record:
@@ -597,6 +610,7 @@ ps:
       location: ځای
       use_map_link: نخشه کارول
     index:
+      title: د کارنانو ورځني يادښتونه
       in_language_title: په %{language} ورځني يادښتونه
     show:
       discussion: شننه
@@ -644,6 +658,10 @@ ps:
   errors:
     contact:
       contact: اړيکه
+    bad_request:
+      title: ناسمه غوښتنه
+    forbidden:
+      title: بډن
     internal_server_error:
       title: د کاريال تېروتنه
   export:
@@ -698,7 +716,7 @@ ps:
           brothel: کنجرتون
           bus_station: د بسونو تمځای
           cafe: کافي شاپ
-          car_wash: د موټر د مینځلو ځای
+          car_wash: موټر مينځی
           casino: قیمار خونه
           charging_station: بریښنايي چارج تمځای
           childcare: ماشوم‌ ساتنه
@@ -707,7 +725,7 @@ ps:
           clock: ساعت
           college: کالج
           courthouse: محکمه
-          crematorium: د مړو سوځولو ځای
+          crematorium: سوځنتون
           dentist: د غاښونو ډاکتر
           doctors: ډاکټران
           drinking_water: د څښلو اوبه
@@ -751,7 +769,7 @@ ps:
           university: پوهنتون
           waste_basket: د کثافاتو سطل
           watering_place: اوبه‌خوړ
-          water_point: د ابو سيمه
+          water_point: اوب‌سيمه
         boundary:
           national_park: ملي پارک
           postal_code: پوست‌  خونې کوډ
@@ -759,6 +777,11 @@ ps:
           timezone: د وخت زون
           "yes": پوله
         bridge:
+          aqueduct: اوبو پول
+          boardwalk: لرگينه پلې لار
+          suspension: ځوړند پول
+          swing: څرخېدونکی پول
+          viaduct: د درو پول
           "yes": پول
         building:
           apartment: اپارټمان استوګنځای
@@ -777,7 +800,7 @@ ps:
           garage: ګاراژ
           garages: موټر ګاراژ
           greenhouse: شنه‌ خونه
-          hangar: الوتکو تم‌ خونه
+          hangar: الوتکو تم‌خونه
           hospital: د روغتون ودانۍ
           hotel: د هوټل ودانۍ
           house: کور
@@ -827,7 +850,7 @@ ps:
           raceway: ځغاست‌لاره
           residential: استوگنيزه سړک
           rest_area: دمه ځی
-          road: واټ
+          road: سړک
           secondary: دوهمي سړک
           secondary_link: دوهمي سړک
           service: خدمتي سړک
@@ -841,13 +864,13 @@ ps:
           track: تگ لار
           traffic_mirror: ترافيکي ښيښه
           traffic_signals: ترافيکي اشارې
-          "yes": واټ
+          "yes": سړک
         historic:
           aircraft: تاریخي الوتکې
           building: تاريخي ودانۍ
           bunker: پټنځی
           cannon: تاريخي توپونه
-          castle: ماڼۍ
+          castle: کلا
           church: کليسا
           city_gate: ښار ور
           citywalls: ښار دېوالونه
@@ -874,6 +897,7 @@ ps:
         junction:
           "yes": پرېکون
         landuse:
+          allotments: باغدارۍ ځمکې
           basin: اوب‌ډنډ
           cemetery: هديره
           commercial: سوداګریزه سیمه
@@ -905,7 +929,9 @@ ps:
           stadium: لوبغالی
           swimming_pool: لمبلځی
         man_made:
+          advertising: تبيليغات
           antenna: انتن
+          bridge: پول
           bunker_silo: پټنځی
           crane: کرينگ
           lighthouse: رڼاڅلی
@@ -923,23 +949,49 @@ ps:
         natural:
           atoll: مرجاني ټاپو
           beach: سيندغاړه
+          forest: ځنگل
           hill: غونډۍ
           island: ټاپو
           land: ځمکه
           peak: څوکه
+          reef: سمندري گټان
+          ridge: غر لړۍ
           rock: ډبره
           saddle: زين
           sand: شگه
+          scree: شگلن کاڼي
+          scrub: اغزن بوټي
+          shingle: سين‌کاڼی
+          spring: چينه
           stone: تيږه
           strait: تنگی
           tree: ونه
+          tree_row: ونو ليکه
+          tundra: بې‌ونو سړه دښته
           valley: دره
           volcano: اورشيندغر
           water: اوبه
+          wetland: لنده ځمکه
           wood: ځنگل
+          "yes": طبيعي ځانگړنه
         office:
+          accountant: شمېرونکی
+          administrative: پازوالي
+          advertising_agency: تبليغاتي اداره
+          architect: معمار
+          association: ټولنه
           company: ملتون
           diplomatic: ديپلوماتيک دوتر
+          educational_institution: ښوونيزه اداره
+          employment_agency: کارموندنې اداره
+          energy_supplier: انرژۍ وړاندې کوونکی دوتر
+          lawyer: وکيل
+          newspaper: ورځپاڼې دونر
+          ngo: د نادولتي موسسو دفتر
+          religion: مذهبي دوتر
+          research: څېړنيز دوتر
+          tax_advisor: مالياتي سلاکار
+          travel_agent: سياحتي شرکت
           "yes": دوتر
         place:
           allotments: باغدارۍ ځمکې
@@ -947,13 +999,13 @@ ps:
           city: ښار
           city_block: ښار بلاک
           country: هېواد
-          county: هېواد
-          farm: فارم
+          county: ولسوالۍ
+          farm: کرونده
           hamlet: کوچنی کلی
           house: کور
           houses: کورونه
           island: ټاپو
-          islet: ټاپو
+          islet: ټاپوگی
           isolated_dwelling: جلا استوګنځای
           locality: بې خلکو سيمه
           municipality: ښاروالۍ
@@ -971,6 +1023,7 @@ ps:
           village: کلی
           "yes": ځای
         railway:
+          abandoned: پرېښودل‌شوې ريل‌لار
           rail: اورګاډی
           station: اورگاډي تمځی
           stop: د ریل ګاډي تمځای
@@ -1038,6 +1091,7 @@ ps:
           "yes": هټۍ
         tourism:
           apartment: د رخصتۍ اپارتمان
+          attraction: زړه‌راکښونتيا
           cabin: د گرځندوی کوټه
           caravan_site: کاروانځی
           gallery: انځورتون
@@ -1047,6 +1101,7 @@ ps:
           information: مالومات
           museum: موزيم
           picnic_site: مېله ځای
+          viewpoint: ليدځای
           zoo: ژوبڼ
         tunnel:
           "yes": تونل
@@ -1062,7 +1117,7 @@ ps:
           ditch: وياله
           dock: لنگرځی
           drain: لښتی
-          river: رود
+          river: سیند
           stream: لښتی
           wadi: خوړ
           waterfall: ځوړاوبی
@@ -1121,8 +1176,10 @@ ps:
   issues:
     index:
       title: ستونزې
+      select_status: دريځ غوره کړئ
       select_type: ډول ټاکل
       reported_user: راپور شوی کارن
+      not_managed: نا مهار شوی
       search: پلټل
       search_guidance: 'ستونزې پلټل:'
       states:
@@ -1136,15 +1193,28 @@ ps:
       status: دريځ
       reports: راپورونه
       last_updated: وروستۍ هم‌مهالېدنه
+      last_managed: وروستۍ مهارېدنه
       reporting_users: د کارنانو راپور ورکول
       reports_count:
         one: '%{count} راپور'
         other: '%{count} راپورونه'
+      reported_item: راپور شوی توکی
+      states:
+        ignored: له پامه غورځول شوی
+        open: پرانېستی
+        resolved: اوار‌شوی
     show:
+      no_reports: هېڅ راپور نشته
       report_created_at_html: لومړی خبر يې په %{datetime} کې ورکړل شوی
       last_resolved_at_html: وروستی ځل په %{datetime} کې هوار شوی
       last_updated_at_html: وروستی ځل په %{datetime} کې د %{displayname} له‌خوا هم‌مهاله
         شوی
+      actions: ستونزې چارې
+      resolve: اوار‌ول
+      ignore: بابېزل
+      reopen: بيا پرانېستل
+      read_reports: راپورونه ولولئ
+      new_reports: نوي راپورونه
     helper:
       reportable_heading:
         note_html: '%{title} په %{datetime_created} جوړ شوی، په %{datetime_updated}
@@ -1153,10 +1223,19 @@ ps:
   reports:
     new:
       categories:
+        diary_comment:
+          other_label: نور
         user:
           spam_label: دا کارن پېژنيال/بې‌کارليک لري
           offensive_label: دا کارن پېژنيال بربنډوونکی/سپکوونکی دی
           threat_label: دا کارن پېژنيال يو گواښ لري
+          vandal_label: دا کارن ورانکاری دی
+          other_label: نور
+        note:
+          spam_label: دا يادښت بې‌کارليک دی
+          personal_label: دا يادښت ځانواله اومتوکي لري
+          abusive_label: دا ناوړه يادښت دی
+          other_label: نور
   languages_panes:
     select_language_list:
       search_language: پلټل...
@@ -1276,17 +1355,35 @@ ps:
         ja: جاپاني
         ko: کوريايي
   layouts:
+    project_name:
+      title: پرانېستې‌کوڅې‌نخچه
+    logo:
+      alt_text: د پرانېستې‌کوڅې‌نخشې نښان
+    main_navigation: آرنی
+    layer_info: د پوړ مالومات
+    start_mapping: نخشه‌کول پيل کړئ
+    terms_of_use: د کارولو منښتونه
+    tou: د کارولو منښتونه
+    nothing_to_preview: مخکتنې لپاره څه نشته.
     learn_more: نور مالومات
     header:
+      about: په اړه
+      communities: ټولنې
+      copyright: لمېسل‌رېښتې
+      donate: بسپنه ورکول
       edit: سمول
+      edit_with: '%{editor} سره يې سم کړئ'
       export: بهر لېږل
       help: مرسته
       history: پېښليک یا تاریخ
       home: خپل کورني ځای ته تګ / د کور ځای ته تګ
+      issues: ستونزې
       log_out: وتل
       log_in: ننوتل
+      more: نور
       select_language: ژبه ټاکل
       sign_up: نوم‌ لينکه
+      navigation: آر چلند
     meta:
       openstreetmap_search: د پرانېستې‌کوڅې‌نخشې لټون
     select_language_button:
@@ -1300,16 +1397,31 @@ ps:
     follow_notification:
       see_their_profile: تاسو د دوی پېژنيال په %{userurl} کې کتلی شئ.
       see_their_profile_html: تاسو د دوی پېژنيال په %{userurl} کې کتلی شئ.
+    gpx_details:
+      details: 'ستاسو د دوتنې سپيناوی:'
+      filename: دوتنې‌نوم
+      url: وېبتړ
+      description: څرگنداوی
+      tags: نښلنونه
+      total_points: د ټکو ټولټال شمېر
+      imported_points: د رالېږدول شويو ټکو شمېر
     gpx_failure:
+      hi: '%{to_user} سلامونه،'
       more_info: 'د جي‌ پي‌اېکس (GPX) د واردولو د ستونزو او د هغو د مخنیوي په اړه
         نور مالومات په دې پته کې موندلی شئ: %{url}'
       more_info_html: د جي پي اېکس (GPX) د واردولو د ستونزو او د هغو د مخنیوي په اړه
         نور مالومات په %{url} کې موندلی شئ.
+    gpx_success:
+      hi: سلام %{to_user}،
+    signup_confirm:
+      greeting: سلام گرانه!
     email_confirm:
       greeting: سلام،
     lost_password:
       greeting: سلام،
     note_comment_notification:
+      anonymous: يو ورکنومی کارن
+      greeting: سلام،
       commented:
         subject_other: د [پرانېستې‌کوڅې‌نخشې] %{commenter} په هغه يادښت څرگندونه کړې
           چې تاسو ورسره لېوالتيا لرئ
@@ -1324,9 +1436,11 @@ ps:
       details_html: د یادښت په اړه د ځواب ویلو یا نورو مالوماتو لېدو لپاره پر %{url}
         کلیک وکړئ.
     changeset_comment_notification:
+      hi: سلام %{to_user}،
       commented:
         subject_other: د [پرانېستې‌کوڅې‌نخشې] %{commenter} په هغه بدلون‌ټولگه څرگندونه
           کړې چې تاسو ورسره لېوالتيا لرئ
+        partial_changeset_without_comment: بې څرگندونې
       details: د بدلون‌ ټولګې په اړه د ځواب ویلو یا نورو مالوماتو ترلاسه کولو لپاره
         پر %{url} کلیک وکړئ.
       details_html: د بدلون‌ټولګې په اړه د ځواب ورکولو یا د نورو مالوماتو لیدو لپاره
@@ -1404,14 +1518,35 @@ ps:
         advanced_preferences: پرمختللی
     basic_preferences:
       show:
+        title: زما غوره‌توبونه
         preferred_language: غوره‌شوې ژبه
+        preferred_site_color_scheme: د وېبځي د رنگ جوړښتي‌گارليک غوره‌کول
+        site_color_schemes:
+          auto: خپلکاره
+          light: روښانه
+          dark: تياره
+        preferred_map_color_scheme: د نخشې د رنگ جوړښتي‌گارليک غوره‌کول
+        map_color_schemes:
+          auto: د وېبپاڼې په څېر
+          light: روښانه
+          dark: تياره
+        preferred_editor_color_scheme: د سمونگر د رنگ جوړښتي‌گارليک غوره‌کول
         editor_color_schemes:
           auto: د وېبپاڼې په څېر
           light: روښانه
           dark: تياره بڼه
+        save: غوره‌توبونه هم‌مهالول
     notification_preferences:
       show:
+        title: د خبرتيا غوره‌توبونه
+        changeset_comment: د بدلون‌ټولگې څرگندونه
+        diary_comment: پر ورځني يادښت څرگندونه
         direct_message: نېغ پيغامونه
+        new_follower: نوي څارونکي
+        note_comment: د يادښت څرگندونې
+        save: غوره‌توبونه هم‌مهالول
+        delivery_mechanisms:
+          email: برېښليک
     advanced_preferences:
       show:
         title: زما پرمختللي تنځیمات
@@ -1495,21 +1630,33 @@ ps:
   sessions:
     new:
       tab_title: ننوتل
+      email or username: برېښليک پته يا کارن‌نوم
       password: پټنوم
+      remember: اوڼنې ياد ساتل
+      lost password link: پټنوم مو هېر شوی؟
       login_button: ننوتل
+      with external: يا درېیمې ډلې سره ننوتل
+      or: يا
     destroy:
       title: وتل
       logout_button: وتل
+    suspended_flash:
+      support: ملاتړ
   site:
     about_section:
+      local_knowledge_title: سيمه‌ييزه پوهه
       local_knowledge_html: اپن‌ سټریټ‌ مپ پر ځایي مالوماتو ټینګار کوي. ونډه‌وال هوايي
         انځورونه، جي‌پي‌اېس (GPS) وسایل او ساده ساحوي نقشې کاروي، ترڅو ډاډ ترلاسه
         کړي چې اوپن‌ سټریټ‌ مپ دقیق او تازه دی.
+      community_driven_title: د ټولنې لخوا پرمخ وړل شوی
       community_driven_1_html: |-
         اوپن سټریټ مپ پر ځایي مالوماتو ټینګار کوي. ونډه‌وال هوايي انځورونه، جي‌پي‌اېس وسایل او ساده ساحوي نقشې کاروي، ترڅو ډاډ ترلاسه کړي چې اوپن سټریټ مپ دقیق او نووښت دی.
 
         د اوپن سټریټ مپ ټولنه رنګارنګه، لېواله او هره ورځ د پراخېدو په حال کې ده. زموږ په ونډه‌والو کې د نقشې جوړونې مینه وال، د جي‌ای‌اېس مسلکي کسان، هغه انجنیران چې د اوپن سټریټ مپ سرورونه چلوي، هغه مرستندویان چې ناورین ځپلې سیمې په نقشه کې راولي، او ګڼ شمېر نور کسان شامل دي.
         د ټولنې په اړه د لا ډېرو مالوماتو لپاره، د %{osm_blog_link}، %{user_diaries_link}، %{community_blogs_link} او د %{osm_foundation_link} وېبپاڼه وګورئ.
+      community_driven_osm_blog: د پرانېستې‌کوڅې‌نخشې بلاگ
+      community_driven_osm_blog_url: https://blog.openstreetmap.org
+      partners_title: انډيوال
     copyright:
       foreign:
         title: د دې ژباړې په اړه
@@ -1530,11 +1677,28 @@ ps:
           لپاره %{osmf_license_page_link} ته ورشئ.
         credit_1_html: 'چېرې چې تاسو د پرانېستې کوڅې نخشې اومتوک کاروئ، نو اړينه ده
           چې تاسو لاندې دوه څيزونه ترسره کړئ:'
+        credit_3_v2025_attribution_guidelines: د ځانگړتيا لارښودکرښې
         trademarks_1_1_html: اوپن سټریټ مپ (OpenStreetMap)، د ذره‌بین نښان او سټېټ
           اف دي مپ (State of the Map) د اوپن سټریټ مپ بنسټ ثبت شوې سوداګریزې نښې دي.
           که د دې نښو د کارولو په اړه کومه پوښتنه لرئ، زموږ %{trademark_policy_link}
           وګورئ.
         services_title_html: اضافي خدمات
+        contributors_title_html: زموږ ونډه‌وال
+        contributors_at_austria: اوتريش
+        contributors_au_australia: استراليا
+        contributors_ca_canada: کاناډا
+        contributors_cz_czechia: چېک جمهوريت
+        contributors_fi_finland: فينلينډ
+        contributors_fr_france: فرانسه
+        contributors_hr_croatia: کرواسيا
+        contributors_nl_netherlands: هالينډ
+        contributors_nz_new_zealand: نيوزيلنډ
+        contributors_rs_serbia: سربيا
+        contributors_si_slovenia: سلووېنيا
+        contributors_es_spain: سپانيا
+        contributors_za_south_africa: سوېلي امريکا
+        contributors_gb_united_kingdom: انگلستان
+        contributors_2_contributors_page: ونډه اخيستونکو مخ
     not_public_flash:
       user_page_link: د کارن مخ
     export:
@@ -1573,7 +1737,12 @@ ps:
         cancel: لغوه کول
         download: راکښته‌کول
     fixthemap:
+      how_to_help:
+        title: څنگه مرسته وکړو
+        join_the_community:
+          title: دې ټولنې سره يوځای شئ
       other_concerns:
+        title: نورې اندېښنې
         concerns_html: که د مالوماتو د کارولو د څرنګوالي یا د منځپانګې په اړه کومه
           اندېښنه لرئ، د لا ډېرو قانوني مالوماتو لپاره زموږ %{copyright_link} وګورئ،
           یا اړوند %{working_group_link} سره اړیکه ونیسئ.
@@ -1582,9 +1751,13 @@ ps:
       introduction: د اوپن سټریټ مپ (OpenStreetMap) د پروژې د زده‌کړې، د پوښتنو او
         ځوابونو، او د نقشه‌کښنې د بېلابېلو موضوعاتو په اړه د ګډو بحثونو او لیکلو لپاره
         بېلابېلې سرچینې شته دي.
+      welcome:
+        url: /ښه راغلاست
       community:
         description: د اوپن سټریټ مپ (OpenStreetMap) په اړه د مرستې غوښتلو او خبرو
           اترو ګډ ځای.
+      mailing_lists:
+        title: برېښليکي لړليکونه
       irc:
         description: په زړه پورې بنډار په بېلابېلو ژبو او گڼو سکالوگانو.
     any_questions:
@@ -1611,15 +1784,38 @@ ps:
       basic_terms:
         a_tag_html: '%{tag} د یوې نقطې یا لارې په اړه د مالوماتو یوه کوچنۍ برخه ده،
           لکه د یوه رستورانټ نوم یا د یوه سړک د چټکتیا برید.'
+        editor: سمونگر
+        node: غوټه
         way: لار
+        tag: نښلن
+      rules:
+        imports: رالېږدونې
+    communities:
+      local_chapters:
+        title: سيمه‌ييز څپرکي
+      other_groups:
+        title: نورې ډلې
+  social_links:
+    show:
+      website: وېبځی
   legend_panes:
     show:
       entries:
         pedestrian: پلې لار
+        rail: ريل‌لار
+        train: اورگاډی
         cable_car: کيبلي موټر
         runway: د هوايي ډگر ځغاست‌ليکه
         apron: د هوايي ډگر تمځی
+        capital: پلازمېنه
+        city: ښار
+        orchard: باغ
+        vineyard: انگورباغ
         forest: ځنگل
+        wood: ځنگل
+        farmland: کرنيزه ځمکه
+        grass: واښه
+        meadow: څړځاي
         park: پارک
         lake: ډنډ
         reservoir: زېرمتون
@@ -1630,9 +1826,17 @@ ps:
         university: پوهنتون
   share_panes:
     show:
+      image: انځور
       only_layers_exported_as_image: 'یوازې لاندې قاتونه د انځور په توګه را ایستل
         کېدای شي:'
+      format: 'بڼه:'
+      scale: 'تله:'
+      custom_dimensions: دوديزه څنډې وټاکئ
+      download: راکښته‌کول
       downloading: راکښته‌کول...
+  webgl_error_panes:
+    show:
+      read_more_about_webgl: نور ولولئ
   traces:
     new:
       visibility_help: دا څه مانا لري؟
@@ -1640,20 +1844,28 @@ ps:
     edit:
       visibility_help: دا څه مانا لري؟
     show:
+      pending: په تمه
       filename: 'د فایل نوم:'
       download: راکښته‌کول
+      uploaded: 'راپورته شوي:'
       map: ځای په نخشه کې کتل
       edit: سمونگر کې يې پرانېځئ
       owner: 'خاوند:'
+      description: 'څرگنداوی:'
       tags: 'نښلنونه:'
       none: هېڅ
       edit_trace: د پل‌څار سپيناوی سمول
       delete_trace: د دې نښان ړنګول
       trace_not_found: پل‌څار ونه‌موندل شو!
+      visibility: 'ښکارېدنه:'
     trace:
+      pending: په تمه
+      more: نور
       view_map: پر نقشه کې د موقعیت کتل
       edit_map: سمونگر کې يې پرانېځئ
       public: ټولگړی
+      identifiable: پېژنداوي
+      private: پټواله
       details_without_tags_html: د %{user} له‌خوا %{time_ago}
     index:
       empty_title: تراوسه دلته هېڅ نشته
@@ -1670,6 +1882,7 @@ ps:
     legacy_visibilities:
       edit:
         filter:
+          any: پټواله او ټولواله
           apply: چاڼ
         empty: هېڅ ورېشون نښې له دې چاڼ سره سمون نه خوري.
         new_visibility: نوې څرگندتيا
@@ -1854,6 +2067,9 @@ ps:
     contribution_calendar:
       tooltip:
         no_contributions: په %{date} کې هېڅ ونډه نشته
+        contributions:
+          one: په %{date} %{count} ونډه
+          other: ه %{date} %{count} ونډې
     remote_edit:
       failed:
         title: سمون ناکام شو

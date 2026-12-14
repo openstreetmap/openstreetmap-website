@@ -16,6 +16,7 @@
 # Author: C933103
 # Author: Chimes
 # Author: Clover Yan
+# Author: DVXG
 # Author: David S. Hwang
 # Author: Deathkon
 # Author: Dimension
@@ -151,6 +152,10 @@ zh-CN:
           attributes:
             url:
               http_parse_error: URL应以http://或https://开头
+        trace:
+          attributes:
+            visibility:
+              cannot_change_to_legacy: 无法改回旧值
     models:
       acl: 访问控制列表
       changeset: 变更集
@@ -188,6 +193,12 @@ zh-CN:
       way_node: 路径节点
       way_tag: 路径标签
     attributes:
+      acl:
+        address: 地址
+        domain: 域名
+        mx: MX服务器
+        k: 键
+        v: 值
       diary_comment:
         body: 正文
       diary_entry:
@@ -217,6 +228,12 @@ zh-CN:
         gpx_file: 选择GPS轨迹文件
         visibility: 可见性
         tagstring: 标签
+      moderation_zone:
+        name: 名称
+        reason: 原因
+        zone: 区域
+        period: 时期
+        ends_at: 到期日期与时间
       message:
         sender: 发件人
         title: 主题
@@ -245,6 +262,12 @@ zh-CN:
         pass_crypt: 密码
         pass_crypt_confirmation: 确认密码
     help:
+      acl:
+        address: IP地址或CIDR网络块，例如192.0.2.0/24
+        domain: 电子邮件域名；子域名亦会匹配。
+        mx: 电子邮件域的MX服务器主机名
+        k: 以下选项之一：no_account_creation、allow_account_creation、no_note_comment、no_trace_download
+        v: 可选备注，例如：输入此项目的原因
       doorkeeper/application:
         confidential: 应用程序将在客户密钥可以保密时使用（本地移动应用程序和单页应用程序不保密）
         redirect_uri: 每个URI使用一行
@@ -294,6 +317,32 @@ zh-CN:
       x_years:
         one: '%{count}年前'
         other: '%{count}年前'
+    distance_in_words_in:
+      about_x_hours:
+        other: 约%{count}小时
+      about_x_months:
+        other: 约%{count}个月
+      about_x_years:
+        other: 约%{count}年
+      almost_x_years:
+        other: 将近%{count}年
+      half_a_minute: 半分钟
+      less_than_x_seconds:
+        other: 不到%{count}秒
+      less_than_x_minutes:
+        other: 不到%{count}分钟
+      over_x_years:
+        other: 超过%{count}年
+      x_seconds:
+        other: '%{count}秒'
+      x_minutes:
+        other: '%{count}分钟'
+      x_days:
+        other: '%{count}天'
+      x_months:
+        other: '%{count}个月'
+      x_years:
+        other: '%{count}年'
   editor:
     default: 默认（目前为 %{name}）
     id:
@@ -387,6 +436,8 @@ zh-CN:
         retain_notes: 您的地图注记与注记中的评论，如果有，将被保留，但不可见。
         retain_changeset_discussions: 您在变更集下的讨论，如果有，将被保留。
         retain_email: 您的电子邮件地址将被保留。
+        details_change_html: 您可以使用 %{settings_link} 页面更改您的显示名称或电子邮件地址，或者将您的帐户关联到第三方登录平台。您无需删除并重新创建帐户即可更改这些设置。
+        settings_page: 账户设置
         recent_editing_html: 因为您最近有做出编辑，目前无法删除您的账号。%{time} 后才可删除。
         confirm_delete: 您确定吗？
         cancel: 取消
@@ -428,6 +479,10 @@ zh-CN:
         successfully_declared: 您已成功声明您的编辑属于公有领域。
         already_declared: 您已成功声明您的编辑将在公有领域发布。
         did_not_confirm: 您仍未确认您将在公有领域发布您的编辑。
+    auth_deletions:
+      show:
+        title: 数据删除请求
+        body: '%{provider} ID %{id} 的数据已于 %{time} 删除，并且已与关联的OpenStreetMap帐户断开连接。'
   browse:
     deleted_ago_by_html: 由 %{user} 删除于 %{time_ago}
     edited_ago_by_html: 由%{user} 编辑于 %{time_ago}
@@ -505,6 +560,9 @@ zh-CN:
       colour_preview: '%{colour_value}的颜色预览'
       email_link: 电子邮件 %{email}
     versions_navigation:
+      node_versions: 节点版本
+      way_versions: 路径版本
+      relation_versions: 关系版本
       node: 节点
       way: 路径
       relation: 关系
@@ -521,10 +579,13 @@ zh-CN:
     index:
       node:
         title_html: 节点历史：%{name}
+        actions: 节点操作
       way:
         title_html: 路径历史：%{name}
+        actions: 路径操作
       relation:
         title_html: 关系历史：%{name}
+        actions: 关系操作
       older_versions: 较旧版本
       newer_versions: 较新版本
     actions:
@@ -628,6 +689,7 @@ zh-CN:
       hidden_comment_by_html: '%{user} 于 %{time_ago} 的隐藏评论'
       hide_comment: 隐藏
       unhide_comment: 取消隐藏
+      comment_link: 链接到此评论
       comment: 评论
       changesetxml: 变更集 XML
       osmchangexml: osmChange XML
@@ -664,6 +726,7 @@ zh-CN:
       latest_edit_html: '%{ago}的最后编辑：'
       no_edits: (无编辑)
       view_changeset_details: 查看变更集详情
+      actions: 用户操作
     popup:
       your location: 您的位置
       nearby mapper: 附近绘图者
@@ -3337,8 +3400,8 @@ zh-CN:
         active: 有效
         active_until_read: 直到读取后才激活
         read_html: 已读于%{time}
-        time_in_future_title: '%{time_absolute}; 于 %{time_relative}'
-        time_in_past_title: '%{time_absolute}; %{time_relative}'
+        time_in_future_title: '%{time_absolute}；%{time_relative}'
+        time_in_past_title: '%{time_absolute}；%{time_relative}'
     show:
       title: '%{block_on} 被 %{block_by} 封禁'
       heading_html: '%{block_on} 被 %{block_by} 封禁'
@@ -3452,7 +3515,7 @@ zh-CN:
         text: 自己贡献
       counter_warning_forum_link:
         text: 社区可以帮助你
-      advice: 您的注释会公开，并可能用于更新地图，所以不要输入个人信息，或是来自版权保护地图的信息或目录列表。
+      advice: 任何人都可以看见注释，即使他们没有登入OpenStreetMap账户！
       add: 添加注记
       error: 创建笔记时出错
     new_readonly:
