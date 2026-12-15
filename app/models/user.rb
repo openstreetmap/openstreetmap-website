@@ -13,7 +13,6 @@
 #  description          :text             default(""), not null
 #  home_lat             :float
 #  home_lon             :float
-#  home_zoom            :integer          default(3)
 #  pass_salt            :string
 #  email_valid          :boolean          default(FALSE), not null
 #  new_email            :string
@@ -51,6 +50,8 @@
 #
 
 class User < ApplicationRecord
+  self.ignored_columns += ["home_zoom"]
+
   include AASM
 
   has_many :traces, -> { where(:visible => true) }
@@ -123,7 +124,6 @@ class User < ApplicationRecord
   validates :pass_crypt, :confirmation => true, :length => 8..255
   validates :home_lat, :allow_nil => true, :numericality => true, :inclusion => { :in => -90..90 }
   validates :home_lon, :allow_nil => true, :numericality => true, :inclusion => { :in => -180..180 }
-  validates :home_zoom, :allow_nil => true, :numericality => { :only_integer => true }
   validates :preferred_editor, :inclusion => Editors::ALL_EDITORS, :allow_nil => true
   validates :auth_uid, :unless => proc { |u| u.auth_provider.nil? },
                        :uniqueness => { :scope => :auth_provider }
