@@ -23,6 +23,9 @@ class DiaryCommentsController < ApplicationController
       # Notify current subscribers of the new comment
       DiaryCommentNotifier.with(:record => @diary_comment).deliver_later
 
+      # Mark any unread notifications for this diary entry as read
+      ApplicationNotifier.mark_notifications_as_read(current_user, @diary_entry.comments)
+
       # Add the commenter to the subscribers if necessary
       @diary_entry.subscriptions.create(:user => current_user) unless @diary_entry.subscribers.exists?(current_user.id)
 

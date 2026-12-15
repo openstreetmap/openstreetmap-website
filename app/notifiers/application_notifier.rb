@@ -17,4 +17,10 @@ class ApplicationNotifier < Noticed::Event
       NoteCommentNotifier::Notification
     ].freeze
   end
+
+  def self.mark_notifications_as_read(user, records)
+    user.web_notifications.unread
+        .where(:event => Noticed::Event.where(:record_type => records.klass.polymorphic_name, :record_id => records.select(:id)))
+        .update(:read_at => Time.zone.now)
+  end
 end
