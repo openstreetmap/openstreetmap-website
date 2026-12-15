@@ -10,15 +10,13 @@ class UserTest < ActiveSupport::TestCase
                         :pass_crypt => nil,
                         :display_name => nil,
                         :home_lat => nil,
-                        :home_lon => nil,
-                        :home_zoom => nil)
+                        :home_lon => nil)
     assert_not_predicate user, :valid?
     assert_predicate user.errors[:email], :any?
     assert_predicate user.errors[:pass_crypt], :any?
     assert_predicate user.errors[:display_name], :any?
     assert_predicate user.errors[:home_lat], :none?
     assert_predicate user.errors[:home_lon], :none?
-    assert_predicate user.errors[:home_zoom], :none?
   end
 
   def test_unique_email

@@ -39,7 +39,7 @@ xml.tag! "user", :id => user.id,
     if user.home_location?
       xml.tag! "home", :lat => user.home_lat,
                        :lon => user.home_lon,
-                       :zoom => user.home_zoom
+                       :zoom => 3 # Arbitrary number for back compatibility
     end
     if user.languages
       xml.tag! "languages" do

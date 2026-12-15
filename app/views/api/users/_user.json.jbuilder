@@ -60,7 +60,7 @@ json.user do
       json.home do
         json.lat user.home_lat
         json.lon user.home_lon
-        json.zoom user.home_zoom
+        json.zoom 3 # Arbitrary number for back compatibility
       end
     end
 
