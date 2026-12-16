@@ -181,6 +181,7 @@ If you choose to use AI tools to help create pull requests, you should follow th
 * If you submit code that you don't understand, then you aren't actually helping anyone. Maintainers already have access to AI tools. If pasting the output into a PR is all that was required, then the maintainers would have done that themselves already.
 * Issues tagged for new contributors are meant as learning opportunities, not as items that need to be addressed with urgency. Using AI for these issues removes the opportunity to learn, both from you and other contributors.
 * If you submit a PR and the maintainers suspect that you haven't reviewed, tested, or understood the code, they may decline your PR without further discussion.
+* Please don't use an AI tool to open multiple pull requests. Bulk-opened pull requests will be closed without review. See also [Limits on Open Pull Requests](#limits-on-open-pull-requests).
 
 ## Submitting Changes
 
@@ -221,6 +222,17 @@ Please ensure your commit history is clean and avoid including "fixup" commits. 
 >
 > * Consider splitting your pull request into multiple PRs. If part of your work can be considered standalone, or is a foundation for the rest of your work, please submit it separately first.
 > * Avoid including "merge" commits. If your PR can no longer be merged cleanly (for example, an unrelated change to Gemfile.lock on master now conflicts with your PR) then please rebase your PR onto the latest master. This allows you to fix the conflicts, while keeping the PR a straightforward list of commits. If there are no conflicts, then there is no need to rebase anything.
+
+### Limits on Open Pull Requests
+
+Every pull request uses up the time and attention of the maintainers, which is our scarcest resource. Opening a pull request is easy, but reviewing one is not. To keep things manageable, we limit how many open pull requests each contributor can have at any one time:
+
+* If you have not had any pull requests merged yet, you can have at most **2** open pull requests.
+* Each pull request of yours that is merged raises your limit by one. For example, once you have had 2 pull requests merged, you can have up to 4 open at a time.
+
+Draft pull requests count towards your limit. If you are over your limit, the maintainers may close any of your pull requests without review. Please choose the ones that matter most to keep open, considering both the benefit to the project (how serious the bug is, or how significant the feature) and the cost of reviewing them.
+
+These limits are intended to discourage drive-by contributions. We would much rather work with people who have a long-term interest in the project, and who will respond to reviews and see their work through to being merged. If that describes you, then these limits will not feel significant for long.
 
 ## Localization (i18n)
 
