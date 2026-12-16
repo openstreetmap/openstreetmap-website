@@ -49,6 +49,29 @@ class ElementCurrentVersionTest < ApplicationSystemTestCase
     end
   end
 
+  test "Wikidata previews use the page language without language preferences" do
+    node = create(:node)
+    create(:node_tag, :node => node, :k => "brand:wikidata", :v => "Q42")
+
+    visit node_path(node, :locale => "")
+    assert_selector "button.wdt-preview"
+    assert_equal [], page.evaluate_script("OSM.preferred_languages")
+    page.execute_script(<<~JS)
+      const originalFetch = window.fetch;
+      window.fetch = function (url, options) {
+        if (!String(url).startsWith(OSM.WIKIDATA_API_URL)) return originalFetch.call(this, url, options);
+
+        const descriptions = { en: { language: "en", value: "Brand description" } };
+        const entities = { Q42: { id: "Q42", labels: {}, descriptions, claims: {}, sitelinks: {} } };
+        return Promise.resolve(new Response(JSON.stringify({ entities })));
+      };
+    JS
+    click_button :class => "wdt-preview"
+    within_sidebar do
+      assert_text "Brand description"
+    end
+  end
+
   test "shows a node with one version" do
     node = create(:node, :lat => 60, :lon => 30)
 

@@ -1,5 +1,6 @@
 let abortController = null;
 const languagesToRequest = [...new Set(OSM.preferred_languages.map(l => l.toLowerCase()))];
+if (!languagesToRequest.length) languagesToRequest.push(OSM.i18n.locale.toLowerCase());
 const wikisToRequest = [...new Set([...OSM.preferred_languages, "en"].map(l => l.split("-")[0] + "wiki"))];
 const isOfExpectedLanguage = ({ language }) => languagesToRequest[0].startsWith(language) || language === "mul";
 
