@@ -45,9 +45,18 @@ export default function (map) {
       case "node":
         if (typeof feature.lat === "undefined" || typeof feature.lon === "undefined") return;
         return L.circleMarker([feature.lat, feature.lon], featureStyle);
-      case "way":
+      case "way": {
         if (!feature.geometry?.length) return;
-        return L.polyline(feature.geometry.filter(p => p).map(p => [p.lat, p.lon]), featureStyle);
+
+        // Overpass returns null for nodes outside the clipped geometry.
+        const segments = [];
+        for (const [i, point] of feature.geometry.entries()) {
+          if (!point) continue;
+          if (!feature.geometry[i - 1]) segments.push([]);
+          segments.at(-1).push([point.lat, point.lon]);
+        }
+        return L.polyline(segments, featureStyle);
+      }
       case "relation":
         if (!feature.members?.length) return;
         return L.featureGroup(feature.members.map(featureGeometry).filter(g => g));

@@ -18,6 +18,33 @@ class QueryFeaturesSystemTest < ApplicationSystemTestCase
     assert_selector "#map .leaflet-overlay-pane path:not(.query-marker)"
   end
 
+  test "highlights clipped sections of a way without connecting them" do
+    visit "/#map=16/0/30"
+
+    within "#map" do
+      click_on "Query features"
+      stub_overpass :nearby_elements => [
+        {
+          "type" => "way",
+          "id" => 1,
+          "tags" => { "name" => "Lake" },
+          "geometry" => [
+            { "lat" => 0.001, "lon" => 29.998 },
+            { "lat" => 0.001, "lon" => 29.992 },
+            nil,
+            { "lat" => -0.001, "lon" => 30.008 },
+            { "lat" => -0.001, "lon" => 30.002 }
+          ]
+        }
+      ]
+      click
+    end
+
+    find_link("Lake").hover
+    path = find("#map .leaflet-overlay-pane path:not(.query-marker)")
+    assert_equal 2, path["d"].count("M")
+  end
+
   test "sorts enclosing features correctly" do
     visit "/#map=15/54.18315/7.88473"
 
