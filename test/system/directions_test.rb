@@ -3,6 +3,19 @@
 require "application_system_test_case"
 
 class DirectionsSystemTest < ApplicationSystemTestCase
+  test "opening a route respects the map position in the link" do
+    visit directions_path
+    assert_selector ".directions_form"
+
+    stub_straight_routing
+    stub_disable_reverse_geocoding
+
+    execute_script "OSM.router.route('/directions?route=60,30;61,31#map=15/60.5/30.5')"
+
+    assert_selector "#directions_route", :text => "Start here"
+    assert_equal "#map=15/60.5/30.5", evaluate_script("location.hash")
+  end
+
   test "updates route output on mode change" do
     visit directions_path
 

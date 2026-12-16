@@ -7,6 +7,7 @@ export default function (map) {
   let currentController = null; // the AbortController for the current route request if a route request is in progress
   let lastLocation = null;
   let chosenEngine;
+  let initialHash = "";
 
   let sidebarReadyPromise = null;
 
@@ -102,15 +103,18 @@ export default function (map) {
 
     $(".navbar-toggler:not(.collapsed)").trigger("click");
 
+    const hash = initialHash;
+    map.setSidebarOverlaid(false);
+    if (hash) map.setState(OSM.parseHash(hash), { animate: false });
+
     OSM.router.replace("/directions?" + new URLSearchParams({
       engine: chosenEngine.id,
       route: points.map(p => `${p.lat},${p.lng}`).join(";")
-    }));
+    }) + hash);
 
     $("#directions_loader").prop("hidden", false);
     $("#directions_error").prop("hidden", true).empty();
     $("#directions_route").prop("hidden", true);
-    map.setSidebarOverlaid(false);
     const requestController = new AbortController();
     currentController = requestController;
     chosenEngine.getRoute(points, requestController.signal).then(async function (route) {
@@ -118,7 +122,7 @@ export default function (map) {
       $("#directions_route").prop("hidden", false);
       routeOutput.write(route);
 
-      if (fitRoute) {
+      if (fitRoute && !hash) {
         routeOutput.fit();
       }
     }).catch(async function (error) {
@@ -211,8 +215,11 @@ export default function (map) {
     if (params.has("engine")) setEngine(params.get("engine"));
 
     const lastLocationAsString = lastLocation ? `${lastLocation.lat}, ${lastLocation.lng}` : "";
+    // Setting both coordinates starts the route request synchronously.
+    initialHash = OSM.parseHash().center ? location.hash : "";
     endpoints[0].setValue(params.get("from") || route[0] || lastLocationAsString);
     endpoints[1].setValue(params.get("to") || route[1] || "");
+    initialHash = "";
   }
 
   function enableListeners() {
