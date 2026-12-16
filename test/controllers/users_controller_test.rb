@@ -376,6 +376,11 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     create(:diary_entry, :user => user, :title => "Second Entry", :body => "Second body")
     create(:diary_entry, :user => user, :title => "Third Entry", :body => "Third body")
     create(:diary_entry, :user => user, :title => "Fourth Entry", :body => "Fourth body")
+
+    get user_path(user)
+    assert_response :success
+    assert_select "a[href='#{user_diary_entries_path(user)}']", :text => "#{user.display_name}'s Diary", :count => 0
+
     create(:diary_entry, :user => user, :title => "Fifth Entry", :body => "Fifth body")
 
     get user_path(user)
@@ -388,6 +393,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_select ".card-title a", "Third Entry"
     assert_select ".card-title a", "Second Entry"
     assert_select ".card-title a", { :text => "First Entry", :count => 0 }
+    assert_select "a[href='#{user_diary_entries_path(user)}']", :text => "#{user.display_name}'s Diary", :count => 1
   end
 
   def test_show_profile_diaries_with_comments
