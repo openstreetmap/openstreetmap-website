@@ -20,6 +20,20 @@ class IndexTest < ApplicationSystemTestCase
     end
   end
 
+  test "shows the selected area in the export coordinates" do
+    visit "/export#map=9/51.25/0.25"
+
+    within ".export_form" do
+      assert_field "minlon", :with => /\d/
+      original_value = find_field("minlon").value
+
+      click_on "Manually select a different area"
+
+      assert_no_field "minlon", :with => original_value
+      assert_operator find_field("minlon").value.to_f, :>, original_value.to_f
+    end
+  end
+
   test "should remove and add an overlay on share button click" do
     node = create(:node)
 

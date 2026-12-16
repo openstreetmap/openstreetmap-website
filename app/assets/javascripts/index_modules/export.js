@@ -27,7 +27,7 @@ export default function (map) {
 
     locationFilter.setBounds(map.getBounds().pad(-0.2));
     locationFilter.enable();
-    validateControls();
+    update();
   }
 
   function update() {
