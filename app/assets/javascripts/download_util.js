@@ -55,7 +55,7 @@ OSM.turboHtmlResponseHandler = function (event) {
   }
 };
 
-OSM.displayLoadError = function (message, close) {
+OSM.displayLoadError = function (message, close, action) {
   $("#browse_status").html(
     $("<div class='p-3'>").append(
       $("<div class='d-flex'>").append(
@@ -66,5 +66,6 @@ OSM.displayLoadError = function (message, close) {
             .attr("aria-label", OSM.i18n.t("javascripts.close"))
             .on("click", close))),
       $("<p class='alert alert-warning'>")
-        .text(OSM.i18n.t("browse.start_rjs.feature_error", { message: message }))));
+        .text(OSM.i18n.t("browse.start_rjs.feature_error", { message: message })),
+      action));
 };

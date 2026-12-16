@@ -154,9 +154,13 @@ OSM.initializeDataLayer = function (map) {
       .catch(function (error) {
         if (error.name === "AbortError") return;
 
+        const disableButton = $("<button type='button' class='btn btn-link d-block mx-auto'>")
+          .text(OSM.i18n.t("browse.start_rjs.disable_data"))
+          .on("click", () => map.removeLayer(dataLayer));
+
         OSM.displayLoadError(error?.message, () => {
           $("#browse_status").empty();
-        });
+        }, disableButton);
       })
       .finally(() => {
         dataLoader = null;
