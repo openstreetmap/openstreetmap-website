@@ -164,7 +164,7 @@ L.OSM.share = function (options) {
       let scale = $("#mapnik_scale").val();
       const size = L.bounds(L.CRS.EPSG3857.project(bounds.getSouthWest()),
                             L.CRS.EPSG3857.project(bounds.getNorthEast())).getSize(),
-            maxScale = Math.floor(Math.sqrt(size.x * size.y / 0.3136));
+            maxScale = Math.sqrt(size.x * size.y / 0.3136);
 
       $("#mapnik_minlon").val(bounds.getWest());
       $("#mapnik_minlat").val(bounds.getSouth());
