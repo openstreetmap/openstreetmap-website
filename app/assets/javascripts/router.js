@@ -202,9 +202,11 @@ OSM.Router = function (map, rts) {
     document.body.removeChild(link);
   };
 
-  for (const e of ["moveend", "baselayerchange", "overlayadd", "overlayremove"]) {
-    map.on(e, router.updateHash);
-  }
+  map.on("moveend baselayerchange", router.updateHash);
+  map.on("overlayadd overlayremove", function (e) {
+    // Temporary object highlights are not part of the map hash.
+    if (e.layer?.options?.code) router.updateHash();
+  });
   $(window).on("hashchange", router.hashUpdated);
 
   return router;
