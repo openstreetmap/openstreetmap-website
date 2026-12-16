@@ -39,7 +39,7 @@ class DeliverableEmailValidatorTest < ActiveSupport::TestCase
     v = Validatable.new
 
     invalid = ["/ab@example.com", "|ab@example.com", "\"a@b\"@example.com",
-               "a%b@example.com", "a!b@example.com"]
+               "a%b@example.com", "a!b@example.com", "=?utf-8?q?=61?=@example.com"]
 
     invalid.each do |email|
       v.email = email
