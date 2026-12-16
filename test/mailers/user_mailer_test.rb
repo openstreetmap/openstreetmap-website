@@ -38,6 +38,7 @@ class UserMailerTest < ActionMailer::TestCase
     )
     assert_match(ERB::Util.html_escape_once(confirmation_url), email.html_part.body.to_s)
     assert_match(confirmation_url, email.text_part.body.to_s)
+    assert_match(/line-height: 1\.5/, email.html_part.body.to_s)
   end
 
   def test_email_confirm_new_email_cleared
@@ -125,6 +126,7 @@ class UserMailerTest < ActionMailer::TestCase
     assert_match("Jack & Jill <br>", email.text_part.body.to_s)
     assert_match("Jack &amp; Jill &lt;br&gt;", email.html_part.body.to_s)
     assert_match(/<html lang=/, email.html_part.body.to_s)
+    assert_match(/line-height: 1\.5/, email.html_part.body.to_s)
   end
 
   def test_message_notification_avatar
