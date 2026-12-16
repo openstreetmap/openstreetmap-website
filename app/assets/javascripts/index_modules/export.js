@@ -4,7 +4,7 @@ export default function (map) {
   const locationFilter = new L.LocationFilter({
     enableButton: false,
     adjustButton: false
-  }).on("change", update);
+  }).on("change", e => update(e.bounds));
 
   function getBounds() {
     return L.latLngBounds(
@@ -27,11 +27,15 @@ export default function (map) {
 
     locationFilter.setBounds(map.getBounds().pad(-0.2));
     locationFilter.enable();
-    update();
+    update(locationFilter.getBounds());
   }
 
-  function update() {
-    setBounds(locationFilter.isEnabled() ? locationFilter.getBounds() : map.getBounds());
+  function mapMoved() {
+    if (!locationFilter.isEnabled()) update(map.getBounds());
+  }
+
+  function update(bounds) {
+    setBounds(bounds);
     validateControls();
   }
 
@@ -87,7 +91,7 @@ export default function (map) {
     init() {
       map
         .addLayer(locationFilter)
-        .on("moveend", update);
+        .on("moveend", mapMoved);
 
       $("#maxlat, #minlon, #maxlon, #minlat").change(boundsChanged);
       $("#drag_box").click(enableFilter);
@@ -113,14 +117,14 @@ export default function (map) {
         }
       });
 
-      update();
+      update(map.getBounds());
       return map.getState();
     },
 
     unload() {
       map
         .removeLayer(locationFilter)
-        .off("moveend", update);
+        .off("moveend", mapMoved);
     }
   };
 }

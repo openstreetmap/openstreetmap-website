@@ -20,6 +20,23 @@ class IndexTest < ApplicationSystemTestCase
     end
   end
 
+  test "keeps typed export coordinates when the map finishes moving" do
+    visit "/export#map=9/51.25/0.25"
+
+    within ".export_form" do
+      click_on "Manually select a different area"
+      fill_in "minlon", :with => "0"
+      # Moving to the next field commits the previous one, which pans the map
+      fill_in "maxlon", :with => "0.5"
+    end
+
+    # Leaflet sets this class on the map while a pan is animating
+    assert_selector "#map .leaflet-pan-anim"
+    assert_no_selector "#map .leaflet-pan-anim"
+
+    assert_field "maxlon", :with => "0.5"
+  end
+
   test "shows the selected area in the export coordinates" do
     visit "/export#map=9/51.25/0.25"
 
