@@ -15,6 +15,16 @@ class NodesControllerTest < ActionDispatch::IntegrationTest
   def test_show
     node = create(:node)
     sidebar_browse_check :node_path, node.id, "elements/show"
+    assert_dom "a .changeset_num_comments", :count => 0
+  end
+
+  def test_show_links_the_changeset_comment_count
+    node = create(:node)
+    create(:changeset_comment, :changeset => node.changeset)
+
+    get node_path(node)
+
+    assert_dom "a[href='#{changeset_path(node.changeset)}'] .changeset_num_comments", :text => "1"
   end
 
   def test_show_timeout
