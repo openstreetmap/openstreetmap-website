@@ -73,6 +73,22 @@ class I18nTest < ActiveSupport::TestCase
       end
     end
 
+    test "#{code} date formats" do
+      assert_nothing_raised do
+        yml.dig(code, "date", "formats")&.each_value do |format|
+          I18n.l(Date.new(2026, 1, 1), :format => format, :locale => code)
+        end
+      end
+    end
+
+    test "#{code} time formats" do
+      assert_nothing_raised do
+        yml.dig(code, "time", "formats")&.each_value do |format|
+          I18n.l(Time.utc(2026, 1, 1, 1, 1, 1), :format => format, :locale => code)
+        end
+      end
+    end
+
     test "#{code} present once in ui_languages.yml" do
       assert_equal(1, AVAILABLE_LANGUAGES.count { |language| language[:code] == code })
     end
