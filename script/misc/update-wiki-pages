@@ -72,6 +72,12 @@ for my $lang ('', map { "${_}:" } qw[ Pt Fi De It HU Cz Fr RU Pl ]) {
     ok(1, "    Got $cnt value pages");
     $count{value} += $cnt;
 
+    # Relation pages
+    ok(1, "    Getting relation pages");
+    $cnt = stick_content_in_hash("tag", "Template:${lang}RelationDescription", \%feature, "Relation", "type=", "Relation");
+    ok(1, "    Got $cnt relation pages");
+    $count{relation} += $cnt;
+
     # ChangesetKey pages
     ok(1, "    Getting changeset key pages");
     $cnt = stick_content_in_hash("key", "Template:${lang}ChangesetKeyDescription", \%feature, "ChangesetKey");
@@ -79,7 +85,7 @@ for my $lang ('', map { "${_}:" } qw[ Pt Fi De It HU Cz Fr RU Pl ]) {
     $count{changesetkey} += $cnt;
 }
 
-ok(1, "Got a total of $count{$_} ${_}s") for qw[ key keyprefix changesetkey value ];
+ok(1, "Got a total of $count{$_} ${_}s") for qw[ key keyprefix changesetkey relation value ];
 
 # Dump to .yml file
 open my $out, ">", $out_file or die "Can't open file '$out_file' supplied on the command line";
@@ -93,9 +99,11 @@ exit 0;
 
 sub stick_content_in_hash
 {
-    my ($key, $title, $hash, $namespace) = @_;
+    my ($key, $title, $hash, $namespace, $key_prefix, $title_namespace) = @_;
     my $ukey = ucfirst $key;
     $namespace ||= $ukey;
+    $title_namespace ||= $ukey;
+    $key_prefix //= "";
 
     my $space_to_underscore = sub {
         my $txt = shift;
@@ -112,13 +120,13 @@ sub stick_content_in_hash
         my $title = $link->{title};
         my $lang;
         my $key_name;
-        if ($title =~ /^($namespace|$ukey):(?<key_name>.*?)$/) {
+        if ($title =~ /^($namespace|$title_namespace):(?<key_name>.*?)$/) {
             # English by default
             $lang = "en";
-            $key_name = $space_to_underscore->($+{key_name});
-        } elsif ($title =~ /^(?<lang>[^:]+):$ukey:(?<key_name>.*?)$/) {
+            $key_name = $space_to_underscore->($key_prefix . $+{key_name});
+        } elsif ($title =~ /^(?<lang>[^:]+):$title_namespace:(?<key_name>.*?)$/) {
             $lang = lc $+{lang};
-            $key_name = $space_to_underscore->($+{key_name});
+            $key_name = $space_to_underscore->($key_prefix . $+{key_name});
         }
         if ($lang && !exists($hash->{$lang}->{$key}->{$key_name})) {
             $hash->{$lang}->{$key}->{$key_name} = $title;

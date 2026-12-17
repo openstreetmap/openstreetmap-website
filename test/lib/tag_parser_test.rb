@@ -33,6 +33,20 @@ class TagParserTest < ActiveSupport::TestCase
     end
   end
 
+  def test_parse_value_relation_wiki_links
+    links = TagParser.parse_value("type", "multipolygon")
+    assert_equal [{ :text => "multipolygon", :url => "https://wiki.openstreetmap.org/wiki/Tag:type=multipolygon?uselang=en", :type => :"wiki_link.tag", :key => "type", :value => "multipolygon" }], links
+
+    # Relation description pages are used when no type tag page exists
+    I18n.with_locale "fr" do
+      links = TagParser.parse_value("type", "multipolygon")
+      assert_equal [{ :text => "multipolygon", :url => "https://wiki.openstreetmap.org/wiki/FR:Relation:multipolygon?uselang=fr", :type => :"wiki_link.tag", :key => "type", :value => "multipolygon" }], links
+    end
+
+    links = TagParser.parse_value("type", "benchmark")
+    assert_equal [{ :text => "benchmark", :url => "https://wiki.openstreetmap.org/wiki/Tag:type=benchmark?uselang=en", :type => :"wiki_link.tag", :key => "type", :value => "benchmark" }], links
+  end
+
   def test_parse_value_wikidata_links
     # URLs ignored
     links = TagParser.parse_value("wikidata", "http://www.wikidata.org/entity/Q1")
