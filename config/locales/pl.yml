@@ -214,6 +214,7 @@ pl:
         reason: Powód
         zone: Strefa
         period: Okres
+        ends_at: Data i godzina wygaśnięcia
       message:
         sender: Nadawca
         title: Temat
@@ -440,6 +441,7 @@ pl:
         retain_changeset_discussions: Twoje ewentualne komentarze pod zestawami zmian
           zostaną zachowane.
         retain_email: Twój adres e-mail zostanie zachowany.
+        settings_page: Ustawienia konta
         recent_editing_html: Ponieważ niedawno wykonano edycję, Twoje konto nie może
           zostać obecnie usunięte. Usunięcie będzie możliwe za %{time}.
         confirm_delete: Na pewno?
@@ -745,6 +747,7 @@ pl:
       hidden_comment_by_html: Ukryty komentarz od użytkownika %{user} %{time_ago}
       hide_comment: ukryj
       unhide_comment: pokaż
+      comment_link: Link do tego komentarza
       comment: Skomentuj
       changesetxml: XML w formacie zestawu zmian
       osmchangexml: XML w formacie osmChange
@@ -804,12 +807,16 @@ pl:
       nearby_changesets: pobliskie zestawy zmian
       nearby_diaries: pobliskie wpisy w dziennikach
   notifications:
+    missing_record:
+      body: Niestety to nie jest już dostępne
     index:
       title: Powiadomienia
       no_notifications: Obecnie brak powiadomień
       point_to_preferences_html: Możesz dostosować sposób otrzymywania powiadomień
         w %{link}.
       link_text: sekcja preferencji
+      mark_selected_read: Oznacz wybrane jako przeczytane
+      mark_selected_unread: Oznacz wybrane jako nieprzeczytane
     changeset_comment:
       headline: Komentarz do zestawu zmian
       description_with_summary_html: Użytkownik %{commenter_name_with_link} zostawił
@@ -2549,6 +2556,8 @@ pl:
         keep image: Pozostaw dotychczasowy obraz
         delete image: Usuń aktualny obraz
         replace image: Zmień aktualny obraz
+        image upload hint: (PNG, JPEG, GIF, WebP, TIFF, HEIC lub AVIF do %{max_size};
+          najlepiej sprawdzają się obrazy kwadratowe o wymiarach co najmniej 100x100)
       update:
         success: Zaktualizowano obraz.
         failure: Nie udało się zaktualizować obrazu.
@@ -3325,11 +3334,26 @@ pl:
         empty: Żadne stare ślady nie pasują do tego filtra.
         new_visibility: Nowa widoczność
         no_undo: Tej zmiany nie można cofnąć.
+        button:
+          one: Zmień %{count} ślad
+          few: Zmień %{count} ślady
+          many: Zmień %{count} śladów
+          other: Zmień %{count} śladów
         confirmation:
           header: Potwierdź zmianę widoczności
+          body:
+            one: Zmienić widoczność %{count} śladu? Tego nie można cofnąć.
+            few: Zmienić widoczność %{count} śladów? Tego nie można cofnąć.
+            many: Zmienić widoczność %{count} śladów? Tego nie można cofnąć.
+            other: Zmienić widoczność %{count} śladu? Tego nie można cofnąć.
           cancel: Anuluj
           confirm: Zmień widoczność
       update:
+        updated:
+          one: Zmieniono widoczność %{count} śladu.
+          few: Zmieniono widoczność %{count} śladów.
+          many: Zmieniono widoczność %{count} śladów.
+          other: Zmieniono widoczność %{count} śladu.
         invalid_visibility: Proszę wybrać widoczność do której chcesz zmienić.
     offline_warning:
       message: System przesyłania plików GPX jest obecnie niedostępny
