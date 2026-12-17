@@ -76,13 +76,13 @@ be-Tarask:
       old_node: Стары вузел
       old_node_tag: Стары тэґ вузлу
       old_relation: Стары зьвязак
-      old_relation_member: Стары член зьвязку
+      old_relation_member: Стары удзельнік зьвязку
       old_relation_tag: Стары тэґ зьвязку
       old_way: Старая лінія
       old_way_node: Стары вузел лініі
       old_way_tag: Стары тэґ лініі
       relation: Зьвязак
-      relation_member: Член зьвязку
+      relation_member: Удзельнік зьвязку
       relation_tag: Тэґ зьвязку
       report: скаргу
       session: Сэсыя
@@ -136,6 +136,7 @@ be-Tarask:
         reason: Прычына
         zone: Зона
         period: Пэрыяд
+        ends_at: Дата ды час тэрміну дзеі
       message:
         sender: Адпраўнік
         title: Тэма
@@ -166,6 +167,11 @@ be-Tarask:
     help:
       acl:
         address: IP-адрас ці сетка CIDR, напрыклад, 192.0.2.0/24
+        domain: Дамэн электроннай пошты; паддамэны таксама пасуюць
+        mx: Імя госту MX-сэрвера для дамэну электроннай пошты
+        k: 'Адзін з: no_account_creation, allow_account _creation, no_note_comment,
+          no_trace_download'
+        v: Дадатковая заўвага, напрыклад, прычына гэтага запісу
       doorkeeper/application:
         confidential: Праґрама будзе выкарыстоўвацца там, дзе кліенцкі сакрэтны ключ
           можа захоўвацца канфідэнцыйна (родныя мабільныя і аднастаронкавыя праґрамы
@@ -229,7 +235,53 @@ be-Tarask:
         few: прыблізна за %{count} гадзіны
         many: прыблізна за %{count} гадзін
         other: ""
+      about_x_months:
+        one: цягам месяцу
+        other: цягам %{count} месяцаў
+      about_x_years:
+        one: цягам року
+        other: цягам %{count} рокаў
+      almost_x_years:
+        one: прыблізна за %{count} рік
+        few: прыблізна за %{count} рокі
+        many: прыблізна за %{count} рокаў
+        other: ""
       half_a_minute: за палову хвіліны
+      less_than_x_seconds:
+        one: менш за %{count} сэкунду
+        other: менш за %{count} сэкунды
+      less_than_x_minutes:
+        one: менш за %{count} хвіліну
+        other: менш за %{count} хвіліны
+      over_x_years:
+        one: больш за %{count} рок
+        few: больш за %{count} рокі
+        other: больш за %{count} рокаў
+      x_seconds:
+        one: за %{count} сэкунду
+        few: за %{count} сэкунды
+        many: за %{count} сэкунд
+        other: ""
+      x_minutes:
+        one: за %{count} хвіліну
+        few: за %{count} хвіліны
+        many: за %{count} хвілін
+        other: ""
+      x_days:
+        one: за %{count} дзень
+        few: за %{count} дні
+        many: за %{count} дзён
+        other: ""
+      x_months:
+        one: за %{count} месяц
+        few: за %{count} месяцы
+        many: за %{count} месяцаў
+        other: ""
+      x_years:
+        one: за %{count} рок
+        few: зп %{count} рокі
+        many: за %{count} рокаў
+        other: ""
   editor:
     default: Перадвызначаны (цяпер %{name})
     id:
@@ -280,8 +332,8 @@ be-Tarask:
         heading: Умовы ўдзельніцтва
         agreed: '%{date} Вы згадзіліся з новымі ўмовамі ўдзельніцтва.'
         not_agreed: Вы яшчэ не згадзіліся з умовамі ўдзельніцтва.
-        agreed_with_pd: Вы таксама заявілі, што ўважаеце свой унёсак Народным Здабыткам.
-        not_agreed_with_pd: Вы не пазначылі, што ўважаеце свой унёсак Народным Здабыткам.
+        agreed_with_pd: Вы таксама заявілі, што ўважаеце свой уклад Народным Здабыткам.
+        not_agreed_with_pd: Вы не пазначылі, што ўважаеце свой уклад Народным Здабыткам.
         review: Знаёмства з умовамі
         review_and_accept: Азнаёміцца й прыняць Умовы
         consider_pd: Уважаць Народным Здабыткам
@@ -335,7 +387,11 @@ be-Tarask:
         retain_changeset_discussions: Калі ёсьць абмяркаваньні набору зьменаў, яны
           будуць захаваны.
         retain_email: Адрас электроннай пошты будзе захаваны.
-        settings_page: старонка налад
+        details_change_html: Скарыстаць старонку %{settings_link}, каб зьмяніць бачнае
+          імя ці адрас электроннае пошты, або каб зьвязаць рахунак з вонкавым сэрвісам
+          уваходу. Каб зьмяніць гэтыя налады, выдаляць і наноў ствараць рахунак ня
+          трэба.
+        settings_page: Налады рахунку
         recent_editing_html: З таго што вы нядаўна рабілі рэдагаваньні, ваш рахунак
           пакуль што нельга выдаліць. Выдаленьне магчыма праз %{time}.
         confirm_delete: Вы ўпэўненыя?
@@ -349,7 +405,7 @@ be-Tarask:
           й умовы ўжываньня, потым пастаўце абедзьве птушачкі і націсьніце кнопку
           працягнуць.
         contributor_terms_explain: Гэтае пагадненьне вызначае ўмовы вашага існага
-          ці будучага ўнёску.
+          ці будучага ўкладу.
         read_ct: Я прачытаў(-ла) і згодны(-на) з вышэйзгаданымі ўмовамі ўдзельніцтва
         tou_explain:
           html: Гэтыя %{tou_link} рэгулююць ужываньне сайта ды іншай інфраструктурай,
@@ -378,15 +434,15 @@ be-Tarask:
         terms_declined_link: на гэтай старонцы
     pd_declarations:
       show:
-        title: Уважаць мой унёсак Народным Здабыткам
-        consider_pd: Я ўважаю мой унёсак Народным Здабыткам
-        consider_pd_why: Чаму варта ўважаць мой унёсак Народным Здабыткам?
+        title: Уважаць мой уклад Народным Здабыткам
+        consider_pd: Я ўважаю мой уклад Народным Здабыткам
+        consider_pd_why: Чаму варта ўважаць мой уклад Народным Здабыткам?
         confirm: Пацьвердзіць
       create:
-        successfully_declared: Вы пасьпяхова заявілі, што ўважаеце свой унёсак Народным
+        successfully_declared: Вы пасьпяхова заявілі, што ўважаеце свой уклад Народным
           Здабыткам.
-        already_declared: Вы ўжо заявілі, што ўважаеце свой унёсак Народным Здабыткам.
-        did_not_confirm: Вы не пацьвердзілі, што ўважаеце свой унёсак Народным Здабыткам.
+        already_declared: Вы ўжо заявілі, што ўважаеце свой уклад Народным Здабыткам.
+        did_not_confirm: Вы не пацьвердзілі, што ўважаеце свой уклад Народным Здабыткам.
     auth_deletions:
       show:
         title: Запыт выдаленьня зьвестак
@@ -429,12 +485,12 @@ be-Tarask:
         other: частка ліній %{related_ways}
     relation:
       title_html: 'Зьвязак: %{name}'
-      members: Члены
+      members: Удзелньікі
       members_count:
-        one: '%{count} член'
-        few: '%{count} члены'
-        many: '%{count} членаў'
-        other: '%{count} членаў'
+        one: '%{count} удзельнік'
+        few: '%{count} удзельнікі'
+        many: '%{count} удзельнікаў'
+        other: '%{count} удзельнікаў'
     relation_member:
       entry_role_html: '%{type} %{name} як %{role}'
       type:
@@ -557,7 +613,7 @@ be-Tarask:
     not_found_message:
       sorry: 'На жаль, зьвязак #%{id} вэрсіі %{version} ня знойдзены.'
     timeout:
-      sorry: На жаль, сьпіс членаў зьвязка з ідэнтыфікатарам %{id} занадта вялікі
+      sorry: На жаль, сьпіс удзельнікаў зьвязку з ідэнтыфікатарам %{id} занадта вялікі
         для атрыманьня.
   changeset_comments:
     feeds:
@@ -627,6 +683,7 @@ be-Tarask:
       hidden_comment_by_html: Схаваны камэнтар %{user} %{time_ago}
       hide_comment: схаваць
       unhide_comment: паказаць
+      comment_link: Спасылка на гэты камэнтар
       comment: Камэнтар
       changesetxml: Набор зьменаў у фармаце XML
       osmchangexml: osmChange XML
@@ -685,11 +742,15 @@ be-Tarask:
       nearby_changesets: наборы зьменаў карыстальнікаў побач
       nearby_diaries: допісы дзёньнікаў карыстальнікаў побач
   notifications:
+    missing_record:
+      body: На жаль, гэта ўжо не даступна
     index:
       title: Абвесткі
       no_notifications: На гэты момант абвестак няма
       point_to_preferences_html: Можна наладзіць прыём абвестак у %{link}
       link_text: наладах
+      mark_selected_read: Пазначыць прачытаным
+      mark_selected_unread: Пазначыць непрачытаным
     changeset_comment:
       headline: Камэнтар да набору зьменаў
       description_with_summary_html: Карыстальнік %{commenter_name_with_link} пакінуў
@@ -1399,7 +1460,7 @@ be-Tarask:
           marsh: Балота
           moor: Тарфянік
           mud: Гразь
-          peak: Вяршыня
+          peak: Пік
           peninsula: Паўабток
           point: Пункт
           reef: Рыф
@@ -1972,6 +2033,7 @@ be-Tarask:
         ta: Тамільская
         te: Тэлуская
         kn: Канадзкая
+        ml: Маляяламская
         th: Тайская
         my: Бірманская
         shn: Шанская
@@ -1995,7 +2057,7 @@ be-Tarask:
       ўжываньня, з адкрытай ліцэнзыяй.
     hosting_partners_2024_html: Сайт забясьпечваецца %{fastly}, %{corpmembers} ды
       іншымі %{partners}.
-    partners_corpmembers: членамі карпарацыі OSMF
+    partners_corpmembers: удзельнікамі карпарацыі OSMF
     partners_partners: партнэрамі
     welcome_tou_notice_html: Карыстаючы гэты сайт ці іншую інфраструктуру, забясьпечаную
       Фундацыяй OpenStreetMap, вы згаджаецеся з %{terms_link}.
@@ -2100,6 +2162,7 @@ be-Tarask:
       confirm: 'Перад тым як зрабіць штосьці яшчэ, мы павінныя пераканацца, што гэты
         запыт прыйшоў ад вас, таму, калі гэта былі вы, калі ласка, націсьніце спасылку
         ніжэй, каб пацьвердзіць рахунак:'
+      confirm_account: Спраўдзіць свой рахунак
       welcome: Пасьля пацьверджання вашага рахунку, мы дадзім дадатковую інфармацыю,
         каб вы маглі пачаць.
     email_confirm:
@@ -2371,7 +2434,7 @@ be-Tarask:
         image: Выява
         company: Кампанія
         location: Лякацыя
-        contribution_calendar: Каляндар унёскаў
+        contribution_calendar: Каляндар укладу
     descriptions:
       show:
         title: Рэдагаваць профіль
@@ -2404,6 +2467,8 @@ be-Tarask:
         keep image: Пакінуць цяперашнюю выяву
         delete image: Выдаліць цяперашнюю выяву
         replace image: Замяніць цяперашнюю выяву
+        image upload hint: (PNG, JPEG, GIF, WebP, TIFF, HEIC ці AVIF да %{max_size};
+          найлепш пасуюць квадратныя выявы памерам ня менш за 100x100)
       update:
         success: Выява профілю абноўлена.
         failure: Не ўдалося абнавіць выяву профілю.
@@ -2430,14 +2495,14 @@ be-Tarask:
         failure: Не ўдалося абнавіць лякацыю профіля.
     heatmaps:
       show:
-        title: Наладзіць каляндар унёскаў
-        show_contribution_calendar_in_public: Паказваць каляндар унёскаў на старонцы
+        title: Наладзіць каляндар укладу
+        show_contribution_calendar_in_public: Паказваць каляндар укладу на старонцы
           вашага профілю
-        save: Абнавіць налады календару ўнёскаў
+        save: Абнавіць налады календару ўкладу
         cancel: Скасаваць
       update:
-        success: Каляндар унёскаў абноўлены.
-        failure: Не ўдалося абнавіць каляндар унёскаў.
+        success: Каляндар укладу абноўлены.
+        failure: Не ўдалося абнавіць каляндар укладу.
   sessions:
     new:
       tab_title: Уваход
@@ -2468,14 +2533,14 @@ be-Tarask:
       support: службай дапамогі
   site:
     about:
-      heading_html: '%{copyright}OpenStreetMap %{br} удзельнікі'
+      heading_html: '%{copyright} Укладальнікі %{br} OpenStreetMap'
       used_by_html: '%{name} забясьпечвае зьвесткамі тысячы сайтаў, праґрамаў і прыладаў'
       lede_text: OpenStreetMap створаны згуртаваньнем мапэраў, што дадаюць і абслужваюць
         зьвесткі пра дарогі, сьцежкі, харчоўні, чыгуначныя станцыі ды многае іншае
         ва ўсім сьвеце.
     about_section:
       local_knowledge_title: Веды мясцовасьці
-      local_knowledge_html: OpenStreetMap робіць акцэнт на ведах мясцовасьці. Удзельнікі
+      local_knowledge_html: OpenStreetMap робіць акцэнт на ведах мясцовасьці. Укладальнікі
         ўжываюць аэраздымкі, GPS-прылады ды звычайныя мапы для праверкі дакладнасьці
         й актуальнасьці зьвестак OSM.
       community_driven_title: Кіруецца супольна
@@ -2576,8 +2641,7 @@ be-Tarask:
           на %{osmf_license_page_link}.
         licensing_4_osmf_license_page: старонцы OSMF Licence
         credit_title_html: Як спасылацца на OpenStreetMap
-        credit_1_html: 'Ужываючы зьвесткі OpenStreetMap, вы мусіце выканаць дзьве
-          ўмовы:'
+        credit_1_html: 'Ужываючы зьвесткі OpenStreetMap, трэба выканаць дзьве ўмовы:'
         credit_2_attribution: Пазначаць аўтарства OpenStreetMap з дапамогай нашых
           знакаў.
         credit_2_license: Выразна давесьці, што зьвесткі даступныя паводле ліцэнзіі
@@ -2599,9 +2663,9 @@ be-Tarask:
           alt: Прыклад атрыбуцыі OpenStreetMap на ўэб-старонцы
           title: Прыклад атрыбуцыі
         infringement_title_html: Парушэньне аўтарскіх правоў
-        infringement_1_html: 'Удзельнікі OSM мусяць помніць: ніколі не дадаваць зьвесткі
-          з усякіх крыніцаў, якія маюць аўтарскія правы (напрыклад, Google Maps або
-          друкаваныя карты) без выразнага дазволу ўласьнікаў аўтарскіх правоў.'
+        infringement_1_html: 'Укладальнікі OSM мусяць помніць: ніколі не дадаваць
+          зьвесткі з усякіх крыніцаў, якія маюць аўтарскія правы (напрыклад, Google
+          Maps або друкаваныя карты) без выразнага дазволу ўласьнікаў аўтарскіх правоў.'
         infringement_2_1_html: Калі вы ўважаеце, што абаронены аўтарскі матэрыял быў
           недарэчна дададзены ў базу зьвестак OpenStreetMap ці на гэты сайт, калі
           ласка, зьвярніцеся да нашай %{takedown_procedure_link} або проста на %{online_filing_page_link}.
@@ -2879,10 +2943,10 @@ be-Tarask:
       the_map: мапы
     communities:
       title: Супольнасьці
-      lede_text: Людзі з усяго сьвету робяць унёсак ці карыстаюць OpenStreetMap. Багата
-        хто бярэ ўдзел паасобку, але іншыя стварылі свае супольнасьці. Гэтыя групы
+      lede_text: Людзі з усяго сьвету робяць уклад ці карыстаюць OpenStreetMap. Багата
+        хто бярэ ўдзел паасобку, але іншыя стварылі свае супольнасьці. Гэтыя ґрупы
         бываюць розных памераў і могуць прадстаўляць як невялікія мястэчкі, так і
-        буйныя рэгіёны з мноствам краінаў. Яны таксама могуць быць афіцыйнымі й неафіцыйнымі.
+        буйныя рэґіёны з мноствам краінаў. Яны таксама могуць быць афіцыйнымі й неафіцыйнымі.
       local_chapters:
         title: Мясцовыя падрозьдзелы
         about_text: Мясцовыя падрозьдзелы - згуртаваньні краіны альбо рэгіёна, афіцыйна
@@ -2982,7 +3046,7 @@ be-Tarask:
         subway_station: Станцыя мэтро
         tram_stop: Трамвайны прыпынак
         summit: Вяршыня
-        peak: Вяршыня
+        peak: Пік
         tunnel: Пункцір = тунэль
         bridge: Чорная лінія = мост
         private: Прыватны доступ
@@ -3027,7 +3091,7 @@ be-Tarask:
     visibility:
       private: Прыватны (даступны толькі ананімна, неўладкаваныя пункты)
       public: Публічны (паказаны ў сьпісе трэкаў і як ананімны, неўладкаваныя пункты)
-      trackable: За якім можна сачыць (даступна толькі ананімна, уладкаваныя пункты
+      trackable: За якім можна сьлядзіць (даступна толькі ананімна, уладкаваныя пункты
         з пазначэньнямі часу)
       identifiable: Які можна ідэнтыфікаваць (паказаны толькі ў сьпісе трэкаў і як
         той, які можна ідэнтыфікаваць, уладкаваныя пункты з пазначэньнямі часу)
@@ -3094,7 +3158,7 @@ be-Tarask:
       public: ПУБЛІЧНЫ
       identifiable: ІДЭНТЫФІКАВАНЫ
       private: ПРЫВАТНЫ
-      trackable: МАГЧЫМА САЧЫЦЬ
+      trackable: СЬЛЕДКУЕЦЦА
       details_with_tags_html: '%{time_ago} ад %{user} на %{tags}'
       details_without_tags_html: '%{time_ago} ад %{user}'
     index:
@@ -3119,19 +3183,39 @@ be-Tarask:
     legacy_visibilities:
       edit:
         title: Мае састарэлыя GPS трэкі
+        description: Вось вашыя трэкі, якія дагэтуль маюць старую бачнасьць — прыватную
+          ці публічную. Тут можна зьмяніць яе на “сьлядкуецца” або “ідэнтыфікаваны”.
+          Заплянаваныя паляпшэньні  застасуюцца толькі для GPS-трэкаў якія сьлядкуюцца
+          ды ідэнтыфікуюцца.
         filter:
           visibility: Бягучая відомасьць
           any: Прыватны і публічны
           from: Дасланае ад
           to: Дасланае да
           apply: Фільтар
+        empty: Няма састарэлых трэкаў на гэты фільтар.
         new_visibility: Новая відомасьць
         no_undo: Гэтую зьмену нельга скасаваць.
+        button:
+          one: Зьмяніць %{count} трэк
+          few: Зьмяніць %{count} трэкі
+          many: Зьмяніць %{count} трэкаў
+          other: ""
         confirmation:
           header: Пацьвердзіць зьмену відомасьці
+          body:
+            one: Зьмяніць бачнасьць %{count} трэку? Гэта нельга адрабіць.
+            few: Зьмяніць бачнасьць %{count} трэкаў? Гэта нельга адрабіць.
+            many: Зьмяніць бачнасьць %{count} трэкаў? Гэта нельга адрабіць.
+            other: ' Гэта нельга адрабіць.'
           cancel: Скасаваць
           confirm: Зьмяніць відомасьць
       update:
+        updated:
+          one: Зьменена бачнасьць %{count} трэку.
+          few: Зьменена бачнасьць %{count} трэкаў.
+          many: Зьменена бачнасьць %{count} трэкаў.
+          other: ""
         invalid_visibility: Абраць відомасьць, каб зьмяніць.
     offline_warning:
       message: Сыстэма прыёму GPX-файлаў у цяперашні момант недаступная
@@ -3231,6 +3315,11 @@ be-Tarask:
       help: Дапамога
     pagination:
       label: Старонкавая навіґацыя
+      acls:
+        older: Старэйшыя ACL
+        newer: Навейшыя ACL
+        oldest: Найстарэйшыя ACL
+        newest: Найноўшыя ACL
       changeset_comments:
         older: Старэйшыя камэнтары
         newer: Навейшыя камэнтары
@@ -3295,8 +3384,9 @@ be-Tarask:
   oauth2_applications:
     index:
       title: Мае кліенцкія праґрамы
-      no_applications_html: Жадаеце падключыць праґраму праз %{oauth2}? Спачатку мусіце
-        зарэґістраваць гэтую праґраму, а потым яна зможа прымаць OAuth запыты.
+      no_applications_html: Ёсьць аплікацыя, якую трэба наладзіць на ўжытак праз %{oauth2}?
+        Спачатку трэба зарэґістраваць гэтую праґраму, а потым яна зможа прымаць OAuth
+        запыты.
       new: Рэґістрацыя новай праґрамы
       name: Назва
       permissions: Дазволы
@@ -3356,7 +3446,7 @@ be-Tarask:
         paragraph_1: У параўнаньні зь іншымі мапамі, OpenStreetMap цалкам створана
           людзьмі накшталт вас, кожны вольны яе выпраўляць, абнаўляць, сьцягваць і
           ўжываць.
-        paragraph_2: Рэґістрацыя, каб рабіць унёсак.
+        paragraph_2: Рэґістрацыя, каб рабіць уклад.
         welcome: Сардэчна запрашаем у OpenStreetMap
       duplicate_social_email: Калі ў вас ужо ёсьць рахунак OpenStreetMap і вы жадаеце
         карыстацца вонкавым правайдэрам аўтэнтыфікацыі, калі ласка, увайдзіце з дапамогай
@@ -3445,10 +3535,8 @@ be-Tarask:
       change_image: Зьмяніць выяву
       edit_company: Зьмена кампаніі
       edit_location: Зьмена лякацыі
-      edit_contribution_calendar: Наладзіць каляндар унёскаў
-      contributions:
-        one: '%{count} унёсак летась'
-        other: '%{count} унёску летась'
+      edit_contribution_calendar: Наладзіць каляндар укладу
+      contributions: '{{PLURAL|one=%{count} укладзена летась}'
       title:
         administrator: Гэты карыстальнік - адміністратар
         moderator: Гэты карыстальнік - мадэратар
@@ -3771,6 +3859,10 @@ be-Tarask:
         text: супольнасьць заўжды можа дапамагчы
       advice: Кожны чалавек у інтэрнэце можа бачыць гэтую заўвагу, нават калі ў яго
         няма рахунку OpenStreetMap!
+      advice_good_note: Ладная заўвага мае быць максымальна апісальнай, але без пэрсанальных
+        зьвестак і зьместу з мапаў ці каталёґаў, абароненых аўтарскім правам.
+      advice_conduct: Калі ласка, будзьце ветлівымі, цярплівымі ды паважлівымі ў камунікацыі
+        з удзельнікамі супольнасьці.
       add: Дадаць заўвагу
       error: Адбылася памылка пры стварэньні заўвагі
     new_readonly:
@@ -3833,7 +3925,7 @@ be-Tarask:
         gps: Публічныя GPS-трэкі
         overlays: Накладкі для пошуку праблемаў на мапе
         title: Пласты
-      openstreetmap_contributors: Удзельнікі OpenStreetMap
+      openstreetmap_contributors: Укладальнікі OpenStreetMap
       make_a_donation: Ахвяраваць
       website_and_api_terms: Правілы сайту і API
       cyclosm_credit: Тайлы %{cyclosm_link} забясьпечаны %{osm_france_link}
@@ -3962,10 +4054,8 @@ be-Tarask:
       not_set: Хатняя лякацыя не пазначана для гэтага рахунку
     contribution_calendar:
       tooltip:
-        no_contributions: Няма ўнёску %{date}
-        contributions:
-          one: '%{count} унёсак %{date}'
-          other: '%{count} унёскаў %{date}'
+        no_contributions: Няма ўкладу %{date}
+        contributions: '{{PLURAL|one=%{count} укладзена %{date}}'
     remote_edit:
       failed:
         title: Памылка рэдагаваньня
@@ -3975,6 +4065,10 @@ be-Tarask:
       id_not_configured:
         title: iD не быў наладжаны
         body: Глядзець CONFIGURE.md для дадатковай інфармацыі
+    traces:
+      tagstring:
+        comma_delimited: 'праз коскі:'
+        space_delimited: 'праз пропусты:'
   redactions:
     edit:
       heading: Рэдагаваць рэдакцыю
@@ -4005,16 +4099,36 @@ be-Tarask:
       flash: Рэдакцыя зьнішчана.
       error: Памылка зьнішчэньня гэтай рэдакцыі.
   acls:
+    navigation:
+      new_title: Дадаць новы ACL
+      new: Новы ACL
+      actions: Дзеі ACL
+    index:
+      title: ACL
+      empty: Няма ACL для паказу.
     page:
       address: Адрас
       domain: Дамэн
+      mx: MX сэрвэр
       k: Ключ
+      v: Значэньне
       actions: Дзеі
     acl:
       edit_button: Рэдагаваць
       destroy_button: Выдаліць
+      confirm: Ёсьць упэўненасьць?
     form:
       cancel: Скасаваць
+    new:
+      title: Новы ACL
+    create:
+      success: ACL створаны.
+    edit:
+      title: Рэдагаваньне ACL
+    update:
+      success: ACL абноўлены.
+    destroy:
+      success: ACL выдалены.
   validations:
     leading_whitespace: ёсьць прабел у пачатку
     trailing_whitespace: ёсьць прабел у канцы
@@ -4059,4 +4173,11 @@ be-Tarask:
         ended: скончана
         active: актыўна
         revoked_html: адклікана %{name}
+    form:
+      expiration: Тэрмін
+      relative_expiration: Цягам
+      absolute_expiration: Да пэўнай даты й часу
+      period:
+        options:
+          revoke: Адклікаць зону мадэрацыі
 ...
