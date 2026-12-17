@@ -383,7 +383,10 @@ module Api
 
       NoteCommentNotifier.with(:record => comment).deliver_later if notify
 
-      NoteSubscription.find_or_create_by(:note => note, :user => current_user) if current_user
+      if current_user
+        ApplicationNotifier.mark_notifications_as_read(current_user, note.comments)
+        NoteSubscription.find_or_create_by(:note => note, :user => current_user)
+      end
     end
   end
 end
