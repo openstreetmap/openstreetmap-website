@@ -133,6 +133,7 @@ class ChangesetsController < ApplicationController
     db_max_lon = (wrap_lon(max_lon) * GeoRecord::SCALE).to_i
 
     changesets = changesets.where("min_lat < ? and max_lat > ?", db_max_lat, db_min_lat)
+    changesets = changesets.with_history_location(db_min_lon, db_min_lat, db_max_lon, db_max_lat, :all_longitudes => max_lon - min_lon >= 360)
 
     if max_lon - min_lon >= 360
       # the query bbox spans the entire world, therefore no lon checks are necessary
