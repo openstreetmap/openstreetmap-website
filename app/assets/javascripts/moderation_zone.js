@@ -1,10 +1,9 @@
-//= require maplibre/map
 //= require terra-draw/dist/terra-draw.umd
 //= require terra-draw-maplibre-gl-adapter/dist/terra-draw-maplibre-gl-adapter.umd
 
 /* globals terraDraw, terraDrawMaplibreGlAdapter */
 
-$(function () {
+$(async function () {
   const COORDINATES_FIELD_ID = "moderation_zone_zone";
   const POSTGIS_LINE_POINTS_REGEXP = /[0-9-][ 0-9.,-]+/;
   const SELECT_MODE_OPTIONS = {
@@ -32,6 +31,7 @@ $(function () {
   expiryTypeInputs.forEach(input => input.addEventListener("change", updateExpiryFields));
   updateExpiryFields();
 
+  const { maplibregl } = await import("osm/maplibre");
   const baseMap = new OSM.MapLibre.SecondaryMap();
 
   baseMap.once("style.load", () => {

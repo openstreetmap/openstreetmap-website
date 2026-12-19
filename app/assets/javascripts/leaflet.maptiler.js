@@ -1,6 +1,3 @@
-//= require maplibre/i18n
-//= require @maptiler/maplibre-gl-omt-language
-
 L.OSM.OpenMapTiles = L.OSM.MaplibreGL.extend({
   initialize: function (options) {
     L.OSM.MaplibreGL.prototype.initialize.call(this, {

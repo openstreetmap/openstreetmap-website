@@ -5,6 +5,18 @@ module ApplicationHelper
     link_to tag.i(:class => "bi bi-rss-fill fs-6", :aria => { :hidden => "true" }), args
   end
 
+  # Must be rendered before any module script or modulepreload,
+  # otherwise Firefox ignores it.
+  def importmap_tag
+    imports = {
+      "maplibre-gl" => asset_path("maplibre-gl/dist/maplibre-gl.mjs"),
+      "@maplibre/maplibre-gl-leaflet" => asset_path("@maplibre/maplibre-gl-leaflet/dist/leaflet-maplibre-gl.mjs"),
+      "leaflet" => javascript_path("leaflet_global"),
+      "osm/maplibre" => javascript_path("maplibre/index")
+    }
+    tag.script(json_escape({ :imports => imports }.to_json).html_safe, :type => "importmap", :nonce => content_security_policy_nonce) # rubocop:disable Rails/OutputSafety
+  end
+
   def dir
     if dir = params[:dir]
       dir == "rtl" ? "rtl" : "ltr"

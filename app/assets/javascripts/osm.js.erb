@@ -37,7 +37,6 @@ OSM = {
     %i[changeset directions element export history home index new_note note query search]
       .each_with_object({}) { |module_name, hash| hash[:"index_#{module_name}"] = "index_modules/#{module_name}" }
       .merge(
-        :mapbox_rtl_text => "@mapbox/mapbox-gl-rtl-text/dist/mapbox-gl-rtl-text.js",
         :make_plural_cardinals => "make-plural/cardinals.js"
       )
       .transform_values { |path| javascript_path(path) }

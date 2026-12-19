@@ -2,12 +2,8 @@
 //= depend_on settings.local.yml
 //= depend_on layers.yml
 //= require osm_embed
-//= require maplibre-gl/dist/maplibre-gl
 //= require i18n
 //= require i18n/embed
-//= require maplibre/attribution
-//= require maplibre/map
-//= require maplibre/controls
 
 if (navigator.languages) {
   OSM.i18n.locale = navigator.languages[0];
@@ -18,7 +14,8 @@ if (navigator.languages) {
 OSM.i18n.defaultLocale = <%= I18n.default_locale.to_json %>;
 OSM.i18n.enableFallback = true;
 
-window.onload = function () {
+window.onload = async function () {
+  await import("osm/maplibre");
   const args = new URLSearchParams(location.search);
 
   const isDarkTheme = args.get("theme") === "dark" || (args.get("theme") !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);

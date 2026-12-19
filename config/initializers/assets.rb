@@ -16,3 +16,8 @@ Rails.application.config.assets.paths << Rails.root.join("node_modules")
 
 # Add iD's dist directory to the asset load path.
 Rails.application.config.assets.paths << Rails.root.join("node_modules/@openstreetmap/id/dist")
+
+# Browsers refuse ES modules and module workers without a JavaScript MIME type
+Rails.application.config.assets.configure do |env|
+  env.register_mime_type "text/javascript", :extensions => [".mjs"], :charset => :unicode
+end

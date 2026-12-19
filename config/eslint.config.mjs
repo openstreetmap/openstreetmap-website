@@ -169,7 +169,7 @@ export default [
   },
   {
     // Additional configuration for index modules
-    files: ["app/**/index_modules/*.js"],
+    files: ["app/**/index_modules/*.js", "app/assets/javascripts/leaflet_global.js", "app/assets/javascripts/maplibre/index.js.erb"],
     languageOptions: {
       sourceType: "module"
     },
