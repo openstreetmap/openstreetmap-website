@@ -1,9 +1,8 @@
-//= require maplibre/map
-
-$(function () {
+$(async function () {
   let map;
 
   if ($("#map").length) {
+    await import("osm/maplibre");
     map = new OSM.MapLibre.SecondaryMap();
 
     const position = $("html").attr("dir") === "rtl" ? "top-left" : "top-right";
