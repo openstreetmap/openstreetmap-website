@@ -17,6 +17,7 @@
 
 //= link_tree ../../../vendor/assets/leaflet .png
 
-//= link @mapbox/mapbox-gl-rtl-text/dist/mapbox-gl-rtl-text.js
+//= link maplibre-gl/dist/maplibre-gl.mjs
+//= link @maplibre/maplibre-gl-leaflet/dist/leaflet-maplibre-gl.mjs
 
 //= link make-plural/cardinals.js

@@ -2,7 +2,8 @@
 
 <%= tag.head :data => application_data do %>
   <%= render "layouts/meta", :title => title, :opengraph_properties => opengraph_properties %>
-  <%= javascript_include_tag "turbo", :type => "module" %>
+  <%= importmap_tag %>
+  <%= javascript_include_tag "turbo", :type => "module", :preload_links_header => false %>
   <%= javascript_include_tag "application" %>
   <%= javascript_include_tag "i18n/#{I18n.locale}" %>
   <% if current_user&.preferred_color_scheme(:site) %>
