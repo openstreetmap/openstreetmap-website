@@ -332,6 +332,55 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  # Check that the trace counts on a profile page match what the viewer can see
+  def test_show_trace_counts_by_viewer
+    user = create(:user)
+    create(:trace, :without_validations, :visibility => "public", :user => user)
+    create(:trace, :visibility => "identifiable", :user => user)
+    create(:trace, :visibility => "trackable", :user => user)
+    create(:trace, :without_validations, :visibility => "private", :user => user)
+    create(:trace, :deleted, :without_validations, :visibility => "public", :user => user)
+
+    public_traces_badge = "a[href='/user/#{ERB::Util.u(user.display_name)}/traces'] + span.badge.count-number"
+
+    # Anonymous and other logged-in users only see public and identifiable traces
+    get user_path(user)
+    assert_response :success
+    assert_select public_traces_badge, "2"
+
+    session_for(create(:user))
+    get user_path(user)
+    assert_response :success
+    assert_select public_traces_badge, "2"
+
+    session_for(create(:moderator_user))
+    get user_path(user)
+    assert_response :success
+    assert_select public_traces_badge, "2"
+
+    # The owner sees all of their non-deleted traces
+    session_for(user)
+    get user_path(user)
+    assert_response :success
+    assert_select "a[href='/traces/mine'] + span.badge.count-number", "4"
+  end
+
+  # Check that a profile with no publicly visible traces shows zero, matching
+  # the empty trace list that the public sees when following the link
+  def test_show_trace_count_with_no_public_traces
+    user = create(:user)
+    create(:trace, :visibility => "trackable", :user => user)
+    create(:trace, :without_validations, :visibility => "private", :user => user)
+
+    get user_path(user)
+    assert_response :success
+    assert_select "a[href='/user/#{ERB::Util.u(user.display_name)}/traces'] + span.badge.count-number", "0"
+
+    get traces_path(:display_name => user.display_name)
+    assert_response :success
+    assert_select "h2", /Nothing here yet/
+  end
+
   # Test whether information about contributor terms is shown for users who haven't agreed
   def test_terms_not_agreed
     agreed_user = create(:user, :terms_agreed => 3.days.ago)
