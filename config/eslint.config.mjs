@@ -32,7 +32,6 @@ export default [
         Popper: "readonly",
         Turbo: "readonly",
         bootstrap: "readonly",
-        maplibregl: "readonly",
         polyline: "readonly",
         updateLinks: "readonly"
       }
@@ -164,6 +163,15 @@ export default [
         expect: "readonly",
         assert: "readonly",
         should: "readonly"
+      }
+    }
+  },
+  {
+    // Concatenated into maplibre/index.js.erb, which imports maplibregl
+    files: ["app/assets/javascripts/maplibre/*.js"],
+    languageOptions: {
+      globals: {
+        maplibregl: "readonly"
       }
     }
   },
