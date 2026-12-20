@@ -246,6 +246,25 @@ class TraceTest < ActiveSupport::TestCase
     check_xml_file("i", "a7c05d676c77dc14369c21be216a3713")
   end
 
+  def test_file_flags_server_gzipped_without_encoding_store
+    trace = create(:trace, :inserted => false, :fixture => "a")
+
+    # The test store doesn't set a Content-Encoding header, so the file only
+    # gets the server_gzipped flag.
+    assert trace.file.custom_metadata["server_gzipped"]
+    assert_nil trace.file.custom_metadata["gzip_content_encoding"]
+  end
+
+  def test_file_custom_metadata_uploads_to_plain_s3
+    trace = create(:trace, :inserted => false, :fixture => "a")
+    service = ActiveStorage::Service.configure(:s3, :s3 => { :service => "S3", :bucket => "test-bucket", :region => "eu-west-1", :stub_responses => true })
+
+    # Plain S3 stores the custom metadata on the object, and it only takes strings.
+    assert_nothing_raised do
+      service.upload("key", StringIO.new("data"), :content_type => "application/gpx+xml", :custom_metadata => trace.file.custom_metadata)
+    end
+  end
+
   def test_large_picture
     picture = Rails.root.join("test/gpx/fixtures/a.gif").read(:mode => "rb")
     trace = create(:trace, :fixture => "a")
@@ -332,6 +351,16 @@ class TraceTest < ActiveSupport::TestCase
 
   def test_import_handles_gz
     trace = create(:trace, :inserted => false, :fixture => "d")
+
+    trace.import
+
+    assert_equal 1, trace.size
+  end
+
+  def test_import_handles_gz_without_xml_declaration
+    # The content type of this file falls back to plain GPX, because `file`
+    # can't tell that it holds XML. It must not be gzipped a second time.
+    trace = create(:trace, :inserted => false, :fixture => "no_declaration.gz")
 
     trace.import
 
