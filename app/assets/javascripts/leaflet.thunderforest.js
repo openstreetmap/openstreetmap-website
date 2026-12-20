@@ -1,13 +1,9 @@
 //= require maplibre/i18n
 
 L.OSM.ThunderforestVector = L.OSM.MaplibreGL.extend({
-  onAdd: function (map) {
-    L.OSM.MaplibreGL.prototype.onAdd.call(this, map);
+  onMaplibreMap: function (maplibreMap) {
     const styleURL = "https://api.thunderforest.com/styles/" + this.options.styleName + "/style.json?key=" + this.options.apikey;
-    this.getMaplibreMap().setStyle(styleURL);
-  },
-  onRemove: function (map) {
-    L.OSM.MaplibreGL.prototype.onRemove.call(this, map);
+    maplibreMap.setStyle(styleURL);
   }
 });
 

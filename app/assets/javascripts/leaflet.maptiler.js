@@ -10,11 +10,7 @@ L.OSM.OpenMapTiles = L.OSM.MaplibreGL.extend({
       ...options
     });
   },
-  onAdd: function (map) {
-    L.OSM.MaplibreGL.prototype.onAdd.call(this, map);
-    OSM.MapLibre.setOMTMapLanguage(this.getMaplibreMap());
-  },
-  onRemove: function (map) {
-    L.OSM.MaplibreGL.prototype.onRemove.call(this, map);
+  onMaplibreMap: function (maplibreMap) {
+    OSM.MapLibre.setOMTMapLanguage(maplibreMap);
   }
 });
