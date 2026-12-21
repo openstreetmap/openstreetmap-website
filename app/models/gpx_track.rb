@@ -70,8 +70,69 @@ class GpxTrack < ApplicationRecord
     rows.map { |row| Point.new(*row.first(7), point_time(row.last), traces[row.first]) }
   end
 
+  # Saves the points of one track of a trace (GPX::TrkPt, all with the same
+  # segment, which is the trackid here) as segments. The points are sorted by
+  # time, and points with the same time keep the order of the file.
+  #
+  # A new segment starts:
+  # - after max_points_per_track_segment points,
+  # - when the next point is more than max_distance_between_track_points
+  #   meters away, so a bad point (for example at 0,0) does not stretch the
+  #   bounding box of a segment,
+  # - every max_track_segment_length meters of track, so a long fast track
+  #   (train, plane) does not produce segments wider than a download bbox.
+  #
+  # Segments do not share the border point. To draw a full track, join them
+  # in order by trackid and segment.
+  def self.create_segments(trace, points)
+    points = points.sort_by.with_index { |point, index| [point.timestamp, index] }
+
+    split(points).each_with_index.each_slice(100) do |segments|
+      rows = segments.map do |segment, number|
+        { :gpx_id => trace.id, :trackid => segment.first.segment, :segment => number, :geom => geometry(segment),
+          :started_at => segment.first.timestamp, :ended_at => segment.last.timestamp }
+      end
+
+      # geom is built in SQL, so the rows cannot be saved as records
+      # rubocop:disable-next Rails/SkipsModelValidations
+      insert_all!(rows)
+    end
+  end
+
+  # Splits the points of a track, already sorted, into segments.
+  private_class_method def self.split(points)
+    length = 0
+
+    parts = points.slice_when do |point, next_point|
+      jump = OSM::GreatCircle.new(point.latitude, point.longitude).distance(next_point.latitude, next_point.longitude) * 1000
+      next true if jump > Settings.max_distance_between_track_points
+
+      # A jump is not counted in the length of the track
+      part = length.div(Settings.max_track_segment_length)
+      length += jump
+      length.div(Settings.max_track_segment_length) > part
+    end
+
+    parts.flat_map { |part| part.each_slice(Settings.max_points_per_track_segment).to_a }
+  end
+
+  # The geometry of a segment, as SQL. It is a line, or a point when the
+  # segment has one point, because a line needs two. Z is the altitude and M
+  # is the time in seconds. The coordinates have 7 decimals, as they had in
+  # gps_points, and ST_QuantizeCoordinates clears the noise in their last
+  # bits, so the geometry compresses better. The time goes through to_r
+  # because Time#to_f is not exact (10:10:10.75 can give 10:10:10.7500002).
+  private_class_method def self.geometry(segment)
+    coordinates = segment.map do |point|
+      "#{point.longitude.round(7)} #{point.latitude.round(7)} #{point.altitude} #{point.timestamp.to_r.to_f}"
+    end
+    wkt = segment.one? ? "POINT ZM (#{coordinates.first})" : "LINESTRING ZM (#{coordinates.join(', ')})"
+
+    Arel.sql(sanitize_sql_array(["ST_QuantizeCoordinates(ST_GeomFromText(?, 4326), 7)", wkt]))
+  end
+
   # The points of these segments that are inside the bbox.
-  # TraceLinestringJob saves the coordinates with ST_QuantizeCoordinates,
+  # The coordinates are saved with ST_QuantizeCoordinates,
   # which can change them a little (-76.98 is saved as -76.97999998927).
   # So we round them to 7 decimals, the precision of gps_points, before we
   # compare them with the bbox. Without this, a point on the edge of the

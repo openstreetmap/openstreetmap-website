@@ -272,18 +272,51 @@ class TraceTest < ActiveSupport::TestCase
     assert_equal 0, Tracepoint.where(:latitude => 54321).count
   end
 
-  def test_import_creates_tracepoints
+  def test_import_creates_linestrings
     trace = create(:trace, :fixture => "a")
-    assert_equal 0, Tracepoint.where(:trace => trace).count
+    assert_equal 0, trace.gpx_tracks.count
 
     trace.import
 
-    trace.reload
-    assert_equal 1, Tracepoint.where(:trace => trace).count
+    assert_equal 1, trace.gpx_tracks.count
 
-    # Check that the tile has been set prior to the bulk import
-    # i.e. that the callbacks have been run correctly
-    assert_equal 3221331576, Tracepoint.find_by(:trace => trace).tile
+    # Check that the point of the file is saved with its altitude and time
+    lon, lat, altitude, time = trace.gpx_tracks.pick(Arel.sql("ST_X(geom)"), Arel.sql("ST_Y(geom)"), Arel.sql("ST_Z(geom)"), Arel.sql("ST_M(geom)"))
+    assert_in_delta(1.0, lon)
+    assert_in_delta(1.0, lat)
+    assert_in_delta(134.0, altitude)
+    assert_equal Time.utc(2008, 10, 1, 10, 10, 10).to_i, time
+  end
+
+  def test_import_creates_a_linestring_for_each_track
+    trace = create(:trace, :inserted => false, :fixture => "l")
+
+    trace.import
+
+    assert_equal 5, trace.size
+    assert_equal [[0, "ST_LineString", 3], [1, "ST_LineString", 2]],
+                 trace.gpx_tracks.order(:trackid).pluck(:trackid, Arel.sql("ST_GeometryType(geom)"), Arel.sql("ST_NPoints(geom)"))
+
+    # Check that the points keep the order of the file
+    altitudes = trace.gpx_tracks.order(:trackid).pluck(Arel.sql("ST_Z(ST_StartPoint(geom))"), Arel.sql("ST_Z(ST_EndPoint(geom))"))
+    assert_equal [[30.0, 32.0], [33.0, 34.0]], altitudes
+  end
+
+  def test_import_does_not_create_tracepoints
+    trace = create(:trace, :fixture => "a")
+
+    trace.import
+
+    assert_equal 0, Tracepoint.where(:trace => trace).count
+  end
+
+  def test_import_replaces_previous_linestrings
+    trace = create(:trace, :fixture => "a")
+
+    trace.import
+    trace.import
+
+    assert_equal 1, trace.gpx_tracks.count
   end
 
   def test_import_skips_invalid_coordinates
@@ -291,10 +324,13 @@ class TraceTest < ActiveSupport::TestCase
 
     trace.import
 
-    assert_equal 2, trace.points.count
+    assert_equal 2, trace.gpx_tracks.sum("ST_NPoints(geom)")
     assert_equal 2, trace.size
 
-    coordinates = trace.points.order(:timestamp).map { |point| [point.lat, point.lon] }
+    # The two valid points are far from each other, so each one is a segment.
+    # The saved coordinates can change a little, so they are rounded.
+    coordinates = trace.gpx_tracks.order(:segment).pluck(Arel.sql("ST_Y(geom)"), Arel.sql("ST_X(geom)"))
+    coordinates = coordinates.map { |lat, lon| [lat.round(7), lon.round(7)] }
 
     assert_equal [[51.3, -0.56], [0.0, 0.0]], coordinates
   end

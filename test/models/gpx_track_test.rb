@@ -4,6 +4,7 @@ require "test_helper"
 
 class GpxTrackTest < ActiveSupport::TestCase
   BBOX = BoundingBox.new(0.9, 0.9, 1.1, 1.1)
+  START_TIME = Time.utc(2026, 1, 1)
 
   def test_points_in_bbox_serves_trackable_and_identifiable_traces
     trackable = trace_with_points("trackable", 2)
@@ -161,7 +162,136 @@ class GpxTrackTest < ActiveSupport::TestCase
     assert_equal [5], GpxTrack.points_in_bbox(BBOX, :limit => 100, :offset => 3).map(&:path)
   end
 
+  def test_create_segments_saves_a_track_as_a_linestring
+    trace = create(:trace)
+
+    GpxTrack.create_segments(trace, track_points(3))
+
+    assert_equal [["ST_LineString", 3]], segments(trace)
+
+    segment = trace.gpx_tracks.first
+
+    assert_equal 0, segment.trackid
+    assert_equal 0, segment.segment
+    assert_equal START_TIME, segment.started_at
+    assert_equal START_TIME + 2, segment.ended_at
+  end
+
+  def test_create_segments_saves_a_track_with_one_point_as_a_point
+    trace = create(:trace)
+
+    GpxTrack.create_segments(trace, track_points(1))
+
+    assert_equal [["ST_Point", 1]], segments(trace)
+
+    segment = trace.gpx_tracks.first
+
+    assert_equal START_TIME, segment.started_at
+    assert_equal START_TIME, segment.ended_at
+  end
+
+  def test_create_segments_saves_the_data_of_the_points
+    trace = create(:trace)
+
+    GpxTrack.create_segments(trace, [GPX::TrkPt.new(3, 12.3456789, -77.0123456, 100.5, START_TIME + 0.25),
+                                     GPX::TrkPt.new(3, 12.345679, -77.0123455, 101.5, START_TIME + 1)])
+
+    assert_equal [3], trace.gpx_tracks.pluck(:trackid)
+
+    lon, lat, altitude, time = trace.gpx_tracks.pick(Arel.sql("ST_X(ST_PointN(geom, 1))"), Arel.sql("ST_Y(ST_PointN(geom, 1))"),
+                                                     Arel.sql("ST_Z(ST_PointN(geom, 1))"), Arel.sql("ST_M(ST_PointN(geom, 1))"))
+
+    # The saved coordinates can change a little (see points_inside)
+    assert_in_delta(-77.0123456, lon, 0.00000005)
+    assert_in_delta(12.3456789, lat, 0.00000005)
+    assert_in_delta(100.5, altitude, 0.001)
+    assert_in_delta(START_TIME.to_i + 0.25, time, 0.001)
+  end
+
+  def test_create_segments_sorts_the_points_by_time
+    trace = create(:trace)
+    points = track_points(4)
+    # The third point is the oldest, and the first two have the same time
+    points[2].timestamp = START_TIME - 10
+    points[1].timestamp = points[0].timestamp
+
+    GpxTrack.create_segments(trace, points)
+
+    altitudes = trace.gpx_tracks.pick(Arel.sql("ARRAY(SELECT ST_Z(point.geom) FROM ST_DumpPoints(geom) AS point ORDER BY point.path)"))
+
+    assert_equal [2.0, 0.0, 1.0, 3.0], altitudes
+  end
+
+  def test_create_segments_splits_a_track_by_number_of_points
+    trace = create(:trace)
+
+    with_settings(:max_points_per_track_segment => 2) do
+      GpxTrack.create_segments(trace, track_points(5))
+    end
+
+    assert_equal [["ST_LineString", 2], ["ST_LineString", 2], ["ST_Point", 1]], segments(trace)
+    assert_equal [0, 1, 2], trace.gpx_tracks.order(:segment).pluck(:segment)
+  end
+
+  def test_create_segments_splits_a_track_at_a_big_jump
+    trace = create(:trace)
+
+    # The second group is one degree north, about 111 km away.
+    GpxTrack.create_segments(trace, track_points(2) + track_points(3, :offset => 10, :latitude => 2))
+
+    assert_equal [["ST_LineString", 2], ["ST_LineString", 3]], segments(trace)
+  end
+
+  def test_create_segments_counts_the_points_again_after_a_jump
+    trace = create(:trace)
+
+    with_settings(:max_points_per_track_segment => 2) do
+      GpxTrack.create_segments(trace, track_points(3) + track_points(3, :offset => 10, :latitude => 2))
+    end
+
+    assert_equal [["ST_LineString", 2], ["ST_Point", 1], ["ST_LineString", 2], ["ST_Point", 1]], segments(trace)
+    assert_equal [0, 1, 2, 3], trace.gpx_tracks.order(:segment).pluck(:segment)
+  end
+
+  def test_create_segments_splits_a_track_by_length
+    trace = create(:trace)
+
+    # Five points 0.05 degrees apart, about 5.5 km each.
+    with_settings(:max_track_segment_length => 12_000) do
+      GpxTrack.create_segments(trace, track_points(5, :spacing => 0.05))
+    end
+
+    assert_equal [["ST_LineString", 3], ["ST_LineString", 2]], segments(trace)
+  end
+
+  def test_create_segments_does_not_count_a_jump_in_the_length
+    trace = create(:trace)
+
+    # The jump is about 105 km, and the track is 5.5 km before it and 5.5 km
+    # after it, so the track is shorter than the limit.
+    with_settings(:max_track_segment_length => 11_500) do
+      GpxTrack.create_segments(trace, track_points(2, :spacing => 0.05) + track_points(2, :offset => 10, :latitude => 2, :spacing => 0.05))
+    end
+
+    assert_equal [["ST_LineString", 2], ["ST_LineString", 2]], segments(trace)
+  end
+
   private
+
+  ##
+  # the points of a track, one step north of each other and one second apart
+  # spacing is the step in degrees, and the altitude of a point is its index
+  def track_points(count, offset: 0, latitude: 1, spacing: 0.0000001)
+    Array.new(count) do |index|
+      GPX::TrkPt.new(0, latitude + (spacing * index), 1, index, START_TIME + offset + index)
+    end
+  end
+
+  ##
+  # geometry type and number of points of every segment of a trace, in order
+  def segments(trace)
+    trace.gpx_tracks.order(:trackid, :segment).pluck(Arel.sql("ST_GeometryType(geom)"), Arel.sql("ST_NPoints(geom)"))
+  end
 
   ##
   # create a trace with count points inside the bbox, one step north of each
