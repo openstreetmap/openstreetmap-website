@@ -556,6 +556,22 @@ ka:
     timeout:
       sorry: უკაცრავად, წერტილის (ID %{id}) მონაცემების მიღებას ზედმეტად დიდი დრო
         დასჭირდა.
+  old_nodes:
+    not_found_message:
+      sorry: 'უკაცრავად, წერტილი #%{id}, ვერსია %{version} ვერ მოიძებნა.'
+    timeout:
+      sorry: ბოდიშს გიხდით, %{id} ID-ის მქონე კვანძის ისტორიის აღდგენას ძალიან დიდი
+        დრო დასჭირდა.
+  ways:
+    not_found_message:
+      sorry: 'უკაცრავად, ხაზი #%{id} ვერ მოიძებნა.'
+    timeout:
+      sorry: უკაცრავად, ხაზის (ID %{id}) მონაცემების მიღებას ზედმეტად დიდი დრო დასჭირდა.
+  old_ways:
+    not_found_message:
+      sorry: 'უკაცრავად, ხაზი #%{id}, ვერსია %{version} ვერ მოიძებნა.'
+    timeout:
+      sorry: უკაცრავად, ხაზის (ID %{id}) ისტორიის მიღებას ზედმეტად დიდი დრო დასჭირდა.
   changeset_comments:
     feeds:
       comment:
@@ -563,6 +579,8 @@ ka:
   changesets:
     index:
       title: ცვლილებების პაკეტი
+      older_changesets: ძველი ცვლილებები
+      newer_changesets: უფრო ახალი ცვლილებები
       feed:
         title: ცვლილებების პაკეტი %{id}
         title_comment: ცვლილებების პაკეტი %{id} - %{comment}
@@ -572,6 +590,8 @@ ka:
     show:
       title: 'ცვლილებების პაკეტი: %{id}'
       discussion: განხილვა
+      comment_link: ამ კომენტარის ბმული
+      comment: კომენტარი
       changesetxml: ცვლილებების პაკეტის XML
       osmchangexml: osmChange XML
     paging_nav:
@@ -582,10 +602,49 @@ ka:
     contact:
       km away: '%{count}კმ თქვენგან'
       m away: '%{count}მ თქვენგან'
-      latest_edit_html: 'ბოლო რედაქტირება %{ago}:'
+      latest_edit_html: 'ბოლო რედაქტირება (%{ago}):'
       no_edits: (რედაქტირება არ არის)
+      view_changeset_details: ცვლილებების ნაკრების დეტალების ნახვა
+      actions: მომხმარებლის ქმედებები
     popup:
       your location: თქვენი ადგილმდებარეობა
+      nearby mapper: ახლომდებარე რუკის შემქმნელი
+    show:
+      title: ჩემი საინფორმაციო დაფა
+      edit_your_profile: თქვენი პროფილის რედაქტირება
+      followings: მომხმარებლები, რომლებსაც თვალყურს ადევნებთ
+      no followings: თქვენ ჯერ არცერთ მომხმარებელს არ გამოგიწერიათ.
+      nearby users: სხვა ახლომდებარე მომხმარებლები
+      no nearby users: ჯერ არ არსებობს სხვა მომხმარებლები, რომლებიც აღიარებენ ახლომდებარე
+        რუკების შექმნას.
+      followed_actions: მოქმედებები თქვენს მიერ თვალყურის დევნებული მომხმარებლებისთვის
+      followed_changesets: ცვლილებების ნაკრები
+      followed_diaries: დღიურის ჩანაწერები
+      nearby_actions: მოქმედებები ახლომდებარე მომხმარებლებისთვის
+      nearby_changesets: ახლომდებარე მომხმარებლის ცვლილებების ნაკრები
+      nearby_diaries: ახლომდებარე მომხმარებლის დღიურის ჩანაწერები
+  notifications:
+    missing_record:
+      body: სამწუხაროდ, ეს აღარ არის ხელმისაწვდომი
+    index:
+      title: შეტყობინებები
+      no_notifications: ამჟამად შეტყობინებები არ გაქვთ
+      point_to_preferences_html: 'შეტყობინებების მიღების პარამეტრების შეცვლა შეგიძლიათ
+        აქ: %{link}.'
+      link_text: პარამეტრების განყოფილება
+    gpx_import_failure:
+      headline: GPS კვალის იმპორტირება ვერ მოხერხდა
+      error_message: შეცდომის შეტყობინება
+    gpx_import_success:
+      headline: GPS კვალი წარმატებით იმპორტირებულია
+    new_follower:
+      headline: ახალი გამომწერი
+      description_html: მომხმარებელმა %{follower_name_with_link} დაიწყო თქვენი გამოწერა.
+        სურვილის შემთხვევაში შეგიძლიათ %{link}.
+      link_text: მიჰყევით მათ უკან
+    note_comment:
+      headline:
+        commented: შენიშვნა კომენტარი
   diary_entries:
     new:
       title: დღიურში ახალი ჩანაწერის გაკეთება
@@ -1087,7 +1146,10 @@ ka:
       alt_text: OpenStreetMap-ის ლოგო
     partners_partners: პარტნიორები
     header:
+      about: შესახებ
+      communities: თემები
       copyright: საავტორო უფლები
+      donate: შემოწირულობა
       edit: რედაქტირება
       edit_with: რედაქტირება %{editor}
       export: ექსპორტი
@@ -1095,11 +1157,21 @@ ka:
       help: დახმარება
       history: ისტორია
       home: საწყის ადგილზე დაბრუნება
+      issues: საკითხები
       log_out: გასვლა
       log_in: შესვლა
       more: მეტი
+      select_language: ენის არჩევა
       sign_up: რეგისტრაცია
       user_diaries: მომხმარებლების დღიურები
+      navigation: მთავარი ნავიგაცია
+    meta:
+      openstreetmap_search: OpenStreetMap-ის ძიება
+    offline_flash:
+      osm_offline: OpenStreetMap-ის მონაცემთა ბაზა ამჟამად გათიშულია, რადგან მიმდინარეობს
+        აუცილებელი ტექნიკური სამუშაოები.
+      osm_read_only: OpenStreetMap-ის მონაცემთა ბაზა ამჟამად მხოლოდ წაკითხვის რეჟიმშია,
+        სანამ აუცილებელი ტექნიკური სამუშაოები მიმდინარეობს.
   user_mailer:
     diary_comment_notification:
       subject: '[OpenStreetMap]-ის მომხმარებელმა %{user} თქვენს დღიურში დატოვა კომენტარი'
@@ -1199,8 +1271,33 @@ ka:
       title: პაროლის აღდგენა
       heading: დაგავიწყდათ პაროლი?
       email address: 'ელ. ფოსტის მისამართი:'
+      help_text: შეიყვანეთ რეგისტრაციისთვის გამოყენებული ელექტრონული ფოსტის მისამართი,
+        ჩვენ გამოგიგზავნით ბმულს, რომლის გამოყენებაც შეგიძლიათ პაროლის გადასაყენებლად.
+    create:
+      send_paranoid_instructions: თუ თქვენი ელექტრონული ფოსტის მისამართი ჩვენს მონაცემთა
+        ბაზაში არსებობს, რამდენიმე წუთში თქვენს ელექტრონულ მისამართზე პაროლის აღდგენის
+        ბმულს მიიღებთ.
+    edit:
+      title: პაროლის გადაყენება
+      heading: '%{user}-ის პაროლის აღდგენა'
+      reset: პაროლის აღდგენა
+      flash token bad: ვერ ვიპოვე ეს ტოკენი, იქნებ URL შეამოწმოთ?
     update:
       flash changed: თქვენი პაროლი შეიცვალა.
+      flash token bad: ვერ ვიპოვე ეს ტოკენი, იქნებ URL შეამოწმოთ?
+  preferences:
+    preferences:
+      update:
+        failure: პარამეტრების განახლება ვერ მოხერხდა.
+      update_success_flash:
+        message: პარამეტრები განახლებულია.
+      navigation:
+        preferences: ინტერფეისი
+        notification_preferences: შეტყობინებები
+        advanced_preferences: გაფართოებული
+    basic_preferences:
+      show:
+        title: ჩემი პარამეტრები
   profiles:
     profile_sections:
       navigation:
@@ -1211,16 +1308,63 @@ ka:
   sessions:
     new:
       tab_title: შესვლა
-      email or username: 'ელ. ფოსტის მისამართი, ან მომხმარებლის სახელი:'
-      password: 'პაროლი:'
+      access_another_page: 'თქვენ აქ სხვა გვერდზე წვდომის მცდელობისას მოხვდით. თუ
+        გსურთ ამ გვერდზე თქვენი მიმდინარე ანგარიშის გამოყენებით შესვლა, დააწკაპუნეთ
+        ქვემოთ მოცემულ ღილაკზე:'
+      visit_referring_page: ეწვიეთ მითითების გვერდს
+      email or username: ელ. ფოსტის მისამართი ან მომხმარებლის სახელი
+      password: პაროლი
       remember: დამიმახსოვრე
       lost password link: დაგავიწყდათ პაროლი?
       login_button: შესვლა
+      with external: ან შედით მესამე მხარის მეშვეობით
+      or: ან
+      reset_to_login: ბოდიშს გიხდით, თქვენი პაროლის ვადა ამოიწურა. შესასვლელად, გთხოვთ,
+        შეცვალოთ პაროლი.
+      auth failure: ბოდიში, ამ მონაცემებით შესვლა ვერ მოხერხდა.
     destroy:
       title: გასვლა
       heading: OpenStreetMap-დან გასვლა
       logout_button: გასვლა
+    suspended_flash:
+      suspended: ბოდიშს გიხდით, თქვენი ანგარიში შეჩერებულია საეჭვო აქტივობის გამო.
+      contact_support_html: 'თუ გსურთ ამის განხილვა, გთხოვთ, დაუკავშირდეთ: %{support_link}.'
+      support: მხარდაჭერა
   site:
+    about:
+      heading_html: '%{copyright} OpenStreetMap-ის %{br} კონტრიბუტორები'
+      used_by_html: '%{name} გთავაზობთ რუკის მონაცემებს ათასობით ვებსაიტისთვის, მობილური
+        აპლიკაციისა და აპარატურული მოწყობილობებისთვის.'
+      lede_text: OpenStreetMap შექმნილია რუკების შემქმნელთა საზოგადოების მიერ, რომლებიც
+        აქვეყნებენ და ინახავენ მონაცემებს გზების, ბილიკების, კაფეების, რკინიგზის სადგურების
+        და სხვა მრავალი ობიექტის შესახებ მთელ მსოფლიოში.
+    about_section:
+      local_knowledge_title: ადგილობრივი ცოდნა
+      local_knowledge_html: OpenStreetMap ხაზს უსვამს ადგილობრივ ცოდნას. ავტორები
+        იყენებენ საჰაერო ფოტოებს, GPS მოწყობილობებს და დაბალტექნოლოგიურ საველე რუკებს
+        იმის დასადასტურებლად, რომ OSM ზუსტი და განახლებულია.
+      community_driven_title: საზოგადოებისკენ ორიენტირებული
+      community_driven_1_html: |-
+        OpenStreetMap-ის საზოგადოება მრავალფეროვანი, ენთუზიაზმით სავსეა და ყოველდღიურად იზრდება.
+        ჩვენი მონაწილეები არიან ენთუზიასტი კარტოგრაფები, GIS სპეციალისტები, OSM-ის სერვერებზე მომუშავე ინჟინრები, ჰუმანიტარული ორგანიზაციების წარმომადგენლები, რომლებიც სტიქიით დაზარალებულ ტერიტორიებს რუკაზე აღნიშნავენ, და მრავალი სხვა.
+        საზოგადოების შესახებ მეტის გასაგებად იხილეთ %{osm_blog_link}, %{user_diaries_link}, %{community_blogs_link} და %{osm_foundation_link} ვებსაიტი.
+      community_driven_osm_blog: OpenStreetMap-ის ბლოგი
+      community_driven_community_blogs: საზოგადოების ბლოგები
+      community_driven_osm_foundation: OSM ფონდი
+      open_data_title: ღია მონაცემები
+      open_data_1_html: 'OpenStreetMap არის %{open_data}: თქვენ შეგიძლიათ თავისუფლად
+        გამოიყენოთ იგი ნებისმიერი მიზნით, სანამ მიუთითებთ OpenStreetMap-სა და მის
+        მონაწილეებს. თუ მონაცემებს გარკვეული გზით შეცვლით ან მათზე დაყრდნობით შექმნით
+        რაიმეს, შედეგის გავრცელება შეგიძლიათ მხოლოდ იმავე ლიცენზიით. დეტალებისთვის
+        იხილეთ %{copyright_license_link}.'
+      open_data_open_data: ღია მონაცემები
+      open_data_copyright_license: საავტორო უფლებებისა და ლიცენზიის გვერდი
+      legal_title: იურიდიული
+      legal_1_1_html: |-
+        ეს საიტი და მასთან დაკავშირებული მრავალი სხვა სერვისი ფორმალურად იმართება
+        %{openstreetmap_foundation_link}-ის (OSMF) მიერ
+        საზოგადოების სახელით. OSMF-ის მიერ მართული ყველა სერვისის გამოყენება ექვემდებარება
+        ჩვენს %{terms_of_use_link}, %{aup_link} და %{privacy_policy_link}.
     copyright:
       title: საავტორო უფლებები და ლიცენზია
       foreign:
@@ -1229,6 +1373,9 @@ ka:
         title: ამ გვერდის შესახებ
         native_link: ქართული ვერსია
         mapping_link: კარტოგრაფირების დაწყება
+      legal_babble:
+        credit_1_html: 'OpenStreetMap-ის მონაცემების გამოყენებისას, თქვენ უნდა შეასრულოთ
+          შემდეგი ორი რამ:'
     not_public_flash:
       user_page_link: მომხმარებლის გვერდი
     export:
@@ -1243,8 +1390,41 @@ ka:
       search_results: ძიების შედეგები
     search:
       search: ძიება
+      get_directions_title: იპოვეთ მიმართულება ორ წერტილს შორის
+      from: დან
+      to: მდე
+      marker_from: მარშრუტის დაწყების მარკერი
       where_am_i: სად ვარ მე?
+      where_am_i_title: აღწერეთ მიმდინარე მდებარეობა საძიებო სისტემის გამოყენებით
       submit_text: Ok
+    communities:
+      lede_text: |-
+        მთელი მსოფლიოდან ადამიანები მონაწილეობენ ან იყენებენ OpenStreetMap-ს.
+        მიუხედავად იმისა, რომ ბევრი მათგანი მონაწილეობს როგორც ინდივიდუალური პირები, სხვები ქმნიან თემებს.
+        ეს ჯგუფები სხვადასხვა ზომისაა და წარმოადგენენ გეოგრაფიულ არეალს პატარა ქალაქებიდან დაწყებული დიდი მრავალქვეყნიანი რეგიონებით დამთავრებული.
+        ისინი ასევე შეიძლება იყოს ფორმალური ან არაფორმალური.
+      local_chapters:
+        title: ადგილობრივი თავები
+        about_text: ადგილობრივი განყოფილებები ქვეყნის ან რეგიონის დონის ჯგუფებია,
+          რომლებმაც ოფიციალური ნაბიჯი გადადგეს არაკომერციული იურიდიული პირების დაარსების
+          მიმართულებით. ისინი წარმოადგენენ ტერიტორიის რუკის შემქმნელებს და რუკების
+          შემქმნელებს ადგილობრივ თვითმმართველობასთან, ბიზნესთან და მედიასთან ურთიერთობისას.
+          მათ ასევე დაამყარეს კავშირი OpenStreetMap Foundation-თან (OSMF), რაც მათ
+          იურიდიულ და საავტორო უფლებების მმართველ ორგანოსთან კავშირს ანიჭებს.
+        list_text: 'შემდეგი საზოგადოებები ოფიციალურად დაარსებულია, როგორც ადგილობრივი
+          თავები:'
+      other_groups:
+        title: სხვა ჯგუფები
+        other_groups_html: |-
+          ადგილობრივი განყოფილებების მსგავსად, ჯგუფის ოფიციალურად დაარსების საჭიროება არ არსებობს.
+          მართლაც, ბევრი ჯგუფი ძალიან წარმატებით არსებობს, როგორც არაფორმალური შეკრება ან საზოგადოების ჯგუფი. ნებისმიერს შეუძლია შექმნას ან შეუერთდეს მათ. დამატებითი ინფორმაციისთვის იხილეთ %{communities_wiki_link}.
+        communities_wiki: საზოგადოებების ვიკი გვერდი
+  social_links:
+    show:
+      website: ვებსაიტი
+  layers_panes:
+    show:
+      map_notes_zoom_in_tooltip: გაადიდეთ მასშტაბი რუკის შენიშვნების სანახავად
   legend_panes:
     show:
       entries:
@@ -1280,6 +1460,10 @@ ka:
         station: რკინიგზის სადგური
         summit: მწვერვალი
         peak: პიკი
+      see_external_legend: იხილეთ გარე რუკის ლეგენდა
+  share_panes:
+    show:
+      link: ბმული ან HTML
   traces:
     new:
       visibility_help: ეს რას ნიშნავს?
@@ -1310,6 +1494,18 @@ ka:
       private: პირადი
       trackable: კონტროლირებადი
   application:
+    share:
+      share:
+        title: გაზიარება
+        alt: გაზიარების ხატულა
+      email:
+        title: გაზიარება ელექტრონული ფოსტით
+        alt: ელფოსტის ხატულა
+      bluesky:
+        title: გაზიარება Bluesky-ის საშუალებით
+      facebook:
+        title: გაზიარება Facebook-ის საშუალებით
+        alt: Facebook-ის ხატულა
     pagination:
       diary_comments:
         older: ძველი კომენტარები
@@ -1407,21 +1603,48 @@ ka:
       hidden_title: 'დამალული შენიშვნა #%{note_name}'
       hide: დამალვა
       comment: კომენტარი
+      report_link_html: თუ ეს ჩანაწერი შეიცავს მგრძნობიარე ინფორმაციას, რომლის წაშლაც
+        აუცილებელია, შეგიძლიათ %{link}.
+      other_problems_resolve: შენიშვნასთან დაკავშირებული ყველა სხვა პრობლემის შემთხვევაში,
+        გთხოვთ, თავად მოაგვაროთ იგი კომენტარის დაწერით.
+      other_problems_resolved: ყველა სხვა პრობლემის გადასაჭრელად საკმარისია მათი მოგვარება.
     new:
       title: ახალი შენიშვნა
       add: შენიშვნის დამატება
     notes_paging_nav:
       showing_page: გვერდი %{page}
   javascripts:
+    legend:
+      title: ლეგენდა
+      tooltip: ლეგენდა
+      tooltip_disabled: ლეგენდა ამ ფენისთვის მიუწვდომელია
     map:
+      Map:
+        Title: რუკა
+      Popup:
+        Close: დახურვა
+      NavigationControl:
+        ZoomIn: გადიდება
+        ZoomOut: შემცირება
+      GeolocateControl:
+        FindMyLocation: ჩემი მდებარეობის ჩვენება
+        LocationNotAvailable: მდებარეობა მიუწვდომელია
       base:
         standard: სტანდარტული
         cycle_map: ველოსიპედისტების რუკა
         transport_map: ტრანსპორტის რუკა
+      layers:
+        gps: საჯარო GPS კვალი
+        overlays: რუკის პრობლემების გადასაჭრელად ჩართეთ გადაფარვები
+        title: ფენები
     site:
       edit_tooltip: რუკის რედაქტირება
       edit_disabled_tooltip: რედაქტირებისათვის გაზარდეთ რუკის მასშტაბი
       createnote_tooltip: რუკაზე შენიშვნის დამატება
+      queryfeature_tooltip: შეკითხვის ფუნქციები
+      queryfeature_disabled_tooltip: მასშტაბირება მოთხოვნის ფუნქციების სანახავად
+    profile:
+      social_link_n: სოციალური პროფილის ბმული %{n}
     context:
       show_address: მისამართის ჩვენება
   redactions:
