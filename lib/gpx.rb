@@ -18,7 +18,7 @@ module GPX
         case reader.node_type
         when XML::Reader::TYPE_ELEMENT
           if reader.name == "trkpt"
-            point = TrkPt.new(@tracksegs, reader["lat"].to_f, reader["lon"].to_f)
+            point = TrkPt.new(@tracksegs, parse_coordinate(reader["lat"]), parse_coordinate(reader["lon"]))
             @possible_points += 1
             raise FileTooBigError if @possible_points > @maximum_points
           elsif reader.name == "ele" && point
@@ -168,6 +168,13 @@ module GPX
       end
 
       StringIO.new(image.gif)
+    end
+
+    private
+
+    # GPX lat/lon are xsd:decimal, so reject hex and exponent forms
+    def parse_coordinate(value)
+      value.to_f if value&.strip&.match?(/\A[+-]?(\d+(\.\d*)?|\.\d+)\z/)
     end
   end
 

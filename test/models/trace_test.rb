@@ -286,6 +286,19 @@ class TraceTest < ActiveSupport::TestCase
     assert_equal 3221331576, Tracepoint.find_by(:trace => trace).tile
   end
 
+  def test_import_skips_invalid_coordinates
+    trace = create(:trace, :inserted => false, :fixture => "k")
+
+    trace.import
+
+    assert_equal 2, trace.points.count
+    assert_equal 2, trace.size
+
+    coordinates = trace.points.order(:timestamp).map { |point| [point.lat, point.lon] }
+
+    assert_equal [[51.3, -0.56], [0.0, 0.0]], coordinates
+  end
+
   def test_import_creates_icon
     trace = create(:trace, :inserted => false, :fixture => "a")
 
