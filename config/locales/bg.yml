@@ -2,6 +2,7 @@
 # Exported from translatewiki.net
 # Export driver: phpyaml
 # Author: ArcaneIE
+# Author: Artenovis9020
 # Author: BennyZ2304
 # Author: DCLXVI
 # Author: Danieldegroot2
@@ -22,6 +23,9 @@
 # Author: АдмиралАнимЕ
 ---
 bg:
+  date:
+    formats:
+      contribution_calendar: '%B %-d'
   time:
     formats:
       friendly: '%e %B %Y в %H:%M'
@@ -51,8 +55,23 @@ bg:
         create: Създаване на блок
         update: Обновяване на блок
   activerecord:
+    errors:
+      messages:
+        display_name_is_user_n: не може да бъде user_n освен ако n е вашият потребителски
+          идентификатор
+      models:
+        user_mute:
+          is_already_muted: вече е заглушен
+        social_link:
+          attributes:
+            url:
+              http_parse_error: URL-адресата трябва да почва с http:// или https://
+        trace:
+          attributes:
+            visibility:
+              cannot_change_to_legacy: не може да се върне към стара стойност
     models:
-      acl: Списък за контрол на достъпа
+      acl: Списък за контрол на достъпа (ACL)
       changeset: Списък с промени
       changeset_tag: Етикет на списък с промени
       country: Държава
@@ -111,7 +130,7 @@ bg:
         longitude: Географска дължина
         public: Публичен
         description: Описание
-        gpx_file: Качване на GPX файл
+        gpx_file: Изберете GPX файл
         visibility: Видимост
         tagstring: Етикети
       message:
@@ -228,7 +247,7 @@ bg:
       external auth: Удостоверяване от външен източник
       contributor_terms:
         heading: Условия за сътрудничество
-        agreed: Приели сте новите условия за сътрудничество.
+        agreed: Приели сте новите условия за сътрудничество на %{date}.
       save changes button: Запазване на промените
       delete_account: Изтриване на профила...
     go_public:
@@ -1772,13 +1791,13 @@ bg:
       points: 'Точки:'
       start_coordinates: 'Начални координати:'
       coordinates_html: '%{latitude}; %{longitude}'
-      map: карта
-      edit: променяне
+      map: виж местоположението на карта
+      edit: отваряне в редактор
       owner: 'Собственик:'
       description: 'Описание:'
       tags: 'Етикети:'
       none: Няма
-      edit_trace: Променяне на следата
+      edit_trace: Променяне на подробности за следите
       delete_trace: Изтрий това трасе
       trace_not_found: Следата не е открита!
       visibility: 'Видимост:'
@@ -1789,8 +1808,8 @@ bg:
         one: '%{count} точка'
         other: '%{count} точки'
       more: още
-      view_map: Вижте на картата
-      edit_map: Редактиране на картата
+      view_map: Вижте местоположението на картата
+      edit_map: Отваряне в редактор
       public: ПУБЛИЧНО
       private: ЧАСТНО
       trackable: ПРОСЛЕДИМО
@@ -1852,19 +1871,19 @@ bg:
   oauth:
     scopes:
       write_prefs: Променете потребителски предпочитания
-      write_diary: Създай дневник на бележките, коментарите и новите приятелства
+      write_diary: Създай записи в дневник и коментари
       write_api: Промени картата
       write_notes: Промени бележки
   users:
     new:
       title: Регистриране
       about:
-        header: Безплатна и достъпна за редактиране
+        header: Безплатно и редактируемо.
         paragraph_1: За разлика от други карти, OpenStreetMap е изцяло създадена от
           хора като Вас и е безплатна за всеки, който иска да я поправи, актуализира,
           изтегли и използва.
       continue: Регистриране
-      use external auth: Или използвайте удостоверяване от външен източник
+      use external auth: Или използвайте външен източник
     no_such_user:
       title: Няма такъв потребител
       heading: Потребителят %{user} не съществува
@@ -2006,9 +2025,7 @@ bg:
       intro: Забелязали сте грешка или нещо липсващо? Уведомете другите картографи,
         за да можем да го поправим. Преместете маркера на правилната позиция и напишете
         бележка, за да обясните проблема.
-      advice: Бележката Ви е публична и може да бъде използвана за актуализиране на
-        картата, така че не въвеждайте лична информация или информация от карти или
-        списъци с указатели, защитени с авторски права.
+      advice: Всеки може да види бележка, дори без акаунт в OpenStreetMap!
       add: Добавяне на бележка
       error: Има грешка при създаването на бележката.
     notes_paging_nav:

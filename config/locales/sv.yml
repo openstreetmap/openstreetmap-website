@@ -51,6 +51,7 @@
 # Author: Sendelbach
 # Author: Sertion
 # Author: Shirayuki
+# Author: Squibgob
 # Author: Stefan2255
 # Author: Teaparty
 # Author: Technic2
@@ -423,6 +424,10 @@ sv:
         retain_changeset_discussions: Dina diskussioner på ändringsuppsätningar, om
           du gjort några, kommer bevaras.
         retain_email: Din e-postadress kommer bevaras.
+        details_change_html: Använd sidan %{settings_link}f ör att ändra ditt visningsnamn
+          eller e-postadress, eller för att länka ditt konto till en tredjepartsinloggning.
+          Du behöver inte ta bort eller återskapa ditt konto för att uföra dessa ändringar.
+        settings_page: Kontoinställningar
         recent_editing_html: Eftersom du nyligen har redigerat kan ditt konto för
           närvarande inte raderas. Radering kommer att vara tillåtet om %{time}.
         confirm_delete: Är du säker?
@@ -481,6 +486,8 @@ sv:
     auth_deletions:
       show:
         title: Begäran om radering av data
+        body: Data för %{provider} ID %{id} togs bort vid %{time} och kopplades bort
+          från det anslutna OpenStreetMap kontot.
   browse:
     deleted_ago_by_html: Raderades %{time_ago} av %{user}
     edited_ago_by_html: Redigerades %{time_ago} av %{user}
@@ -566,6 +573,8 @@ sv:
       email_link: Mejla %{email}
     versions_navigation:
       node_versions: Nodversioner
+      way_versions: Way-versioner
+      relation_versions: Relationsversioner
       node: Nod
       way: Väg
       relation: Relation
@@ -584,8 +593,10 @@ sv:
         title_html: 'Nodhistorik: %{name}'
       way:
         title_html: 'Sträckhistorik: %{name}'
+        actions: Sidåtgärder
       relation:
         title_html: 'Relationshistorik: %{name}'
+        actions: Relationsåtgärder
       older_versions: Andra versioner
       newer_versions: Nyare versioner
     actions:
@@ -699,6 +710,7 @@ sv:
       hidden_comment_by_html: Dold kommentar från %{user} %{time_ago}
       hide_comment: dölj
       unhide_comment: Sluta dölja
+      comment_link: Länk till den här kommentaren
       comment: Kommentera
       changesetxml: XML för ändringsuppsättning
       osmchangexml: osmChange XML
@@ -737,6 +749,7 @@ sv:
       latest_edit_html: 'Senaste redigering (%{ago}):'
       no_edits: (inga redigeringar)
       view_changeset_details: Visa detaljer om ändringsuppsättning
+      actions: Användarhandlingar
     popup:
       your location: Din position
       nearby mapper: Användare i närheten
@@ -751,11 +764,14 @@ sv:
       nearby users: Andra användare nära dig
       no nearby users: Det är ännu inga andra användare som uppgett att de kartlägger
         nära dig.
+      followed_actions: Åtgärder för användare du följer
       followed_changesets: ändringsuppsättningar
       followed_diaries: dagboksanteckning
       nearby_changesets: närbelägna användares ändringsuppsättningar
       nearby_diaries: närbelägna användares dagboksinlägg
   notifications:
+    gpx_import_failure:
+      error_message: Felmeddelande
     new_follower:
       headline: Ny följare
       link_text: följ dem tillbaka
@@ -3995,6 +4011,12 @@ sv:
         maskering innan den förstörs.
       flash: Maskeringen förstörd.
       error: Det uppstod ett fel när maskeringen skulle förstöras.
+  acls:
+    acl:
+      edit_button: Redigera
+      confirm: Är du säker?
+    form:
+      cancel: Avbryt
   validations:
     leading_whitespace: har ett inledande mellanslag
     trailing_whitespace: har ett avslutande mellanslag

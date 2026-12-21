@@ -5,6 +5,7 @@
 # Author: Ahmed-Najib-Biabani-Ibrahimkhel
 # Author: Ajeje Brazorf
 # Author: Amjad Khan
+# Author: Marwin H.H.
 # Author: McDutchie
 # Author: O.sediqi93
 # Author: باران
@@ -30,14 +31,14 @@ ps:
         create: څرګندونه
       diary_entry:
         create: خپرول
-        update: نووښتال یا اپیډیټ کول
+        update: هم‌مهالول
       issue_comment:
         create: څرګندونه زیاته کړئ
       message:
-        create: استوول
+        create: لېږل
       oauth2_application:
         create: نوم‌ لیکنه
-        update: نووښتال
+        update: هم‌مهالول
       redaction:
         create: د مالوماتو د پټولو نښه جوړه کړئ
         update: پټونه خوندي‌کول
@@ -46,7 +47,7 @@ ps:
         update: بدلونونه خوندي کړئ
       user_block:
         create: بندیز لګول
-        update: بنديز نووښتالول
+        update: بنديز هم‌مهالول
   activerecord:
     errors:
       messages:
@@ -65,8 +66,8 @@ ps:
               cannot_change_to_legacy: بېرته ورېشون ارزښت ته نشي بدلېدلی
     models:
       acl: د لاسرسي کنټرول لړ (ACL)
-      changeset: د بدلون‌ ټولګه
-      changeset_tag: بدلون‌ ټولګې نښلن
+      changeset: بدلون‌ټولگه
+      changeset_tag: بدلون‌‌ټولگې نښلن
       country: هېواد
       diary_comment: د یادښات څرګندونه
       diary_entry: ورځني يادښتونه
@@ -112,21 +113,21 @@ ps:
         user: کارن
         title: سکالو
         body: بدن
-        latitude: د ځمکې لنډوالی
-        longitude: د ځمکې اوږدوالی
+        latitude: ځمک‌لنډوالی
+        longitude: ځمک‌اوږدوالی
         language_code: ژبه
       doorkeeper/application:
         name: نوم
-        redirect_uri: URIs بیا لارښوونه کړئ
+        redirect_uri: URIs مخگرځونې
         confidential: پټه غوښتنه؟
-        scopes: پرېښولي
+        scopes: اجازې
       friend:
         user: کارن
         friend: ملګری
       trace:
         user: کارن
         visible: ښکاره
-        name: د فایل نوم
+        name: دوتنې‌نوم
         size: کچه
         latitude: ځمک‌لنډوالی
         longitude: ځمک‌اوږدوالی
@@ -155,15 +156,15 @@ ps:
       user:
         auth_provider: تاييد چمتو کوونکی
         auth_uid: تاييدونکی کارن‌پېژند
-        email: بریښنالیک
-        new_email: د نوي بریښنالیک پته
+        email: برېښليک
+        new_email: نوې برېښليک پته
         active: فعال
         display_name: ښکاره کېدونکی نوم
-        description: د کارن پېژندنه
+        description: پېژنيال څرگنداوی
         company: کمپنۍ
-        home_lat: د ځمکې لنډوالی
-        home_lon: د ځمکې اوږدوالی
-        home_location_name: د استوګنځي نوم
+        home_lat: ځمک‌لنډوالی
+        home_lon: ځمک‌اوږدوالی
+        home_location_name: استوگنځي نوم
         languages: غوره‌ شوې ژبې
         preferred_editor: غوره سمونګر
         pass_crypt: پټنوم
@@ -176,7 +177,7 @@ ps:
           کې ونیسئ چې ټول کارنان د ټولنې ځانګړې اصطلاحات نه پوهېږي، نو هڅه وکړئ چې
           د عادي خلکو په ساده ژبه یې بیان کړئ.
       user:
-        new_email: (هېڅکله په ټولواله ډول نه ښ،دل کېږي)
+        new_email: (هېڅکله په ټولواله ډول نه ښودل کېږي)
   datetime:
     distance_in_words_ago:
       about_x_hours:
@@ -265,12 +266,12 @@ ps:
   auth:
     providers:
       none: هېڅ
-      google: ګوګل
+      google: گوگل
       apple: اپل
-      facebook: فېسبوک
+      facebook: فيسبوک
       microsoft: مايکروسافټ
-      github: ګيټ‌ هاب
-      wikipedia: ويکي‌ پیډيا
+      github: گيټ‌هاب
+      wikipedia: ويکي‌پېډيا
   api:
     notes:
       comment:
@@ -291,18 +292,23 @@ ps:
   accounts:
     show:
       title: اکاونټ سمول
-      my_account: زمـــا اکاونټ
-      current email address: اوسنۍ بریښنالیک پته
+      my_account: زما گڼون
+      current email address: اوسنۍ برېښليک پته
       external auth: بېرونۍ تاييدي
       contributor_terms:
         heading: د ونډه‌اخېستونکي شرطونه
         agreed: تاسو په %{date} د ونډه‌اخيستونکو منښتونو سره همغږي وښوده.
-        review: شرطونه وګورئ
+        not_agreed: تاسو لا تر اوسه د ونډه‌اخيستونکي منښتونو سره هوکړه نه ده کړې.
+        agreed_with_pd: همدارنگه تاسو دا هم څرگنده کړې چې ستاسو سمونونه په ټولواله
+          شپول کې واوسي.
+        not_agreed_with_pd: تاسو دا نه ده څرگنده کړې چې تاسو خپل سمونونه په ټولواله
+          شپول کې واوسي.
+        review: منښتونو بياکتنه
         review_and_accept: د منښتونو بياکتنه او منل
       terms_of_use:
         heading: د کارولو منښتونه
         agreed: تاسو په %{date} د کارونې منښتونو سره همغږيتوب وښود.
-        review: شرطونه ولولئ
+        review: منښتونو بياکتنه
         review_and_accept: د منښتونو بياکتنه او منل
       save changes button: بدلونونه خوندي کول
       delete_account: گڼون ړنگول...
@@ -311,6 +317,9 @@ ps:
       find_out_why_html: (%{link}).
       find_out_why: لامل يې بيامومئ
       make_edits_public_button: زما ټول سمونونه ټولواله کړئ
+    update:
+      success_confirm_needed: د کارن مالومات په برياليتوب سره هم‌مهاله شول. د خپل
+        نوې برېښليک پتې د تاييد لپاره خپلې برېښليک پته کې يادښت وگورئ.
     destroy:
       success: گڼون ړنگ شو.
     deletions:
@@ -318,11 +327,27 @@ ps:
         title: زما گڼون ړنگول
         warning: خبرداری! د گڼون ړنگولو بهير وروستی دی او بېرته نشي راگرځېدلی.
         delete_account: گڼون ړنگول
+        delete_introduction: 'تاسو کولی شئ د لاندې تڼۍ کارولو سره خپل د پرانېستې‌کوڅې‌نخشې
+          گڼون ړنگ کړئ. مهرباني وکړئ لاندې سپيناوی پام کې ونيسئ:'
         delete_profile: ستاسو د پېژنيال مالومات به، ستاسو د ځان‌بڼې، څرگنداوي او کور
           ځای په گډون، لرې شي.
+        delete_display_name: ستاسو ښکارېد نوم به لرې شي او د نورو گڼونو له‌خوا بيا
+          کارېدی شي.
         retain_caveats: 'خو ستاسو د ګڼون تر ړنګېدو وروسته به هم ستاسو په اړه ځینې
           مالومات پر اوپن سټریټ مپ پاتې شي:'
-        settings_page: د ګڼون تنځیمات
+        retain_edits: که تاسو د نخشې اومتوککې کوم سمونونه کړې وي، هغه به وساتل شي.
+        retain_traces: که ستاسو کوم‌ راپورته کړی پل‌څار وي؛ نو هغه به وساتل شي.
+        retain_diary_entries: که ستاسو کوم ورځني يادښتونو ليکنې او څرگندونې واوسي؛
+          نو هغه به وساتل شي؛ خو له کتلو به پټې وي.
+        retain_notes: ستاسو د نخشې يادښتونه او يادښت څرگندونې که کومې وي؛ هغه به وساتل
+          شي؛ خو له کتلو به پټې وي.
+        retain_changeset_discussions: ستاسو د بدلون‌ټولگې شننې که وي؛ نو هغه به وساتل
+          شي.
+        retain_email: ستاسو برېښليک پته به وساتل شي.
+        details_change_html: د خپل ښکارېد نوم يا برېښليک پتې بدلولو يا خپل گڼون له
+          درېيمې ډلې ننوتون سره نښلولو لپاره %{settings_link} مخ وکاروئ. تاسو اړتيا
+          نه لرئ چې د دې اوڼنو بدلولو لپاره خپل گڼون ړنگ او بيا يې جوړ کړئ.
+        settings_page: گڼون اوڼنې
         confirm_delete: ايا تاسو ډاډه ياست؟
         cancel: لغوه کول
     terms:
@@ -330,22 +355,45 @@ ps:
         title: منښتونه
         heading: منښتونه
         heading_ct: د ونډه‌وال منښتونه
+        read and accept with tou: مهرباني وکړئ د ونډه‌اخیستونکي تړون او د کارولو منښتونه
+          ولولئ، له بشپړېدو وروسته دواړه چک‌بکسونه وگورئ او بیا د "دوام ورکړئ" تڼۍ
+          کېکاږئ.
+        contributor_terms_explain: دا تړون ستاسو د شته او راتلونکو ونډو شرايط اداره
+          کوي.
+        read_ct: ما پورته د ونډه‌اخيستونکي منښتونه لوستلي او ورسره همغږی يم
         tou_explain:
           tou: د کارولو شرطونه
         readable_summary: د انسان په واسطه د لوستلو وړ لنډیز
         informal_translations: نارسمي ژباړې
         continue: دوام ورکول
         cancel: لغوه کول
+        you need to accept or decline: مهرباني وکړئ د دوام ورکولو لپاره د نوي ونډه‌اخيستونکي
+          منښتونه ولولئ او بيا يې ومنئ يا يې رد کړئ.
         legale_select: 'د اوسېدو هېواد:'
         legale_names:
           france: فرانسه
           italy: ایټاليا
           rest_of_world: د نړۍ پاتې برخه
+      update:
+        terms accepted: د نوي ونډه‌اخيستونکي د منښتونو منلو لپاره مننه!
       terms_declined_flash:
+        terms_declined_html: موږ بښنه غواړو، چې تاسو پرېکړه کړې چې د نوي ونډه‌اخيستونکي
+          منښتونه ونه منئ. د نورو مالوماتو لپاره مهرباني وکړئ %{terms_declined_link}
+          وگورئ.
         terms_declined_link: دا ويکي مخ
     pd_declarations:
       show:
+        title: زه خپلې ونډې د ټولواله شپول لاندې گڼم
+        consider_pd: زه خپلې ونډې د ټولواله شپول لاندې گڼم
+        consider_pd_why: ولې زه غواړم چې زما ونډې دې تر ټولواله شپول لاندې وي؟
         confirm: تاييدول
+      create:
+        successfully_declared: تاسو په برياليتوب سره دا څرگنده کړې چې ستاسو سمونونه
+          په ټولواله شپول کې واوسي.
+        already_declared: تاسو لادمخه دا څرگنده کړې چې ستاسو سمونونه په ټولواله شپول
+          کې واوسي.
+        did_not_confirm: تاسو دا نه ده تاييد کړې چې ستاسو سمونونه دې په ټولواله شپول
+          کې واوسي.
     auth_deletions:
       show:
         title: د اومتوک ړنگېدو غوښتنه
@@ -354,7 +402,7 @@ ps:
     edited_ago_by_html: '%{time_ago} وړاندې د %{user} لخوا سم شو'
     version: بڼه
     redacted_version: سمه شوې بڼه
-    in_changeset: د بدلون‌ ټولګه
+    in_changeset: بدلون‌ټولگه
     anonymous: بې نومه
     no_comment: (هېڅ څرګندونه نشته)
     part_of: برخه د
@@ -402,7 +450,7 @@ ps:
         node: غوټه
         way: لاره
         relation: اړيکه
-        changeset: بدلون‌ ټولګه
+        changeset: بدلون‌ټولگه
         note: يادښت
     redacted:
       redaction: ليک‌ سمون %{id}
@@ -416,7 +464,12 @@ ps:
     tag_details:
       tags: نښلنونه
       wikidata_link: ويکي‌اومتوک کې د دې %{page} توکی
-      email_link: بریښنالیک %{email}
+      wikidata_preview:
+        one: ويکي‌اومتوک توکي مخکتنه
+        other: ويکي‌اومتوک توکو مخکتنه
+      wikipedia_link: په ويکي‌پېډيا کې د %{page} ليکنه
+      colour_preview: د %{colour_value} رنگ مخکتنه
+      email_link: '%{email} ته برېښليک لېږل'
     versions_navigation:
       node_versions: د غوټې بل‌بڼې
       way_versions: د لارې بل‌بڼې
@@ -463,16 +516,16 @@ ps:
   changeset_comments:
     feeds:
       comment:
-        commented_at_by_html: '%{when} د %{user} لخوا نووښتال شو'
+        commented_at_by_html: '%{when} د %{user} لخوا هم‌مهاله شوی'
   changesets:
     index:
-      title: بدلون‌ ټولګه
+      title: بدلون‌ټولگه
       title_user: د %{user} بدلون ټولګې
       title_user_link_html: د %{user_link} له‌خوا بدلون‌ ټولګې
       title_followed: د هغو کاروونکو بدلون‌ټولګې چې تاسو یې څارئ
       title_nearby: د نږدې کاروونکو د بدلونونو ټولګې
-      empty: هېڅ بدلون‌ ټولګه ونه موندل شوه
-      empty_area: په دې سیمه کې هېڅ بدلون‌ ټولګه نشته
+      empty: هېڅ بدلون‌ټولگه ونه موندل شوه
+      empty_area: په دې سیمه کې هېڅ بدلون‌ټولگه نشته
       empty_user: په دې سیمه کې هېڅ بدلون‌ټولګې نشته
       no_more: نورې بدلون ټولګې ونه موندل شوې
       no_more_area: په دې سیمه کې نورې بدلون ټولګې نشته
@@ -503,6 +556,7 @@ ps:
       hidden_comment_by_html: '%{time_ago} د %{user} له‌خوا يوه پټه څرگندونه'
       hide_comment: پټول
       unhide_comment: ناپټول
+      comment_link: دې څرگندونې ته تړونی
       comment: څرگندونه
       changesetxml: بدلون‌‌ټولگې اېکس‌اېم‌اېل
     paging_nav:
@@ -514,15 +568,15 @@ ps:
       relations_paginated: له %{count} څخه %{x}-%{y} اړيکې
       range: له %{count} څخه %{x}-%{y}
     not_found_message:
-      sorry: 'بښنه غواړم، د بدلون ټولګه #%{id} ونه موندل شوه.'
+      sorry: 'بښنه غواړم، بدلون‌ټولگې #%{id} ونه موندل شوه.'
     timeout:
       sorry: بښنه غواړم، د بدلون ټولګو لړۍ چې تاسو غوښتې وه، ترلاسه کول یې ډېر وخت
         ونیو.
   changeset_subscriptions:
     show:
       subscribe:
-        heading: د دې بدلون ټولګې د بحث خبرتیاوو ته غړیتوب ترلاسه کوئ؟
-        button: د بحث خبرتیاوو ته غړیتوب ترلاسه کړئ
+        heading: د لاندې بدلون‌ټولگې شننه کې گډون وکړي؟
+        button: شننه کې گډون وکړئ
       unsubscribe:
         heading: د دې بدلون ټولګې د بحث خبرتیاوو له غړیتوب څخه ووځئ؟
         button: د بحث خبرتیاوو له غړیتوب څخه ووځئ
@@ -640,8 +694,12 @@ ps:
       language:
         title: په %{language_name} ژبه د اوپن سټریټ مپ يادښتونه
         description: په %{language_name} ژبه د اوپن سټریټ مېپ د کاروونکو وروستۍ خاطرې
+    subscribe:
+      heading: د لاندې ورځني يادښت ننوتنو شننه کې گډون وکړي؟
+      button: شننه کې گډون وکړئ
     navigation:
       in_language: په %{language} ورځني يادښتونه
+      my_diary: زما ورځني يادښتونه
     profile_diaries:
       latest_diaries: وروستي ورځني يادښتونه
       comments:
@@ -649,6 +707,10 @@ ps:
         other: '%{count} څرگندونې'
       title_label: ورځني يادښتونه
   doorkeeper:
+    flash:
+      applications:
+        create:
+          notice: کاريال ثبت شو.
     scopes:
       address: خپله فېزيکي پته کتل
       email: خپله برېښليک پته کتل
@@ -658,22 +720,34 @@ ps:
   errors:
     contact:
       contact: اړيکه
+      contact_the_community_html: که تاسو مات تړونی / ستونزه موندلې وي؛ نو د پرانېستې‌کوڅې‌نخشې
+        ټولنې سره %{contact_link} کې شئ. د خپلې غوښتنې کټ مټ وېبتړ يادښت کړئ.
     bad_request:
       title: ناسمه غوښتنه
+      description: هغه چلند چې تاسو په پرانېستې‌کوڅې‌نخشې پالنگر کې غوښتنه کړې وه،
+        باوري نه دی (HTTP 400)
     forbidden:
       title: بډن
+      description: هغه چلند چې تاسو په پرانېستې‌کوڅې‌نخشې پالنگر کې غوښتنه کړې وه،
+        يوازې پازوالانو لپاره شتون لري (HTTP 403)
     internal_server_error:
       title: د کاريال تېروتنه
+    not_found:
+      description: په پرانېستې‌کوڅې‌نخشې پالنگر کې په دې نوم دوتنه/تگلوری/کاريال‌بهير‌مخبڼه
+        ونه موندل شول (HTTP 404)
   export:
     show:
       title: ځای پر ځای شوی اوپن سټریټ مپ
   follows:
     show:
       follow:
+        heading: ايا %{user} څارل غواړئ؟
         button: کارن وڅارئ
       unfollow:
         heading: ايا تاسو غواړئ د %{user} څارل پرېږدئ؟
         button: کارن څارل پرېږدئ
+    create:
+      success: تاسو اوس %{name} څارئ!
   geocoder:
     search_osm_nominatim:
       prefix_format: '%{name}'
@@ -829,6 +903,7 @@ ps:
           photographer: انځورکښونکی
           plumber: پايپ ساز
           tailor: گنډونکی
+          "yes": لاس‌کارۍ پلورنځی
         emergency:
           access_point: لاسرسي ټکی
           ambulance_station: امبولانس تمځی
@@ -837,6 +912,7 @@ ps:
           bus_stop: تمځای
           busway: بس‌لار
           construction: لويه‌لار جوړېږي
+          emergency_access_point: د بېړني لاسرسي ټکی
           footway: پلې‌لار
           motorway: موټرلار
           motorway_junction: موټرلار پرېکون
@@ -864,6 +940,9 @@ ps:
           track: تگ لار
           traffic_mirror: ترافيکي ښيښه
           traffic_signals: ترافيکي اشارې
+          trunk: لويه لار
+          trunk_link: لويه لار
+          unclassified: څېرمه سړک
           "yes": سړک
         historic:
           aircraft: تاریخي الوتکې
@@ -1028,12 +1107,24 @@ ps:
           station: اورگاډي تمځی
           stop: د ریل ګاډي تمځای
         shop:
+          agrarian: کرنيزو توکو پلورنځی
+          alcohol: څښاک پلورنځی
+          baby_goods: ماشوم توکو پلورنځی
+          bag: بيگ پلورنځی
           bakery: بټيارۍ
+          bathroom_furnishing: تشناب توکو پلورنځی
+          beauty: سينگارتون
+          bed: خوب توکو پلورنځی
+          beverages: څښاک توکو پلورنځی
+          bicycle: بايسيکل پلورنځی
+          bookmaker: کتاب جوړوونکی
+          books: کتاب پلورنځی
           butcher: قصاب
           car: موټر پلورنځی
           car_parts: موټر پرزې
           car_repair: موټر ترميم
           carpet: غاليو پلورنځی
+          charity: خيريه پلورنځی
           cheese: پنېر پلورنځی
           chemist: کيمياگر
           chocolate: چاکلېټ
@@ -1041,10 +1132,15 @@ ps:
           coffee: چای پلورنځی
           computer: کمپيوټر پلورنځی
           confectionery: خوږه پلورنځی
+          convenience: اړتیا توکو پلورنځی
           copyshop: کاپي ځی
           cosmetics: سينگارتوکو پلورنځی
           curtain: پرده پلورنځی
           dairy: لبنياتو پلورنځی
+          deli: چمتو خوړو پلورنځی
+          department_store: لوی پلورنځی
+          discount: تخفيف توکو پلورنځی
+          doityourself: ودانيزو او باسي کارتوکو پلورنځی
           fabric: ټوکر پلورنځی
           fashion: پوښاک پلورنځی
           florist: گل پلورنځی
@@ -1076,6 +1172,7 @@ ps:
           seafood: سمندري خواړه
           sewing: گنډلځی
           shoes: بوټانو پلورنځی
+          sports: لوب‌توکو پلورنځی
           stationery: کاغز پلورنځی
           tailor: گنډونکی
           tea: چای پلورنځی
@@ -1173,6 +1270,8 @@ ps:
       miles_yards: ميله، يارډه
       distance_units_settings: واټن يوونونو اوڼنې
       filename: لار
+      directions_courtesy_html: د %{link} په همکارۍ تگلوري
+      check_demo_html: له %{link} څخه نور سپيناوی
   issues:
     index:
       title: ستونزې
@@ -1222,6 +1321,9 @@ ps:
         user_html: کارن %{title} په %{datetime_created} جوړ شو
   reports:
     new:
+      title_html: '%{link} راپورول'
+      disclaimer:
+        not_just_mistake: تاسو ډاډه ياست چې ستونزه يوازې يوه تېروتنه نه ده
       categories:
         diary_comment:
           other_label: نور
@@ -1236,6 +1338,8 @@ ps:
           personal_label: دا يادښت ځانواله اومتوکي لري
           abusive_label: دا ناوړه يادښت دی
           other_label: نور
+    create:
+      successful_report: ستاسو راپور په برياليتوب سره ثبت شو.
   languages_panes:
     select_language_list:
       search_language: پلټل...
@@ -1257,7 +1361,7 @@ ps:
         de: جرمني
         dsb: کښته سربيايي
         et: اېستونيايي
-        en: انګليسي
+        en: انگليسي
         en-GB: بریڼانيايي انګليسي
         es: سپانيايي
         eo: اېسپرانټو
@@ -1266,19 +1370,19 @@ ps:
         fy: لوېديځه فريزي
         fur: فريوليايي
         ga: ايرلينډي
-        gd: سکاټلينډي ګاليک
+        gd: سکاټلينډي گاليک
         gl: گاليشيايي
         aln: البانيايي گېگ
         hsb: پورته سربيايي
         hr: کرواسيايي
-        ia: اينټرلينګوا
+        ia: اينټرلينگوا
         is: ايسلينډي
         it: اېټاليايي
         kw: کورنيشي
         gcf: گوادېلوپي کريول
         ku-Latn: کوردي (لاتين)
         lv: لاتويايي
-        lb: لوګزامبورګي
+        lb: لوگزامبورگي
         lkt: لاکوتا
         lt: ليتوانيايي
         hu: هنگري
@@ -1289,7 +1393,7 @@ ps:
         oc: اوکسيټاني
         nds: ټيټه جرمني
         pl: پولينډي
-        pt-PT: پورتغالي
+        pt-PT: پورتگالي
         pt: پورتگالي (برازيل)
         ksh: کولوگنيايي
         ro: رومانيايي
@@ -1331,21 +1435,21 @@ ps:
         arz: مصري عربي
         pnb: لوېديځه پنجابي
         ps: پښتو
-        nqo: این‌کو
-        ne: نیپالي
+        nqo: اېن‌کو
+        ne: نېپالي
         mr: مراټي
         hi: هندي
-        bn: بنګالي
+        bn: بنگالي
         pa: پنجابي
         gu: گوجراتي
         ta: تاميلي
-        te: تیلوګو
+        te: تېلوگو
         kn: کناډا
         ml: مالايالم
         th: تايلنډي
         my: برمايي
         shn: شان
-        xmf: مينګريلي
+        xmf: مينگريلي
         ka: جورجيايي
         km: خمېري
         sat: سانتالي
@@ -1362,6 +1466,15 @@ ps:
     main_navigation: آرنی
     layer_info: د پوړ مالومات
     start_mapping: نخشه‌کول پيل کړئ
+    intro_header: د پرانېستې‌کوڅې‌نخشې ته ښه راغلاست!
+    intro_text: د پرانېستې‌کوڅې‌نخشه د نړۍ يوه نخشه ده چې ستاسو په څېر خلکو له‌خوا
+      جوړه شوې او د پرانېستي منښتليک لاندې د کارولو لپاره وړيا ده.
+    hosting_partners_2024_html: کوربه‌توب د %{fastly}،  %{corpmembers} او نورو %{partners}
+      له‌خوا ملاتړ کېږي.
+    partners_corpmembers: د پرانېستې‌‌کوڅې‌نخشې‌بنسټ همکار غړي
+    partners_partners: سوداگريز ملگري
+    welcome_tou_notice_html: د دې وېبپاڼې يا د پرانېستې‌کوڅې‌نخشې بنسټ له‌خوا چمتو
+      شويو نورو بېخ‌بنسټونو په کارولو سره؛ تاسو د %{terms_link} سره همغږي ياست.
     terms_of_use: د کارولو منښتونه
     tou: د کارولو منښتونه
     nothing_to_preview: مخکتنې لپاره څه نشته.
@@ -1375,7 +1488,7 @@ ps:
       edit_with: '%{editor} سره يې سم کړئ'
       export: بهر لېږل
       help: مرسته
-      history: پېښليک یا تاریخ
+      history: پېښليک
       home: خپل کورني ځای ته تګ / د کور ځای ته تګ
       issues: ستونزې
       log_out: وتل
@@ -1395,6 +1508,7 @@ ps:
       subject: د [پرانېستې‌کوڅې‌نخشه] %{message_title}
       hi: '%{to_user} سلامونه،'
     follow_notification:
+      followed_you: '%{user} اوس تاسو په پرانېستې‌کوڅې‌نخشه کې څاري.'
       see_their_profile: تاسو د دوی پېژنيال په %{userurl} کې کتلی شئ.
       see_their_profile_html: تاسو د دوی پېژنيال په %{userurl} کې کتلی شئ.
     gpx_details:
@@ -1415,6 +1529,8 @@ ps:
       hi: سلام %{to_user}،
     signup_confirm:
       greeting: سلام گرانه!
+      created: يو چا (هيله ده چې تاسو) همدا اوس په %{site_url} گڼون جوړ کړ.
+      confirm_account: خپل گڼون تاييد کړئ
     email_confirm:
       greeting: سلام،
     lost_password:
@@ -1447,12 +1563,17 @@ ps:
         پر %{url} کلیک وکړئ.
   confirmations:
     confirm:
+      heading: خپل برېښليک وگورئ!
       button: تاييد
+      success: ستاسو گڼون تايد شو، له نوم‌ليکنې مو مننه!
+      already active: دا گڼون لادمخه تاييد شوی دی.
     confirm_email:
+      heading: د برېښليک پتې د بدلون تاييد وکړئ
       button: تاييد
   messages:
     new:
       title: پيغام لېږل
+      send_message_to_html: '%{name} ته يو نوی پيغام ولېږئ'
       back_to_inbox: بېرته ليکبکس ته
     create:
       message_sent: پيغام ولېږل شو
@@ -1496,22 +1617,43 @@ ps:
     inboxes:
       show:
         title: ليک بکس
+        messages: تاسو %{new_messages}%{new_messages} او %{old_messages} لرئ
+        new_messages:
+          one: '%{count} نوی پيغام'
+          other: '%{count} نوي پيغامونه'
+        old_messages:
+          one: '%{count} زوړ پيغام'
+          other: '%{count} زاړه پيغامونه'
+        no_messages_yet_html: تاسو لا تر اوسه کوم پيغام نلرئ. ولې له ځينو %{people_mapping_nearby_link}
+          سره اړيکه نه نيسئ؟
+        people_mapping_nearby: د نږدې خلکو نخشه‌کول
     muted_inboxes:
       show:
         title: چوپ‌شوي پيغامونه
+        messages:
+          one: '%{count} چوپ کړی پيغام لرئ'
+          other: تاسو %{count} چوپ کړي پيغامونه لرئ
     outboxes:
       show:
         title: تلن‌بکس
+        messages:
+          one: تاسو %{count} پيغام لېږلی
+          other: تاسو %{count} پيغامونه لېږلي
+        no_sent_messages_html: تاسو لا تر اوسه کوم پيغام نه دی لېږلی. ولې له ځينو
+          %{people_mapping_nearby_link} سره اړيکه نه نيسئ؟
+        people_mapping_nearby: د نږدې خلکو نخشه‌کول
       message:
         destroy_button: ړنگول
   passwords:
     new:
       heading: آيا پټنوم مو هېر شوی؟
-      email address: د بریښنالیک پتې
+      email address: برېښليک پته
+      help_text: هغه برېښليک پته دننه کړئ چې تاسو د نوم‌ليکلو لپاره کارولې وه، موږ
+        به ورته يو تړونی ولېږو چې تاسو يې د خپل پټنوم بيا اوڼلو لپاره کارولی شئ.
   preferences:
     preferences:
       update_success_flash:
-        message: غوره شوې برخې تازه شوې.
+        message: غوره‌توبونه هم‌مهاله شول.
       navigation:
         preferences: مخبڼه
         notification_preferences: خبرتياوې
@@ -1542,6 +1684,8 @@ ps:
         changeset_comment: د بدلون‌ټولگې څرگندونه
         diary_comment: پر ورځني يادښت څرگندونه
         direct_message: نېغ پيغامونه
+        gpx_import_failure: د جي‌پي‌اېس پل‌څار رالېږدول:ناکامي
+        gpx_import_success: 'د جي‌پي‌اېکس پل‌څار: برياليتوب'
         new_follower: نوي څارونکي
         note_comment: د يادښت څرگندونې
         save: غوره‌توبونه هم‌مهالول
@@ -1549,12 +1693,12 @@ ps:
           email: برېښليک
     advanced_preferences:
       show:
-        title: زما پرمختللي تنځیمات
-        save: پرمختللي تنځیمات نووښتالول
+        title: زما پرمختللي غوره‌توبونه
+        save: غوره‌توبونه هم‌مهالول
   profiles:
     profile_sections:
       navigation:
-        description: سپړاوی
+        description: څرگنداوی
         links: تړوني
         image: انځور
         company: کمپنۍ
@@ -1563,11 +1707,11 @@ ps:
     descriptions:
       show:
         title: پېژنيال سمول
-        save: پېژنيال نووښتالول
+        save: پېژنيال هم‌مهالول
         cancel: لغوه کول
       update:
-        success: د پېژندیال توضیحات نووښتاله شول.
-        failure: د پېژندیال توضیحات نووښتاله نه شول.
+        success: د پېژنيال څرگنداوی هم‌مهاله شو.
+        failure: د پېژنيال څرگنداوی هم‌مهاله کېدای نشي.
     links:
       show:
         title: پېژنيال سمول
@@ -1578,8 +1722,8 @@ ps:
           remove: لرې کول
           add: ټولنيز تړونی ورگډول
       update:
-        success: د پېژندیال تړوني نووښتاله شول.
-        failure: د پېژندیال تړوني نووښتاله نه شول.
+        success: پېژنيال تړوني هم‌مهاله شو.
+        failure: پېژنيال تړوني نشي هم‌مهالېدلی.
     images:
       show:
         title: پېژنيال سمول
@@ -1589,16 +1733,18 @@ ps:
           gravatar: ټوليزه پېژندل‌شوې ځان‌نښه کارول
           what_is_gravatar: ټوليزه پېژندل‌شوې ځان‌نښه څه ده؟
         new image: يو انځور ورگډول
-        keep image: اوسنی انځور ساتل
+        keep image: اوسنی انځور وساتئ
         delete image: اوسنی انځور لرې کړئ
         replace image: اوسنی انځور بدل کړئ
+        image upload hint: (PNG، JPEG، GIF، WebP، TIFF، HEIC يا AVIF تر %{max_size}؛
+          څلورڅنډيز انځورونه لږترلږه ۱۰۰x۱۰۰ کې ښه کار کوي)
       update:
         success: پېژنيال انځور هم‌مهاله شو.
         failure: پېژنيال انځور نشي هم‌مهالېدلی.
     companies:
       show:
         title: پېژنيال سمول
-        save: پېژنيال نووښتالول
+        save: پېژنيال هم‌مهالول
         cancel: لغوه کول
       update:
         success: د کمپنۍ پېژنيال هم‌مهاله‌شو.
@@ -1606,30 +1752,31 @@ ps:
     locations:
       show:
         title: پېژنيال سمول
-        save: پېژنيال نووښتالول
+        save: پېژنيال هم‌مهالول
         cancel: لغوه کول
         no home location: تاسو خپل کورنی ځای نه دی ورکړی.
-        update home location on click: کله چې پر نقشه کلیک وکړم، د کور ځای دې نووښتاله
-          شي؟
+        update home location on click: کله چې زه په نخشه کليک وکړم، نو کور ځای دې
+          هم‌مهاله شي؟
         show: ښودل
         delete: ړنګول
         undelete: د ړنګولو بېرته راګرځول
       update:
-        success: د پېژندیال ځای نووښتال  شو.
-        failure: د پروفایل ځای نووښتال نه شو.
+        success: د پېژنيال موقيعت هم‌مهاله شو.
+        failure: د پېژنيال موقعيت هم‌مهاله کېدای نشي.
     heatmaps:
       show:
-        title: د ونډو کلیزه تنظیم کړئ
-        show_contribution_calendar_in_public: د خپل پېژندیال پر پاڼه د ونډو کلیزه
-          وښایاست
-        save: د ونډو کلیزې تنځیمات نووښتال کړئ
+        title: د ونډې کليز ترتيبول
+        show_contribution_calendar_in_public: د ونډې کليز په خپل پېژنيال مخ کې ښودل
+        save: د ونډو د کليز ترتيب هم‌مهالول
         cancel: لغوه کول
       update:
-        success: د ونډو کلیزه نووښتاله شوه.
-        failure: د ونډو کلیزه نووښتاله نه شوه.
+        success: د ونډې  کليز هم‌مهاله شو.
+        failure: د ونډې کليز هم‌مهالېدای نشي.
   sessions:
     new:
       tab_title: ننوتل
+      login_to_authorize_html: '%{client_app_name} ته د لاسرسي لپاره پرانېستې‌کوڅې‌نخشې
+        ته ننوځئ.'
       email or username: برېښليک پته يا کارن‌نوم
       password: پټنوم
       remember: اوڼنې ياد ساتل
@@ -1637,8 +1784,10 @@ ps:
       login_button: ننوتل
       with external: يا درېیمې ډلې سره ننوتل
       or: يا
+      auth failure: وبښئ، دې سپيناوي سره ننوتل نشي کېدای.
     destroy:
       title: وتل
+      heading: له پرانېستې‌کوڅې‌نخشې څخه وتل
       logout_button: وتل
     suspended_flash:
       support: ملاتړ
@@ -1656,10 +1805,16 @@ ps:
         د ټولنې په اړه د لا ډېرو مالوماتو لپاره، د %{osm_blog_link}، %{user_diaries_link}، %{community_blogs_link} او د %{osm_foundation_link} وېبپاڼه وګورئ.
       community_driven_osm_blog: د پرانېستې‌کوڅې‌نخشې بلاگ
       community_driven_osm_blog_url: https://blog.openstreetmap.org
+      legal_1_1_aup: د منلو وړ کارونې تگلارې
+      legal_2_2_html: د پرانېستې‌کوڅې‌نخشې، د زره‌بيني ښېښې نښان او د نخشې دريځ %{registered_trademarks_link}.
+      legal_2_2_registered_trademarks: د پرانېستې‌کوڅې‌نخشې‌بنسټ ثبت شوې سوداگريزې
+        نښې
       partners_title: انډيوال
     copyright:
       foreign:
         title: د دې ژباړې په اړه
+        html: د دې ژباړل شوي مخ او %{english_original_link} ترمنځ د ټکر په صورت کې
+          به انگليسي مخ ته لومړيتوب ورکړل شي
       native:
         title: د دې مخ په اړه
         html: تاسو اوس د کاپي‌رایټ د پاڼې انګلیسي بڼه ګورئ. که وغواړئ، د دې پاڼې %{native_link}
@@ -1678,10 +1833,12 @@ ps:
         credit_1_html: 'چېرې چې تاسو د پرانېستې کوڅې نخشې اومتوک کاروئ، نو اړينه ده
           چې تاسو لاندې دوه څيزونه ترسره کړئ:'
         credit_3_v2025_attribution_guidelines: د ځانگړتيا لارښودکرښې
+        trademarks_title: سوداگريزې نښې
         trademarks_1_1_html: اوپن سټریټ مپ (OpenStreetMap)، د ذره‌بین نښان او سټېټ
           اف دي مپ (State of the Map) د اوپن سټریټ مپ بنسټ ثبت شوې سوداګریزې نښې دي.
           که د دې نښو د کارولو په اړه کومه پوښتنه لرئ، زموږ %{trademark_policy_link}
           وګورئ.
+        trademarks_1_1_trademark_policy: سوداگريزې نښې
         services_title_html: اضافي خدمات
         contributors_title_html: زموږ ونډه‌وال
         contributors_at_austria: اوتريش
@@ -1741,6 +1898,10 @@ ps:
         title: څنگه مرسته وکړو
         join_the_community:
           title: دې ټولنې سره يوځای شئ
+          explanation_html: که تاسو زموږ د نخشې اومتوکو کې کومه ستونزه لېدلې وي؛ د
+            بېلگې په توگه يو سړک يا ستاسو پته ورکه ده، د پرمخ‌وړلو لپاره غوره لار
+            دا ده چې د پرانېستې‌کوڅې‌نخشې ټولنې سره يوځای شئ او په خپله دا مالومات
+            ورگډ يا سم کړئ.
       other_concerns:
         title: نورې اندېښنې
         concerns_html: که د مالوماتو د کارولو د څرنګوالي یا د منځپانګې په اړه کومه
@@ -1769,7 +1930,8 @@ ps:
       search_results: د پلټنې پايلې
     search:
       search: پلټل
-      where_am_i: دا کوم ځای دی؟
+      get_directions_title: د دوه ټکو ترمنځ تگلوري ومومئ
+      where_am_i: چېرته دی؟
       submit_text: ورځه
       modes:
         car: موټر
@@ -1781,6 +1943,7 @@ ps:
           وي؛ په دې کې د ځایونو په اړه میلیونونه ودانۍ، سړکونه او نور جزئیات شامل
           دي. تاسو کولای شئ د ریښتینې نړۍ هره هغه ځانګړنه په نقشه کې وښایاست چې درته
           په زړه پورې وي.
+        real_and_current: رښتينی او اوسنی
       basic_terms:
         a_tag_html: '%{tag} د یوې نقطې یا لارې په اړه د مالوماتو یوه کوچنۍ برخه ده،
           لکه د یوه رستورانټ نوم یا د یوه سړک د چټکتیا برید.'
@@ -1789,7 +1952,18 @@ ps:
         way: لار
         tag: نښلن
       rules:
+        para_1_html: د پرانېستې‌کوڅې‌‌نخشه لږ رسمي قوانين لري؛ خو موږ له ټولو گډونوالو
+          څخه تمه لرو چې له ټولنې سره هکاري وکړي او اړيکه ونيسي. که تاسو له سمون پرته
+          د کومې بلې لاسي کارندتيا ترسراوی په پام کې لرئ؛ مهرباني وکړئ %{imports_link}
+          او %{automated_edits_link} ولولئ او وڅارئ.
         imports: رالېږدونې
+    add_a_note:
+      para_1: که تاسو يوازې غواړئ يو کوچنی څيز راسم شي او نوم‌ليکلو او سمون زده کولو
+        لپاره وخت نلرئ؛ نو د يادښټ ورزياتول اسانه دي.
+      para_2_html: |-
+        يوازې %{note_icon} يا په %{map_link} کې ورته انځورن کېکاږئ.
+        دا به نخشې ته يو نښه‌کوونکی ورگډ کړي، کوم ته چې تاسو د کشولو له لارې خوځښت ورکولی شئ.
+        خپل پيغام ورگډ کړئ، بيا په خوندي کولو کليک وکړئ او نور نخشه کوونکي به پلټنه وکړي.
     communities:
       local_chapters:
         title: سيمه‌ييز څپرکي
@@ -1798,10 +1972,20 @@ ps:
   social_links:
     show:
       website: وېبځی
+  layers_panes:
+    show:
+      map_notes_zoom_in_tooltip: د نخشې يادښتونو ليدلو لپاره يې رانږدې کړئ
+      map_data_zoom_in_tooltip: د نخشې اومتوکو ليدلو لپاره يې رانږدې کړئ
   legend_panes:
     show:
       entries:
+        main_road: آر سړک
+        trunk: لويه لار
+        primary: لومړی درجه سړک
+        secondary: دوهمه درجه سړک
+        unclassified: څېرمه سړک
         pedestrian: پلې لار
+        track: پل‌نيوی
         rail: ريل‌لار
         train: اورگاډی
         cable_car: کيبلي موټر
@@ -1824,8 +2008,14 @@ ps:
         military: پوځي سيمه
         school: ښوونځی
         university: پوهنتون
+        private: پټواله لاسرسی
+        destination: د موخې لاسرسی
+        construction: تر کار لاندې سړکونه
   share_panes:
     show:
+      link: تړونی يا اېچ‌ټي‌اېم‌اېل
+      long_link: تړونی
+      short_link: لنډ تړونی
       image: انځور
       only_layers_exported_as_image: 'یوازې لاندې قاتونه د انځور په توګه را ایستل
         کېدای شي:'
@@ -1842,12 +2032,18 @@ ps:
       visibility_help: دا څه مانا لري؟
       help: مرسته
     edit:
+      cancel: ناگارل
       visibility_help: دا څه مانا لري؟
     show:
+      title: '%{name} پل‌څار کتل'
+      heading: '%{name} پل‌څار کتل'
       pending: په تمه
       filename: 'د فایل نوم:'
       download: راکښته‌کول
       uploaded: 'راپورته شوي:'
+      points: 'ټکي:'
+      start_coordinates: 'د همغږۍ پيل:'
+      coordinates_html: '%{latitude}؛ %{longitude}'
       map: ځای په نخشه کې کتل
       edit: سمونگر کې يې پرانېځئ
       owner: 'خاوند:'
@@ -1858,16 +2054,25 @@ ps:
       delete_trace: د دې نښان ړنګول
       trace_not_found: پل‌څار ونه‌موندل شو!
       visibility: 'ښکارېدنه:'
+      confirm_delete: دا پل‌څار ړنگ کړي؟
     trace:
       pending: په تمه
+      count_points:
+        one: '%{count} ټکی'
+        other: '%{count} ټکي'
       more: نور
+      trace_details: پل‌څار سپيناو کتل
+      trace_actions: پل‌څار چارې
       view_map: پر نقشه کې د موقعیت کتل
       edit_map: سمونگر کې يې پرانېځئ
       public: ټولگړی
       identifiable: پېژنداوي
       private: پټواله
+      trackable: پل‌نيوي‌وړ
+      details_with_tags_html: په %{tags} کې %{time_ago}  د %{user} له‌خوا
       details_without_tags_html: د %{user} له‌خوا %{time_ago}
     index:
+      public_traces: ټولواله جي‌پي‌اېس پل‌څار
       empty_title: تراوسه دلته هېڅ نشته
       empty_upload_html: '%{upload_link} یا د جي‌پي‌اېس نښانه‌ کښنې په اړه په %{wiki_link}
         کې نور ولولئ.'
@@ -1882,6 +2087,7 @@ ps:
     legacy_visibilities:
       edit:
         filter:
+          visibility: اوسنۍ ښکارېدنه
           any: پټواله او ټولواله
           apply: چاڼ
         empty: هېڅ ورېشون نښې له دې چاڼ سره سمون نه خوري.
@@ -1891,7 +2097,10 @@ ps:
           header: د څرگندتيا بدلول تاييد کړئ
           cancel: لغوه کول
           confirm: لید بدل کړئ
+      update:
+        invalid_visibility: مهرباني وکړئ د بدلون لپاره يوه ښکارېدنه خوښه کړئ.
   application:
+    permission_denied: تاسو دې چارې د لاسرسي پرېښله نلرئ
     setup_user_auth:
       blocked: API ته ستاسو لاسرسی بند شوی دی. د نورو مالوماتو لپاره مهرباني وکړئ
         وېب انټرفېس ته ننوځئ.
@@ -1899,15 +2108,71 @@ ps:
         مهرباني وکړئ د ونډه‌اخيستونکو شرايطو کتلو لپاره وېب مخبڼې ته ننوځئ. تاسو اړ
         نه ياست چې همغږي وښاياست؛ خو بايد يې وگورئ.
     settings_menu:
-      account_settings: د ګڼون تنځیمات
+      account_settings: گڼون اوڼنې
     auth_providers:
+      google:
+        title: گوگل سره ورننوتل
+        alt: گوگل نښان
       apple:
         title: ايپل سره ورننوتل
         alt: اپل نښان
+      facebook:
+        title: فيسبوک سره ورننوتل
+        alt: فيسبوک نښان
+      microsoft:
+        title: مايکروسافټ سره ورننوتل
+        alt: مايکروسافټ نښان
       github:
         title: د GitHub سره ننوتل
-        alt: د ګیټ هب لوګو
+        alt: گيټ‌هب نښان
+      wikipedia:
+        title: ويکي‌پېډيا سره ورننوتل
+        alt: ويکي‌پېډيا نښان
+    share:
+      share:
+        title: شريکول
+      email:
+        title: د برېښليک له لارې شريکول
+        alt: برېښليک انځورن
+      bluesky:
+        title: د بلوسکی له لارې شريکول
+        alt: د بلوسکی انځورن
+      facebook:
+        title: د فيسبوک له لارې شريکول
+        alt: د فيسبوک انځورن
+      linkedin:
+        title: د لينکډ‌اين له لار يې شريک کړئ
+        alt: د لينکډ‌اين انځورن
+      mastodon:
+        title: ماستودون کې شريکول
+        alt: د ماستودون انځورن
+      telegram:
+        title: تېلېگرام کې شريکول
+        alt: تېلېگرام انځورن
+      x:
+        title: اېکس کې شريکول
+        alt: د اېکس انځورن
+    markdown_help:
+      heading_html: له %{kramdown_link} سره ټوټه‌شوی
+      headings: سرليکونه
+      heading: سرليک
+      subheading: څېرمه‌سرليک
+      unordered: بې‌ترتيبه لړليک
+      ordered: ترتيب‌شوی لړليک
+      first: لومړی توکی
+      second: دوهم توکی
+      link: تړونی
+      text: ليک
+      image: انځور
+      alt: بديل ليک
+      url: وېبتړ
+      codeblock: کوډ بنديز
+    richtext_field:
+      edit: سمول
+      preview: مخکتنه
+      help: لارښود
     pagination:
+      label: د پاڼې گرځښت
       changeset_comments:
         newest: نوې څرګندونې
       diary_comments:
@@ -1922,34 +2187,106 @@ ps:
         oldest: تر ټولو زړې خبرتياوې
         newest: تر ټولو نوې خبرتياوې
       issues:
+        older: زړې ستونزې
+        newer: نوې ستونزې
         oldest: زړې ستونزې
-        newest: نوې ستونزه
+        newest: نوې ستونزې
+      traces:
+        older: زاړه پل‌څار
+        newer: نوي پل‌څار
+        oldest: ترټولو زاړه پل‌څار
+        newest: ترټولو نوي پل‌څار
       users:
         oldest: زاړه کارنان
         newest: نوي کارنان
   oauth:
+    permissions:
+      missing: تاسو  کاريال ته د دې اسانتيا د لاسرسي پرېښله نه ده ورکړې
     scopes:
-      send_messages: نورو کارنانو ته ځانګړي پېغامونه لېږل
+      openid: پرانېستې‌کوڅې‌نخشې کارولو سره ننوتل
+      read_prefs: کارن غوره‌توبونه لوستل
+      write_prefs: د کارن غوره‌توبونو کې بدلون راوستل
+      write_diary: د ورځنيو يادښتونو ليکنې او څرگندونې
+      write_api: نخشه کې بدلون راولئ
+      write_changeset_comments: بدلون‌ټولگو باندې څرگندونه
+      read_gpx: د پټواله جي‌پي‌اېس پل‌څارو لوستل
+      write_gpx: جي‌پي‌اېس پل‌څار راپورته کړئ
+      write_notes: يادښتونو کې بدلون راولئ
+      write_redactions: د نخشې اومتوکي راسم کړئ
+      write_blocks: کارن بنديزونه جوړول او لرې‌کول
+      consume_messages: د کارن پيغامونه لوستل، دريځ هم‌مهالول او ړنگول
+      send_messages: نورو کارنانو ته پټواله پيغامونه لېږل
+      skip_authorization: په خپلکاري ډول کاريال ومنئ
   oauth2_applications:
+    index:
+      title: زما د غوښتندوی کاريالونه
+      no_applications_html: ايا يو کاريال لرئ چې د %{oauth2} کره وسيلې کارولو سره
+        يې زموږ سره د کارونې لپاره ثبت کړئ. تاسو بايډ خپل کاريال مخکې له دې چې د OAuth
+        غوښتنې وکړي ثبت کړئ.
+      new: نوی کاريال ثبتول
+      permissions: اجازې
     application:
       edit: سمول
       delete: له منځه وړل
       confirm_delete: دا کاریال ړنګول غواړئ؟
+    new:
+      title: يو نوی کاريال ثبت کړئ
+    edit:
+      title: خپل کاريال سم کړئ
+    show:
+      edit: سمول
+      confirm_delete: دا کاریال ړنگول غواړئ؟
+      permissions: اجازې
+    not_found:
+      sorry: وبښئ، دا کاريال ونه موندل شو.
+  oauth2_authorizations:
+    new:
+      introduction: '%{application} ته اجازه ورکړي چې ستاسو گڼون ته د لاندې اجازو
+        سره لاسرسی ومومي؟'
+  oauth2_authorized_applications:
+    index:
+      title: هغه کاريالونه چې ما اجازه ورکړې ده
+      application: کاريال
+      permissions: اجازې
+      last_authorized: وروستی ځل اجازه ورکړل شوې
+      no_applications_html: تاسو لا تراوسه پورې کوم %{oauth2} کاريال ته اجازه نه ده
+        ورکړې.
+    application:
+      revoke: لاسرسی ترې‌اخيستل
+      confirm_revoke: د دې کاريال لاسرسی لرې کړي؟
   users:
     new:
       title: اکاونټ جوړل
+      tab_title: نوم‌ليکل
+      signup_to_authorize_html: '%{client_app_name} ته لاسرسي لپاره پرانېستې‌کوڅې‌نخشې
+        سره نوم ليکنه وکړئ.'
+      about:
+        header: وړيا او د سمون وړ
+        paragraph_2: د ونډې اخيستنې پيلولو لپاره نوم ليکنه وکړئ.
+      display name description: ستاسو په ټولواله توگه ښودل شوی کارن‌نوم. تاسو کولی
+        شئ دا وروسته په غوره‌توبونو کې بدل کړئ.
       by_signing_up:
         tou: د کارولو شرطونه
+        contributor_terms: د ونډه‌اخيستونکي منښتونه
+      continue: نوم‌ليکل
+      email_help:
+        html: ستاسو پته په ټولواله توگه نه ښودل کېږي، د نورو مالوماتو لپاره زموږ %{privacy_policy_link}
+          وگورئ.
+      use external auth: يا درېیمې ډلې سره نوم ليکنه وکړئ
     show:
       my edits: زما سمونونه
       my traces: زما نښې
       my messages: زما پيغامونه
       my_notifications: زما خبرتياوې
       my profile: زما پېژنيال
-      send message: پيغام استول
+      my_account: زما گڼون
+      my_dashboard: زما ليددړه
+      send message: پيغام لېږل
       edits: سمونونه
       traces: پل‌څار
       notes: د نخشې يادښتونه
+      last map edit: 'د نخشې وروستی سمون:'
+      ct status: 'د ونډه‌اخيستونکي منښتونه:'
       email address: 'برېښليک‌پته:'
       status: 'دريځ:'
       block_history: فعاله بنديزونه
@@ -1965,12 +2302,34 @@ ps:
       change_image: انځور بدلول
       edit_company: کمپنۍ سمول
       edit_location: ځای سمول
+      contributions:
+        one: '%{count} ونډه په تېر کال کې'
+        other: '%{count} ونډې په تېرو کلونو کې'
+      grant:
+        administrator: د پازوال لاسرسی وروبښئ
+        moderator: د مدير لاسرسی وروبښئ
+        importer: د رالېږدوونکي لاسرسی وروبښئ
+      revoke:
+        administrator: د پازوال لاسرسی ترې واخلئ
+        moderator: د مدير لاسرسی ترې واخلئ
+        importer: د رالېږدوونکي لاسرسی ترې واخلئ
     sidebar_section:
       company: کمپنۍ
+    go_public:
+      flash success: اوس ستاسو ټول سمونونه ټولواله دي او تاسو اوس د سمون اجازه لرئ.
+    received_blocks:
+      edit:
+        revoke: بېرته‌اخيستل
     lists:
       show:
         title: کارنان
         heading: کارنان
+        edits: سمونونه؟
+        has_edits: سمونونه لري
+        no_edits: هېڅ سمون نلري
+      page:
+        confirm: ټاکل‌شوي کارنان تاييد کړئ
+        suspend: ټاکل‌شوي کارنان وځنډوئ
       user:
         summary_html: '%{name} له %{ip_address} څخه په %{date} جوړ شو'
         summary_no_ip_html: '%{name} په %{date} جوړ شو'
@@ -1978,7 +2337,15 @@ ps:
       page:
         when: کله
         comment: څرگندونه
+    suspended:
+      title: گڼون ځنډول‌شوی
+      heading: گڼون ځنډول‌شوی
+  user_role:
+    filter:
+      not_revoke_admin_current_user: د اوسني کارن څخه د پازوال واک نشي اخيستل کېدی.
   user_blocks:
+    edit:
+      title: په %{name} کې په کارن د سمون بنديز لگول
     helper:
       time_future_html: په %{time} پای ته رسېږي.
       time_past_html: په %{time} پای ته ورسېد.
@@ -2005,6 +2372,9 @@ ps:
           send_message: پيغام لېږل
   notes:
     index:
+      subheading_html: د %{user} له‌خوا %{submitted} يا %{commented} يادښتونه
+      subheading_submitted: سپارل‌شوی
+      subheading_commented: څرگندونه پرې وشوه
       open: نااوار‌شوی
       closed: حل شوی
       hidden: پټ‌ شوی
@@ -2020,8 +2390,13 @@ ps:
       event_hidden_by_html: د %{user} له‌خوا %{time_ago} پټ شوی
       hide: پټول
       comment: تبصره
+    new:
+      anonymous_warning_sign_up: نوم‌ليکل
+    notes_paging_nav:
+      previous: مخکېنی
   javascripts:
     share:
+      title: شريکول
       view_larger_map: لويه نخشه کتل
       export_failed_title: د نخشې بهرلېږل نابرياله شول
       filename: نخشه
@@ -2050,20 +2425,31 @@ ps:
         data: د نخشې اومتوکي
         gps: ټولواله جي‌پي‌اېس پل‌څار
         title: پوړونه
+    site:
+      edit_disabled_tooltip: د نخشې سمولو لپاره يې رانږدې کړئ
+      createnote_disabled_tooltip: نخشې کې د يادښت ورگډولو لپاره يې رانږدې کړئ
+      queryfeature_disabled_tooltip: د ځانگړنو پوښتلو لپاره يې رانږدې کړئ
     profile:
       social_link_n: د ټولنیز پېژنيال تړونی %{n}
       remove_social_link_n: د ټولنيزه پېژنيال تړونی %{n} لرې‌کول
+    edit_help: نخشه وخوځوئ او هغه ځای رانږدې کړئ چې تاسو يې سمول غواړئ، بيا دا ځای
+      کېکاږئ.
     directions:
       errors:
+        no_route: د دې دوه ځايونو ترمنځ لار ونه موندل شوه.
         no_place:
           title: لټون بې پایلې دی
       instructions:
+        endofroad_right_without_exit: د سړک پای کې د %{name} ښي خوا ته وگرځئ
+        endofroad_left_without_exit: د سړک پای کې د %{name} کيڼ خوا ته وگرځئ
         unnamed: بې نومه
     query:
       way: لار
       timeout: '%{server} سره د اړيکې نيولو وخت پای ته ورسېد'
     element:
       wikipedia: ويکي‌ پیډيا
+    home:
+      not_set: ستاسو د گڼون لپاره کور ځای نه دی ټاکل شوی
     contribution_calendar:
       tooltip:
         no_contributions: په %{date} کې هېڅ ونډه نشته
@@ -2075,10 +2461,17 @@ ps:
         title: سمون ناکام شو
   redactions:
     show:
-      description: 'سپړاوى:'
-      user: 'جوړونکی:'
+      description: 'څرگنداوی:'
+      user: 'جوړوونکی:'
       confirm: ايا تاسو ډاډه ياست؟
+    update:
+      flash: بدلونونه خوندي شول.
+  acls:
+    acl:
+      edit_button: سمول
   moderation_zones:
+    moderation_zone:
+      edit: سمول
     form:
       absolute_expiration: تر يوې ټاکلې نېټې او وخت پورې
 ...
