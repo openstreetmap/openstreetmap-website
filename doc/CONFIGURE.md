@@ -186,6 +186,35 @@ To allow [Notes](https://wiki.openstreetmap.org/wiki/Notes) and changeset discus
 > oauth_key: "eRHPm4GtEnw9ovB1Iw7EcCLGtUb66bXbAAspv3aJxlI"
 > ```
 
+### Testing External OmniAuth Providers
+
+`test/integration/login_test.rb` already uses `OmniAuth.config.test_mode = true`, which is enough for most integration tests.
+
+To test a real browser/HTTP OAuth round-trip locally or in CI without registering GitHub, Google or Facebook OAuth apps, you can point `config/initializers/omniauth.rb` at a hosted mock OAuth provider ([Mockatoo](https://mockatoo.globalunderdog.com/docs/rails)). Only do this outside production:
+
+```ruby
+unless Rails.env.production?
+  github_options[:client_options] = {
+    :site => "https://app.mockatoo.globalunderdog.com/github/api/v3",
+    :authorize_url => "https://app.mockatoo.globalunderdog.com/github/login/oauth/authorize",
+    :token_url => "https://app.mockatoo.globalunderdog.com/github/login/oauth/access_token"
+  }
+end
+```
+
+```yaml
+# config/settings.local.yml
+github_auth_id: "mockatoo"
+github_auth_secret: "mockatoo-secret"
+```
+
+Google and Facebook work the same way with these endpoints:
+
+* Google: `site` `https://app.mockatoo.globalunderdog.com/google`, `authorize_url` `.../google/o/oauth2/v2/auth`, `token_url` `.../google/token`. With `omniauth-google-oauth2`, also set `skip_jwt: true` or a custom userinfo.
+* Facebook: `site` `https://app.mockatoo.globalunderdog.com/facebook/graph`, `authorize_url` `.../facebook/dialog/oauth`, `token_url` `.../facebook/graph/oauth/access_token`.
+
+Use `mockatoo` as the client ID and `mockatoo-secret` as the client secret. See the [Rails guide](https://mockatoo.globalunderdog.com/docs/rails) and the [omniauth-rails example](https://github.com/mockatoo/examples/tree/main/omniauth-rails).
+
 ## Development Tools
 
 ### Viewing Rails Logs
