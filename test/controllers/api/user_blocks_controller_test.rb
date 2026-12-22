@@ -115,6 +115,14 @@ module Api
       create_with_params_and_assert_bad_request("No reason was given", :period => "10")
     end
 
+    def test_create_invalid_because_empty_reason
+      create_with_invalid_reason_and_assert_bad_request("")
+    end
+
+    def test_create_invalid_because_excessive_reason_length
+      create_with_invalid_reason_and_assert_bad_request("a" * 10001)
+    end
+
     def test_create_invalid_because_missing_period
       create_with_params_and_assert_bad_request("No period was given", :reason => "because")
     end
@@ -194,6 +202,23 @@ module Api
     end
 
     private
+
+    def create_with_invalid_reason_and_assert_bad_request(reason)
+      blocked_user = create(:user)
+      assert_empty blocked_user.blocks
+
+      moderator_creator_user = create(:moderator_user)
+      auth_header = bearer_authorization_header(moderator_creator_user, :scopes => %w[read_prefs write_blocks])
+
+      assert_no_difference "UserBlock.count" do
+        post api_user_blocks_path(:user => blocked_user.id, :reason => reason, :period => "1"), :headers => auth_header
+      end
+      assert_response :bad_request
+      assert_equal "text/plain", @response.media_type
+      assert_match(/\AUserBlock : reason: /, @response.body)
+
+      assert_empty blocked_user.blocks
+    end
 
     def create_with_params_and_assert_bad_request(message, **params)
       blocked_user = create(:user)

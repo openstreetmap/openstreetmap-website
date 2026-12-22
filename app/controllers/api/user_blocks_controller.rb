@@ -34,7 +34,7 @@ module Api
 
       ends_at = Time.now.utc + period.hours
       needs_view = params[:needs_view] == "true"
-      @user_block = UserBlock.create(
+      @user_block = UserBlock.create!(
         :user => user,
         :creator => current_user,
         :reason => params[:reason],
