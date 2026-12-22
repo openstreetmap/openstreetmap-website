@@ -167,6 +167,30 @@ module Api
       end
     end
 
+    def test_update_all_rolls_back_on_invalid_value
+      user = create(:user)
+      create(:user_preference, :user => user, :k => "key", :v => "value")
+      create(:user_preference, :user => user, :k => "some_key", :v => "some_value")
+      auth_header = bearer_authorization_header(user)
+
+      put api_user_preferences_path, :params => "<osm><preferences><preference k='key' v='new_value'/><preference k='new_key' v=''/></preferences></osm>", :headers => auth_header
+
+      assert_response :bad_request
+      assert_equal({ "key" => "value", "some_key" => "some_value" }, UserPreference.where(:user => user).pluck(:k, :v).to_h)
+    end
+
+    def test_update_all_replaces_all_preferences
+      user = create(:user)
+      create(:user_preference, :user => user, :k => "key", :v => "value")
+      create(:user_preference, :user => user, :k => "some_key", :v => "some_value")
+      auth_header = bearer_authorization_header(user)
+
+      put api_user_preferences_path, :params => "<osm><preferences><preference k='new_key' v='new_value'/></preferences></osm>", :headers => auth_header
+
+      assert_response :success
+      assert_equal({ "new_key" => "new_value" }, UserPreference.where(:user => user).pluck(:k, :v).to_h)
+    end
+
     ##
     # test update action
     def test_update

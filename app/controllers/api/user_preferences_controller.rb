@@ -49,9 +49,10 @@ module Api
         new_preferences[preference.k] = preference
       end
 
-      old_preferences.each_value(&:delete)
-
-      new_preferences.each_value(&:save!)
+      UserPreference.transaction do
+        old_preferences.each_value(&:delete)
+        new_preferences.each_value(&:save!)
+      end
 
       render :plain => ""
     end
