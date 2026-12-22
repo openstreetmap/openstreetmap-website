@@ -119,6 +119,18 @@ class ChangesetsControllerTest < ActionDispatch::IntegrationTest
     check_index_result(changesets)
   end
 
+  def test_index_bbox_just_inside_query_bbox
+    changeset = create(:changeset, :num_changes => 1, :min_lon => 4_099_999, :min_lat => 4_099_999, :max_lon => 5_000_000, :max_lat => 5_000_000)
+
+    get history_path(:format => "html", :list => "1", :bbox => "0,0,0.41,0.41")
+    assert_response :success
+    check_index_result([changeset])
+
+    get history_path(:format => "html", :list => "1", :bbox => "0.4099999,0.4099999,0.41,0.41")
+    assert_response :success
+    check_index_result([changeset])
+  end
+
   def test_index_bbox_invalid
     get history_path(:format => "html", :bbox => "4.5,4.5,5.5", :list => "1"), :xhr => true
     assert_response :bad_request

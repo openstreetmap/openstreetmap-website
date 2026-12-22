@@ -127,10 +127,10 @@ class ChangesetsController < ApplicationController
   ##
   # restrict changesets to those enclosed by a bounding box
   def conditions_bbox(changesets, min_lon, min_lat, max_lon, max_lat)
-    db_min_lat = (min_lat * GeoRecord::SCALE).to_i
-    db_max_lat = (max_lat * GeoRecord::SCALE).to_i
-    db_min_lon = (wrap_lon(min_lon) * GeoRecord::SCALE).to_i
-    db_max_lon = (wrap_lon(max_lon) * GeoRecord::SCALE).to_i
+    db_min_lat = (min_lat * GeoRecord::SCALE).round
+    db_max_lat = (max_lat * GeoRecord::SCALE).round
+    db_min_lon = (wrap_lon(min_lon) * GeoRecord::SCALE).round
+    db_max_lon = (wrap_lon(max_lon) * GeoRecord::SCALE).round
 
     changesets = changesets.where("min_lat < ? and max_lat > ?", db_max_lat, db_min_lat)
 
