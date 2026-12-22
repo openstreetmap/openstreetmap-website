@@ -76,6 +76,62 @@ module Api
       assert_equal msg.body, jsm["body"]
     end
 
+    def test_create_with_active_recipient
+      sender = create(:user, :created_at => 1.day.ago)
+      sender_auth = bearer_authorization_header(sender, :scopes => %w[send_messages])
+
+      [:active, :confirmed].each do |status|
+        recipient = create(:user, status)
+
+        [{ :recipient_id => recipient.id }, { :recipient => recipient.display_name }].each do |recipient_params|
+          assert_difference "Message.count", 1 do
+            post api_messages_path,
+                 :params => recipient_params.merge(:title => "Title", :body => "body"),
+                 :headers => sender_auth
+            assert_response :success
+          end
+
+          assert_equal recipient.id, Message.last.to_user_id
+        end
+      end
+    end
+
+    def test_create_with_inactive_recipient
+      sender = create(:user)
+      sender_auth = bearer_authorization_header(sender, :scopes => %w[send_messages])
+
+      [:pending, :suspended, :deleted].each do |status|
+        recipient = create(:user, status)
+
+        [{ :recipient_id => recipient.id }, { :recipient => recipient.display_name }].each do |recipient_params|
+          assert_no_difference "Message.count" do
+            assert_no_enqueued_jobs do
+              post api_messages_path,
+                   :params => recipient_params.merge(:title => "Title", :body => "body"),
+                   :headers => sender_auth
+              assert_response :not_found
+            end
+          end
+        end
+      end
+    end
+
+    def test_create_with_unknown_recipient
+      sender = create(:user)
+      sender_auth = bearer_authorization_header(sender, :scopes => %w[send_messages])
+
+      [{ :recipient_id => -1 }, { :recipient => "Unknown recipient" }].each do |recipient_params|
+        assert_no_difference "Message.count" do
+          assert_no_enqueued_jobs do
+            post api_messages_path,
+                 :params => recipient_params.merge(:title => "Title", :body => "body"),
+                 :headers => sender_auth
+            assert_response :not_found
+          end
+        end
+      end
+    end
+
     def test_create_fail
       recipient = create(:user)
 

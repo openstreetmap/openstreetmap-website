@@ -34,10 +34,10 @@ module Api
       # Extract the arguments
       if params[:recipient_id]
         recipient_id = params.expect(:recipient_id).to_i
-        recipient = User.find(recipient_id)
+        recipient = User.active.find(recipient_id)
       elsif params[:recipient]
         recipient_display_name = params.expect(:recipient)
-        recipient = User.find_by(:display_name => recipient_display_name)
+        recipient = User.active.find_by!(:display_name => recipient_display_name)
       else
         raise OSM::APIBadUserInput, "No recipient was given"
       end
