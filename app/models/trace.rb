@@ -242,51 +242,32 @@ class Trace < ApplicationRecord
       f_lat = 0
       f_lon = 0
       first = true
+      min_lat = max_lat = min_lon = max_lon = nil
 
       # If there are any existing points for this trace then delete them
       Tracepoint.where(:trace => id).delete_all
 
-      gpx.points.each_slice(1_000) do |points|
-        # Gather the trace points together for a bulk import
-        tracepoints = []
+      # The points are saved in gpx_tracks as linestrings, one track of the
+      # file at a time. The old linestrings are only replaced when the whole
+      # file is imported.
+      transaction do
+        gpx_tracks.delete_all
 
-        points.each do |point|
+        gpx.points.chunk_while { |point, next_point| point.segment == next_point.segment }.each do |points|
           if first
-            f_lat = point.latitude
-            f_lon = point.longitude
+            f_lat = points.first.latitude
+            f_lon = points.first.longitude
             first = false
           end
 
-          tp = Tracepoint.new
-          tp.lat = point.latitude
-          tp.lon = point.longitude
-          tp.altitude = point.altitude
-          tp.timestamp = point.timestamp
-          tp.gpx_id = id
-          tp.trackid = point.segment
-          tracepoints << tp
-        end
+          min_lat, max_lat = [min_lat, max_lat, *points.map(&:latitude)].compact.minmax
+          min_lon, max_lon = [min_lon, max_lon, *points.map(&:longitude)].compact.minmax
 
-        # Run the before_save and before_create callbacks, and then import them in bulk with activerecord-import
-        tracepoints.each do |tp|
-          tp.run_callbacks(:save) { false }
-          tp.run_callbacks(:create) { false }
+          GpxTrack.create_segments(self, points)
         end
-
-        Tracepoint.import!(tracepoints)
       end
 
       if gpx.actual_points.positive?
-        max_lat = Tracepoint.where(:trace => id).maximum(:latitude)
-        min_lat = Tracepoint.where(:trace => id).minimum(:latitude)
-        max_lon = Tracepoint.where(:trace => id).maximum(:longitude)
-        min_lon = Tracepoint.where(:trace => id).minimum(:longitude)
-
-        max_lat = max_lat.to_f / 10000000
-        min_lat = min_lat.to_f / 10000000
-        max_lon = max_lon.to_f / 10000000
-        min_lon = min_lon.to_f / 10000000
-
         self.latitude = f_lat
         self.longitude = f_lon
         image.attach(:io => gpx.picture(min_lat, min_lon, max_lat, max_lon, gpx.actual_points), :filename => "#{id}.gif", :content_type => "image/gif")

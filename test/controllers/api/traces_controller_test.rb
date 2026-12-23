@@ -136,7 +136,7 @@ module Api
 
       auth_header = bearer_authorization_header user
 
-      # Create trace and import tracepoints in background job
+      # Create trace and import its points in background job
       perform_enqueued_jobs do
         post api_traces_path, :params => { :file => file, :description => "New Trace", :tags => "new,trace", :visibility => "trackable" }, :headers => auth_header
       end
@@ -151,15 +151,17 @@ module Api
       assert trace.inserted
       assert_equal File.new(fixture).read, trace.file.blob.download
 
-      # Validate tracepoints
-      assert_equal 1, trace.points.size
-      tp = trace.points.order(:timestamp).first
-      assert_equal 10000000, tp.latitude
-      assert_equal 10000000, tp.longitude
-      assert_equal 3221331576, tp.tile
-      assert_equal 0, tp.trackid
-      assert_in_delta(134.0, tp.altitude)
-      assert_equal DateTime.parse("2008-10-01T10:10:10.000Z"), tp.timestamp
+      # Validate the linestring
+      assert_equal 0, trace.points.size
+      assert_equal 1, trace.gpx_tracks.size
+      track = trace.gpx_tracks.first
+      assert_equal 0, track.trackid
+      assert_equal 0, track.segment
+      assert_equal DateTime.parse("2008-10-01T10:10:10.000Z"), track.started_at
+      lon, lat, altitude = trace.gpx_tracks.pick(Arel.sql("ST_X(geom)"), Arel.sql("ST_Y(geom)"), Arel.sql("ST_Z(geom)"))
+      assert_in_delta(1.0, lon)
+      assert_in_delta(1.0, lat)
+      assert_in_delta(134.0, altitude)
 
       trace.destroy
       assert_equal "trackable", user.preferences.find_by(:k => "gps.trace.visibility").v
