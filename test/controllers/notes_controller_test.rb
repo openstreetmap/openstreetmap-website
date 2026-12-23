@@ -238,7 +238,7 @@ class NotesControllerTest < ActionDispatch::IntegrationTest
     open_note = create(:note, :status => "open")
     create(:note_comment, :note => open_note, :author => user)
 
-    closed_note = create(:note, :status => "closed")
+    closed_note = create(:note, :closed)
     create(:note_comment, :note => closed_note, :author => user)
 
     hidden_note = create(:note, :status => "hidden")

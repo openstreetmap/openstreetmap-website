@@ -10,6 +10,7 @@ class NoteTest < ActiveSupport::TestCase
     ok.each do |status|
       note = create(:note)
       note.status = status
+      note.closed_at = Time.now.utc if status == "closed"
       assert_predicate note, :valid?, "#{status} is invalid, when it should be"
     end
 
@@ -18,6 +19,15 @@ class NoteTest < ActiveSupport::TestCase
       note.status = status
       assert_not_predicate note, :valid?, "#{status} is valid when it shouldn't be"
     end
+  end
+
+  def test_closed_at_required_when_closed
+    note = build(:note, :status => "closed", :closed_at => nil)
+    assert_not_predicate note, :valid?
+    assert_predicate note.errors[:closed_at], :any?
+
+    note.closed_at = Time.now.utc
+    assert_predicate note, :valid?
   end
 
   def test_close
