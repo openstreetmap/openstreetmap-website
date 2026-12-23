@@ -42,7 +42,7 @@ class Note < ApplicationRecord
   validates :id, :uniqueness => true, :presence => { :on => :update },
                  :numericality => { :on => :update, :only_integer => true }
   validates :latitude, :longitude, :numericality => { :only_integer => true }
-  validates :closed_at, :presence => true, :if => proc { :status == "closed" }
+  validates :closed_at, :presence => true, :if => proc { |note| note.status == "closed" }
   validates :status, :inclusion => %w[open closed hidden]
 
   validate :validate_position
