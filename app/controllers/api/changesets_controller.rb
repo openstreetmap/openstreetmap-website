@@ -124,8 +124,8 @@ module Api
         bbox = bbox.to_scaled
 
         changesets.where("min_lon < ? and max_lon > ? and min_lat < ? and max_lat > ?",
-                         bbox.max_lon.to_i, bbox.min_lon.to_i,
-                         bbox.max_lat.to_i, bbox.min_lat.to_i)
+                         bbox.max_lon.round, bbox.min_lon.round,
+                         bbox.max_lat.round, bbox.min_lat.round)
       else
         changesets
       end
