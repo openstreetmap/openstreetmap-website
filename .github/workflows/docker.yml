@@ -33,7 +33,7 @@ jobs:
         docker compose run --rm web bundle exec rails db:migrate
         docker compose run --rm web bundle exec i18n export
         docker compose run --rm web bundle exec rails assets:precompile
-        docker compose run --rm web osmosis --rx docker/null-island.osm.xml --wd host=db database=openstreetmap user=openstreetmap password=openstreetmap validateSchemaVersion=no
+        bin/rails runner docker/create_null_island.rb
     - name: Test Basic Website
       run: |
         curl -siL http://127.0.0.1:3000 | egrep '^HTTP/1.1 200 OK'
