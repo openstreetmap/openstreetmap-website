@@ -1,5 +1,3 @@
-//= require maplibre/map
-
 $(function () {
   let marker, map;
 
@@ -23,12 +21,13 @@ $(function () {
     updateFormFieldsFromMarkerPosition();
   }
 
-  $("#usemap").click(function (e) {
+  $("#usemap").click(async function (e) {
     e.preventDefault();
 
     $("#map").show();
     $("#usemap").hide();
 
+    const { maplibregl } = await import("osm/maplibre");
     const params = $("#map").data();
     map = new OSM.MapLibre.SecondaryMap({
       center: [params.lon, params.lat],

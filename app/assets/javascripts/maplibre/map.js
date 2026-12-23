@@ -39,8 +39,7 @@ OSM.MapLibre.Map = class extends maplibregl.Map {
         ...options
       });
     } catch (error) {
-      const structuredError = JSON.parse(error.message);
-      if (structuredError.type === "webglcontextcreationerror") {
+      if (error instanceof maplibregl.GPUInitializationError) {
         OSM.MapLibre.showWebGLError(options.container);
       }
       // the constructor panicked => we need to re-throw

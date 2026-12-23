@@ -32,7 +32,6 @@ export default [
         Popper: "readonly",
         Turbo: "readonly",
         bootstrap: "readonly",
-        maplibregl: "readonly",
         polyline: "readonly",
         updateLinks: "readonly"
       }
@@ -168,8 +167,17 @@ export default [
     }
   },
   {
-    // Additional configuration for index modules
-    files: ["app/**/index_modules/*.js"],
+    // Concatenated into maplibre/index.js.erb, which imports maplibregl
+    files: ["app/assets/javascripts/maplibre/*.js"],
+    languageOptions: {
+      globals: {
+        maplibregl: "readonly"
+      }
+    }
+  },
+  {
+    // Additional configuration for modules
+    files: ["app/**/index_modules/*.js", "app/assets/javascripts/leaflet_global.js", "app/assets/javascripts/maplibre/index.js.erb"],
     languageOptions: {
       sourceType: "module"
     },

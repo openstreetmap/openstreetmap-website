@@ -1,7 +1,3 @@
-//= require @maptiler/maplibre-gl-omt-language
-//= require maplibre/map
-//= require maplibre/i18n
-
 L.OSM.layers = function (options) {
   const control = L.OSM.sidebarPane(options, "layers", "javascripts.map.layers.title", "javascripts.map.layers.header");
 
@@ -21,11 +17,16 @@ L.OSM.layers = function (options) {
 
       map.whenReady(function () {
         let miniMap;
+        let visible = false;
         $ui
           .on("show", shown)
           .on("hide", hide);
 
-        function shown() {
+        async function shown() {
+          visible = true;
+          await import("osm/maplibre");
+          // closed while loading, or already opened by an earlier call
+          if (!visible || miniMap) return;
           const center = map.getCenter();
           try {
             miniMap = new OSM.MapLibre.Map({
@@ -50,10 +51,12 @@ L.OSM.layers = function (options) {
         }
 
         function hide() {
+          visible = false;
           // miniMap can be falsy if webgl is not supported
           if (miniMap) {
             map.off("moveend", moved);
             miniMap.remove();
+            miniMap = null;
           }
         }
 

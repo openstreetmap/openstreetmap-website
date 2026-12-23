@@ -1,0 +1,13 @@
+//= require @maptiler/maplibre-gl-omt-language
+//= require maplibre/i18n
+//= require maplibre/map
+//= require maplibre/attribution
+
+// The required files above reference `maplibregl`; the hoisted import provides it.
+import * as maplibregl from "maplibre-gl";
+
+// The fingerprinted worker isn't where MapLibre looks by default
+maplibregl.setWorkerUrl("<%= asset_path("maplibre-gl/dist/maplibre-gl-worker.mjs") %>");
+
+// For code that needs MapLibre itself, not just OSM.MapLibre
+export { maplibregl };

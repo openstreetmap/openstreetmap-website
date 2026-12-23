@@ -1,9 +1,8 @@
-//= require maplibre/map
 //= require ./home_location_name-endpoint
 
 $(function () {
   const defaultHomeZoom = 11;
-  let map, marker, deleted_lat, deleted_lon, deleted_home_name, homeLocationNameGeocoder, savedLat, savedLon;
+  let map, marker, deleted_lat, deleted_lon, deleted_home_name, homeLocationNameGeocoder, savedLat, savedLon, maplibregl;
 
   if ($("#social_links").length) {
     $("#add-social-link").on("click", function () {
@@ -52,91 +51,99 @@ $(function () {
   }
 
   if ($("#map").length) {
-    map = new OSM.MapLibre.SecondaryMap();
-
     savedLat = $("#home_lat").val();
     savedLon = $("#home_lon").val();
     homeLocationNameGeocoder = OSM.HomeLocationNameGeocoder($("#home_lat"), $("#home_lon"), $("#home_location_name"));
 
-    const position = $("html").attr("dir") === "rtl" ? "top-left" : "top-right";
-    const navigationControl = new OSM.MapLibre.NavigationControl();
-    const geolocateControl = new OSM.MapLibre.GeolocateControl();
-    map.addControl(new OSM.MapLibre.CombinedControlGroup([navigationControl, geolocateControl]), position);
+    import("osm/maplibre").then((module) => {
+      ({ maplibregl } = module);
+      map = new OSM.MapLibre.SecondaryMap();
 
-    marker = new OSM.MapLibre.Marker();
+      const position = $("html").attr("dir") === "rtl" ? "top-left" : "top-right";
+      const navigationControl = new OSM.MapLibre.NavigationControl();
+      const geolocateControl = new OSM.MapLibre.GeolocateControl();
+      map.addControl(new OSM.MapLibre.CombinedControlGroup([navigationControl, geolocateControl]), position);
 
-    if (OSM.home) {
-      marker.setLngLat([OSM.home.lon, OSM.home.lat]);
-      marker.addTo(map);
-    }
+      marker = new OSM.MapLibre.Marker();
 
-    map.on("click", function (e) {
-      if (!$("#updatehome").is(":checked")) return;
-
-      const { lat, lng } = OSM.cropLocation(L.latLng(e.lngLat.lat, e.lngLat.lng), map.getZoom());
-      $("#home_lat").val(lat);
-      $("#home_lon").val(lng);
-
-      clearDeletedText();
-      respondToHomeLatLonUpdate();
-    });
-    map.on("moveend", function () {
-      const lat = $("#home_lat").val().trim(),
-            lon = $("#home_lon").val().trim();
-      let location;
-
-      try {
-        if (lat && lon) {
-          location = new maplibregl.LngLat(lon, lat);
-        }
-      } catch (error) {
-        // keep location undefined
+      if (OSM.home) {
+        marker.setLngLat([OSM.home.lon, OSM.home.lat]);
+        marker.addTo(map);
       }
 
-      $("#home_show").prop("disabled", !location || isCloseEnoughToMapCenter(location));
-    });
+      map.on("click", function (e) {
+        if (!$("#updatehome").is(":checked")) return;
 
-    $("#home_lat, #home_lon").on("input", function () {
-      clearDeletedText();
-      respondToHomeLatLonUpdate();
-    });
+        const { lat, lng } = OSM.cropLocation(L.latLng(e.lngLat.lat, e.lngLat.lng), map.getZoom());
+        $("#home_lat").val(lat);
+        $("#home_lon").val(lng);
 
-    $("#home_location_name").on("input", function () {
-      homeLocationNameGeocoder.autofill = false;
-      clearDeletedText();
+        clearDeletedText();
+        respondToHomeLatLonUpdate();
+      });
+      map.on("moveend", function () {
+        const lat = $("#home_lat").val().trim(),
+              lon = $("#home_lon").val().trim();
+        let location;
 
-      respondToHomeLatLonUpdate(false);
-    });
+        try {
+          if (lat && lon) {
+            location = new maplibregl.LngLat(lon, lat);
+          }
+        } catch (error) {
+          // keep location undefined
+        }
 
-    $("#home_show").click(function () {
-      const lat = $("#home_lat").val(),
-            lon = $("#home_lon").val();
+        $("#home_show").prop("disabled", !location || isCloseEnoughToMapCenter(location));
+      });
 
-      map.flyTo({ center: [lon, lat], zoom: defaultHomeZoom });
-    });
+      $("#home_lat, #home_lon").on("input", function () {
+        clearDeletedText();
+        respondToHomeLatLonUpdate();
+      });
 
-    $("#home_delete").click(function () {
-      const lat = $("#home_lat").val(),
-            lon = $("#home_lon").val(),
-            locationName = $("#home_location_name").val();
+      $("#home_location_name").on("input", function () {
+        homeLocationNameGeocoder.autofill = false;
+        clearDeletedText();
 
-      $("#home_lat, #home_lon, #home_location_name").val("");
-      deleted_lat = lat;
-      deleted_lon = lon;
-      deleted_home_name = locationName;
+        respondToHomeLatLonUpdate(false);
+      });
 
-      respondToHomeLatLonUpdate(false);
-      $("#home_undelete").trigger("focus");
-    });
+      $("#home_show").click(function () {
+        const lat = $("#home_lat").val(),
+              lon = $("#home_lon").val();
 
-    $("#home_undelete").click(function () {
-      $("#home_lat").val(deleted_lat);
-      $("#home_lon").val(deleted_lon);
-      $("#home_location_name").val(deleted_home_name);
-      clearDeletedText();
+        map.flyTo({ center: [lon, lat], zoom: defaultHomeZoom });
+      });
 
-      respondToHomeLatLonUpdate(false);
-      $("#home_delete").trigger("focus");
+      $("#home_delete").click(function () {
+        const lat = $("#home_lat").val(),
+              lon = $("#home_lon").val(),
+              locationName = $("#home_location_name").val();
+
+        $("#home_lat, #home_lon, #home_location_name").val("");
+        deleted_lat = lat;
+        deleted_lon = lon;
+        deleted_home_name = locationName;
+
+        respondToHomeLatLonUpdate(false);
+        $("#home_undelete").trigger("focus");
+      });
+
+      $("#home_undelete").click(function () {
+        $("#home_lat").val(deleted_lat);
+        $("#home_lon").val(deleted_lon);
+        $("#home_location_name").val(deleted_home_name);
+        clearDeletedText();
+
+        respondToHomeLatLonUpdate(false);
+        $("#home_delete").trigger("focus");
+      });
+
+      // Catch up with coordinates typed while MapLibre was loading
+      if ($("#home_lat").val() !== savedLat || $("#home_lon").val() !== savedLon) {
+        respondToHomeLatLonUpdate();
+      }
     });
   }
 
