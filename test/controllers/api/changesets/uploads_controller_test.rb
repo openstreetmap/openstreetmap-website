@@ -198,6 +198,32 @@ module Api
         assert_dom "osmError>message", 1
       end
 
+      def test_upload_with_missing_or_invalid_node_id
+        changeset = create(:changeset)
+        auth_header = bearer_authorization_header changeset.user
+
+        %w[create modify delete].product(["", "id='abc'", "id='-12garbage'"]) do |action, id_attribute|
+          diff = <<~CHANGESET
+            <osmChange>
+              <create>
+                <node id='-1' lon='0' lat='0' changeset='#{changeset.id}'/>
+              </create>
+              <#{action}>
+                <node #{id_attribute} lon='1' lat='1' changeset='#{changeset.id}' version='1'/>
+              </#{action}>
+            </osmChange>
+          CHANGESET
+
+          assert_no_difference ["Node.count", "OldNode.count"] do
+            post api_changeset_upload_path(changeset), :params => diff, :headers => auth_header
+
+            assert_response :bad_request
+          end
+
+          assert_no_changes_in changeset
+        end
+      end
+
       def test_upload_race_condition
         user = create(:user)
         changeset = create(:changeset, :user => user)

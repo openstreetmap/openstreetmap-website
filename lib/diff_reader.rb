@@ -98,6 +98,8 @@ class DiffReader
       new_node = @doc.import(expanded)
       @doc.root << new_node
 
+      raise OSM::APIBadXMLError.new(model, new_node, "ID attribute must be an integer") unless new_node["id"]&.match?(/\A[+-]?\d+\z/)
+
       yield model, new_node
       @reader.next
 
@@ -146,7 +148,6 @@ class DiffReader
           # when this element is saved it will get a new ID, so we save it
           # to produce the mapping which is sent to other elements.
           placeholder_id = xml["id"].to_i
-          raise OSM::APIBadXMLError.new(model, xml) if placeholder_id.nil?
 
           # check if the placeholder ID has been given before and throw
           # an exception if it has - we can't create the same element twice.
@@ -210,7 +211,6 @@ class DiffReader
           # delete doesn't have to contain a full payload, according to
           # the wiki docs, so we just extract the things we need.
           new_id = xml["id"].to_i
-          raise OSM::APIBadXMLError.new(model, xml, "ID attribute is required") if new_id.nil?
 
           # if the ID is a placeholder then map it to the real ID
           model_sym = model.to_s.downcase.to_sym
