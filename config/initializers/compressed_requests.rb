@@ -2,6 +2,20 @@
 
 module OpenStreetMap
   class CompressedRequests
+    # Upper bound on the decompressed request body. gzip/deflate can expand by
+    # roughly 1000x, so without a limit a tiny upload can make us allocate
+    # gigabytes of memory before anything else gets a chance to run. This ceiling
+    # sits comfortably above any legitimate API request (the largest changeset
+    # uploads are only a few MB) while keeping a hostile body from exhausting
+    # memory. 50_000_000 matches the byte limit used elsewhere in the codebase.
+    MAX_DECOMPRESSED_SIZE = 50_000_000
+
+    # Decompress in chunks so we can bail out the moment we cross the limit,
+    # instead of only finding out after the whole body is already in memory.
+    CHUNK_SIZE = 256 * 1024
+
+    class BodyTooLarge < StandardError; end
+
     def initialize(app)
       @app = app
     end
@@ -29,6 +43,8 @@ module OpenStreetMap
           env[::Rack::RACK_INPUT] = StringIO.new(extracted)
         rescue Zlib::Error
           response = [422, {}, []]
+        rescue BodyTooLarge
+          response = [413, {}, []]
         end
       elsif encoding
         response = [415, {}, []]
@@ -41,9 +57,49 @@ module OpenStreetMap
       input.rewind
 
       case content_encoding
-      when "gzip" then Zlib::GzipReader.new(input).read
-      when "deflate" then Zlib::Inflate.inflate(input.read)
+      when "gzip" then decode_gzip(input)
+      when "deflate" then decode_deflate(input)
       end
+    end
+
+    private
+
+    def decode_gzip(input)
+      reader = Zlib::GzipReader.new(input)
+
+      read_within_limit { reader.read(CHUNK_SIZE) }
+    ensure
+      reader&.close
+    end
+
+    def decode_deflate(input)
+      stream = Zlib::Inflate.new
+
+      output = read_within_limit do
+        chunk = input.read(CHUNK_SIZE)
+        chunk && stream.inflate(chunk)
+      end
+
+      # flush whatever is still buffered inside the inflate stream
+      output << stream.finish
+      raise BodyTooLarge if output.bytesize > MAX_DECOMPRESSED_SIZE
+
+      output
+    ensure
+      stream&.close
+    end
+
+    # Accumulate the chunks yielded by the block until it returns nil (end of
+    # input), raising as soon as the running total exceeds the limit.
+    def read_within_limit
+      output = "".b
+
+      while (chunk = yield)
+        output << chunk
+        raise BodyTooLarge if output.bytesize > MAX_DECOMPRESSED_SIZE
+      end
+
+      output
     end
   end
 end
