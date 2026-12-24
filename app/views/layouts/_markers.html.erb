@@ -29,8 +29,10 @@
     <% types.filter { |type| markers[type] }.each do |type| %>
       <%= tag.path :id => "#{type}-path", **markers[type] %>
       <g id="pin-<%= type %>" clip-path="url(#pin-clip)">
-        <use href="#pin-path" fill="currentColor" />
-        <use href="#pin-path" fill="url(#fill)" />
+        <g opacity="var(--marker-fill-opacity, 1)">
+          <use href="#pin-path" fill="currentColor" />
+          <use href="#pin-path" fill="url(#fill)" />
+        </g>
         <g stroke="#fff" opacity="0.122">
           <use href="#pin-path" fill="none" stroke-width="4.4" />
           <use href="#<%= type %>-path" stroke-width="7.2" />
