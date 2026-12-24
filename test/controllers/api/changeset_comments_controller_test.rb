@@ -356,6 +356,27 @@ module Api
       end
     end
 
+    def test_create_marks_notifications_read
+      user = create(:user)
+      other_user = create(:user)
+      changeset = create(:changeset, :closed, :user => user)
+      other_changeset = create(:changeset, :closed, :user => user)
+      comment = create(:changeset_comment, :changeset => changeset, :author => other_user)
+      other_comment = create(:changeset_comment, :changeset => other_changeset, :author => other_user)
+
+      notification = create(:notification, :recipient => user, :record => comment)
+      other_changeset_notification = create(:notification, :recipient => user, :record => other_comment)
+      other_user_notification = create(:notification, :recipient => other_user, :record => comment)
+
+      auth_header = bearer_authorization_header user
+      post api_changeset_changeset_comments_path(changeset, :text => "Thanks!"), :headers => auth_header
+      assert_response :success
+
+      assert_predicate notification.reload, :read?
+      assert_predicate other_changeset_notification.reload, :unread?
+      assert_predicate other_user_notification.reload, :unread?
+    end
+
     private
 
     ##

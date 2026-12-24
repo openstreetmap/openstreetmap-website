@@ -46,6 +46,9 @@ module Api
       # Notify current subscribers of the new comment
       ChangesetCommentNotifier.with(:record => comment).deliver_later
 
+      # Mark any unread notifications for this changeset as read
+      ApplicationNotifier.mark_notifications_as_read(current_user, changeset.comments)
+
       # Add the commenter to the subscribers if necessary
       changeset.subscribers << current_user unless changeset.subscribers.exists?(current_user.id)
 
