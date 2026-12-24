@@ -7,9 +7,8 @@ module OpenStreetMap
     # gigabytes of memory before anything else gets a chance to run. This ceiling
     # sits comfortably above any legitimate API request (the largest changeset
     # uploads are only a few MB) while keeping a hostile body from exhausting
-    # memory. If real traffic ever needs more headroom this is a good candidate
-    # for a Setting.
-    MAX_DECOMPRESSED_SIZE = 90 * 1024 * 1024
+    # memory. 50_000_000 matches the byte limit used elsewhere in the codebase.
+    MAX_DECOMPRESSED_SIZE = 50_000_000
 
     # Decompress in chunks so we can bail out the moment we cross the limit,
     # instead of only finding out after the whole body is already in memory.
