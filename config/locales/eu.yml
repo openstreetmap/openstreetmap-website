@@ -386,6 +386,11 @@ eu:
         retain_changeset_discussions: Zure aldaketa-multzoko eztabaidak, halakorik
           izanez gero, mantendu egingo dira.
         retain_email: Zure posta elektronikoko helbidea gordeko da.
+        details_change_html: Erabili %{settings_link} orria zure bistaratzeko izena
+          edo helbide elektronikoa aldatzeko, edo zure kontua hirugarrenen saio-hasierara
+          lotzeko. Ez duzu zure kontua ezabatu eta berriro sortu behar ezarpen hauek
+          aldatzeko.
+        settings_page: Kontuaren ezarpenak
         recent_editing_html: Orain dela gutxi editatu duzunez zure kontua ezin da
           ezabatu. %{time} barru ezabatzea posible izango da.
         confirm_delete: Ziur zaude?
@@ -518,6 +523,9 @@ eu:
         key: '%{key} etiketarako wiki deskribapen orria'
         tag: '%{key}=%{value} etiketarako wiki deskribapen orria'
       wikidata_link: '%{page} elementua Wikidatan'
+      wikidata_preview:
+        one: Wikidata elementuaren aurrebista
+        other: Wikidata elementuen aurrebista
       wikipedia_link: '%{page} artikulua Wikipedian'
       wikimedia_commons_link: '%{page} elementua Wikimedia Commons-en'
       telephone_link: Deitu %{phone_number} zenbakira
@@ -614,6 +622,22 @@ eu:
         sorry: Barkatu, zuk eskatutako aldaketen zerrenda berreskuratzeko denbora
           gehiegi behar izan da.
   changesets:
+    changeset_line:
+      comments:
+        one: iruzkin %{count}
+        other: '%{count} iruzkin'
+      changes:
+        one: aldaketa %{count}
+        other: '%{count} aldaketa'
+      n_elements_created:
+        one: elementu %{count} sortuta
+        other: '%{count} elementu sortuta'
+      n_elements_modified:
+        one: elementu %{count} aldatuta
+        other: '%{count} elementu aldatuta'
+      n_elements_deleted:
+        one: elementu %{count} ezabatuta
+        other: '%{count} elementu ezabatuta'
     index:
       title: Aldaketak
       title_user: '%{user}k egindako aldaketak'
@@ -652,6 +676,7 @@ eu:
       hidden_comment_by_html: '%{user} -ren ezkutuko iruzkina %{time_ago} tik'
       hide_comment: ezkutatu
       unhide_comment: erakutsi
+      comment_link: Iruzkin honetarako esteka
       comment: Iruzkina
       changesetxml: Aldaketaren XML kodea
       osmchangexml: osmChange XML kodea
@@ -718,8 +743,41 @@ eu:
       point_to_preferences_html: Jakinarazpenak nola jaso nahi dituzun zehatz dezakezu
         %{link} atalean.
       link_text: lehentasunen atala
+      mark_selected_unread: Markatu hautatutakoa irakurri gabe gisa
     changeset_comment:
       headline: Aldaketa-multzoaren iruzkina
+      description_with_summary_html: '%{commenter_name_with_link} erabiltzaileak iruzkin
+        bat utzi du %{changeset_id_with_link} aldaketa multzoan ("%{changeset_summary}")'
+      description_without_summary_html: '%{commenter_name_with_link} erabiltzaileak
+        iruzkin bat utzi du %{changeset_id_with_link} aldaketa multzoan'
+    gpx_details:
+      filename: Fitxategi izena
+      description: Deskribapena
+      tags: Etiketak
+      total_points: Puntu kopuru osoa
+      imported_points: Inportatutako puntu kopurua
+    gpx_import_failure:
+      headline: Ezin izan da GPS arrastoa inportatu
+      error_message: Errore mezua
+    gpx_import_success:
+      headline: GPS arrastoa behar bezala inportatu da
+    new_follower:
+      headline: Jarraitzaile berria
+      description_html: '%{follower_name_with_link} erabiltzaileak zure jarraipena
+        egiten hasi da. Nahi baduzu, %{link} egin dezakezu.'
+      link_text: jarraitu iezaiezu atzera
+    note_comment:
+      headline:
+        commented: Ohar iruzkina
+        closed: Oharra ebatzia
+        reopened: Oharra berriro ireki da
+      description:
+        commented_html: '%{commenter_name_with_link} erabiltzaileak iruzkin bat utzi
+          du %{note_id_with_link} oharrean ("%{note_text}")'
+        closed_html: '%{commenter_name_with_link} erabiltzaileak %{note_id_with_link}
+          ("%{note_text}") oharra ebatzi du'
+        reopened_html: '%{commenter_name_with_link} erabiltzaileak %{note_id_with_link}
+          ("%{note_text}") oharra berriro ireki du'
   diary_entries:
     new:
       title: Eguneroko Sarrera Berria
@@ -742,6 +800,7 @@ eu:
       user_title: '%{user}(r)en egunerokoa'
       discussion: Eztabaida
       subscribe: Harpidetu
+      unsubscribe: Harpidetza kendu
       leave_a_comment: Iruzkin bat utzi
       login_to_leave_a_comment_html: '%{login_link} iruzkin bat uzteko'
       login: Hasi saioa
@@ -785,10 +844,18 @@ eu:
       all:
         title: OpenStreetMap eguneroko sarrerak
         description: OpenStreetMap erabiltzaileek azkenaldian egindako eguneroko sarrerak
+    subscribe:
+      button: Harpidetu eztabaidara
+    unsubscribe:
+      button: Eztabaidatik harpidetza kendu
     navigation:
       my_diary: Nire egunerokoa
       new: Eguneroko sarrera berria
       new_title: Nire erabiltzaile egunerokoan sarrera berri bat sortu
+    profile_diaries:
+      comments:
+        one: iruzkin %{count}
+        other: '%{count} iruzkin'
   doorkeeper:
     errors:
       messages:
@@ -803,6 +870,11 @@ eu:
       applications:
         create:
           notice: Aplikazioa erregistratu da.
+    openid_connect:
+      errors:
+        messages:
+          subject_not_configured: ID tokenaren sorrera huts egin du Doorkeeper::OpenidConnect.configure.subject
+            konfigurazioa falta delako.
     scopes:
       address: Zure helbide fisikoa ikusi
       email: Ikusi zure helbide elektronikoa
@@ -818,6 +890,8 @@ eu:
         URL zehatza kontuan hartu.
     bad_request:
       title: Eskaera okerra
+      description: OpenStreetMap zerbitzarian eskatu duzun eragiketa ez da baliozkoa
+        (HTTP 400)
     forbidden:
       title: Debekatuta
       description: OpenStreetMap zerbitzarian eskatu duzun eragiketa administratzaileentzat
@@ -830,13 +904,26 @@ eu:
       title: Fitxategia ez da aurkitu
       description: Ezin izan da izen hori duen fitxategi/karpeta/API eragiketarik
         OpenStreetMap zerbitzarian aurkitu (HTTP 404)
+  export:
+    show:
+      title: OpenStreetMap txertatua
   follows:
     show:
       follow:
+        heading: '%{user} jarraitu nahi duzu?'
         button: Erabiltzailea jarraitu
       unfollow:
         heading: '%{user} jarraitzeari utzi nahi diozu?'
         button: Erabiltzailea jarraitzeari utzi
+    create:
+      success: Orain %{name} jarraitzen ari zara!
+      failed: Barkatu, %{name} jarraitzeko eskaerak huts egin du.
+      already_followed: '%{name} jarraitzen duzu dagoeneko.'
+      limit_exceeded: Erabiltzaile askori jarraitu diezu azkenaldian. Itxaron pixka
+        bat gehiago jarraitzen saiatu aurretik.
+    destroy:
+      success: '%{name} jarraitzeari utzi diozu.'
+      not_followed: Ez diozu %{name} jarraitzen.
   geocoder:
     search_osm_nominatim:
       prefix:
@@ -978,9 +1065,13 @@ eu:
           aboriginal_lands: Aborigenen Lurraldeak
           administrative: Muga Administratiboa
           census: Erroldaren muga
+          low_emission_zone: Isurketa gutxiko eremua
           national_park: Parke Nazionala
           political: Hauteskunde-muga
+          postal_code: Posta kodea
           protected_area: Babestutako Eremua
+          public_transport: Garraio publikoaren barrutia
+          timezone: Ordu-zona
           "yes": Muga
         bridge:
           aqueduct: Akueduktua
@@ -1001,6 +1092,7 @@ eu:
           college: Goi-Hezkuntza Eraikina
           commercial: Merkataritza eraikin
           construction: Eraikitze-lanetan dagoen eraikin
+          cowshed: Ukuilua
           detached: Bereizitako Etxea
           dormitory: Ikasleen egoitza
           duplex: Duplex Etxea
@@ -1030,6 +1122,7 @@ eu:
           shed: Estalgune
           stable: Ukuilu
           static_caravan: Karabana
+          sty: Zalditegia
           temple: Tenplu Eraikina
           terrace: Etxe Atxikiak
           train_station: Tren Geltokia
@@ -1084,6 +1177,7 @@ eu:
           bridleway: Oinezkoen gunea
           bus_guideway: Autobus Gidatuen Linea
           bus_stop: Autobus-geralekua
+          busway: Autobus-erraila
           construction: Eraikitze-lanetan dagoen autopista
           corridor: Pasabidea
           crossing: Oinezkoen pasabidea
@@ -1153,6 +1247,7 @@ eu:
           milestone: Mugarri Historikoa
           mine: Meategia
           mine_shaft: Meatze putzua
+          monastery: Monasterio historikoa
           monument: Monumentua
           railway: Burdinbide historiko
           roman_road: Erromatar Bidea
@@ -1167,7 +1262,13 @@ eu:
           wreck: Aztarnak
           "yes": Leku historikoa
         information:
+          guidepost: Bide-seinalea
+          board: Informazio-panela
           map: Mapa
+          office: Turismo bulegoa
+          terminal: Informazio terminala
+          sign: Informazio seinalea
+          stele: Informazio estela
         junction:
           "yes": Bide-gurutzea
         landuse:
@@ -1237,9 +1338,11 @@ eu:
           sports_centre: Kiroldegia
           stadium: Estadioa
           swimming_pool: Igerilekua
-          track: Korrika egiteko pista
+          track: Lasterketa-pista (motor-kiroletatik kanpo)
           water_park: Ur jolas-parkea
           "yes": Aisialdia
+        lock:
+          "yes": Blokeatu
         man_made:
           adit: Galeriara sarrera
           advertising: Publizitatea
@@ -1580,6 +1683,10 @@ eu:
           building_passage: Erainkin Pasabidea
           culvert: Estolda
           "yes": Tunela
+        water:
+          lake: Lakua
+          pond: Urmaela
+          reservoir: Urtegia
         waterway:
           artificial: Urbide artifiziala
           boatyard: Ontziola
