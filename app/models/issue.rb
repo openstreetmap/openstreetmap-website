@@ -68,6 +68,9 @@ class Issue < ApplicationRecord
 
     event :ignore do
       transitions :from => :open, :to => :ignored
+      after do
+        self.resolved_at = Time.now.utc
+      end
     end
 
     event :resolve do
