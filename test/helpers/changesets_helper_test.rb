@@ -42,4 +42,16 @@ class ChangesetsHelperTest < ActionView::TestCase
       end
     end
   end
+
+  def test_changeset_comment
+    changeset = create(:changeset)
+    assert_equal I18n.t("browse.no_comment"), changeset_comment(changeset)
+
+    changeset = create(:changeset)
+    create(:changeset_tag, :changeset => changeset, :k => "comment", :v => "Check https://wiki.openstreetmap.org/wiki/Key:distance & <this>")
+    comment_dom = parse_html "<div>#{changeset_comment(changeset)}</div>"
+    assert_dom comment_dom, ":root", :text => "Check osm.wiki/Key:distance & <this>" do
+      assert_dom "a", :count => 0
+    end
+  end
 end
