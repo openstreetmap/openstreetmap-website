@@ -49,7 +49,6 @@ gem "benchmark"
 
 # Load rails plugins
 gem "actionpack-page_caching"
-gem "activerecord-import"
 gem "active_record_union"
 gem "active_storage_validations"
 gem "bootstrap"
