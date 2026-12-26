@@ -119,15 +119,9 @@ This test will take a few minutes, reporting tests run, assertions, and any erro
 > [!NOTE]
 > The unit tests may output parser errors related to "Attribute lat redefined." These can be ignored.
 
-### Start the development server
+### Visit the development site
 
-Rails comes with a built-in webserver, so that you can test on your own machine without needing a server. Run:
-
-```bash
-bundle exec rails server
-```
-
-You can now view the site in your favourite web browser at [http://localhost:3000/](http://localhost:3000/)
+The `docker compose up -d` command above already started the Rails server in the `web` container and published port 3000. Open [http://localhost:3000/](http://localhost:3000/) in your browser. You don't need to start another server in the one-off container you used to run the tests.
 
 > [!NOTE]
 > The OSM map tiles you see aren't created from your local database - they are the production map tiles, served from a separate service over the Internet.
