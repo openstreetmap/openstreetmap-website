@@ -115,10 +115,11 @@ class DirectionsSystemTest < ApplicationSystemTestCase
   test "populates datalist and lets user pick from multiple geocode results" do
     visit directions_path
 
-    stub_nominatim_search([
+    results = [
       { :lat => "39.7817", :lon => "-89.6501", :display_name => "Springfield, Illinois, United States" },
       { :lat => "37.2090", :lon => "-93.2923", :display_name => "Springfield, Missouri, United States" }
-    ])
+    ]
+    stub_nominatim_search(results)
 
     fill_in("route_from", :with => "Springfield").send_keys :enter
 
@@ -138,9 +139,10 @@ class DirectionsSystemTest < ApplicationSystemTestCase
   test "resolves single geocode result directly without populating datalist" do
     visit directions_path
 
-    stub_nominatim_search([
+    results = [
       { :lat => "51.5074", :lon => "-0.1278", :display_name => "London, Greater London, United Kingdom" }
-    ])
+    ]
+    stub_nominatim_search(results)
 
     fill_in("route_to", :with => "London").send_keys :enter
 
