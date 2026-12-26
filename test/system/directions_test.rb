@@ -112,6 +112,44 @@ class DirectionsSystemTest < ApplicationSystemTestCase
     end
   end
 
+  test "populates datalist and lets user pick from multiple geocode results" do
+    visit directions_path
+
+    stub_nominatim_search([
+      { :lat => "39.7817", :lon => "-89.6501", :display_name => "Springfield, Illinois, United States" },
+      { :lat => "37.2090", :lon => "-93.2923", :display_name => "Springfield, Missouri, United States" }
+    ])
+
+    fill_in("route_from", :with => "Springfield").send_keys :enter
+
+    assert_selector "#route_from_results option[value='Springfield, Illinois, United States']", :visible => :all
+    assert_selector "#route_from_results option[value='Springfield, Missouri, United States']", :visible => :all
+    assert_equal "Springfield", find_by_id("route_from").value
+    assert_equal "39.7817", find_by_id("route_from")["data-lat"]
+    assert_equal "-89.6501", find_by_id("route_from")["data-lon"]
+
+    fill_in "route_from", :with => "Springfield, Missouri, United States"
+
+    assert_no_selector "#route_from_results option", :visible => :all
+    assert_equal "37.209", find_by_id("route_from")["data-lat"]
+    assert_equal "-93.2923", find_by_id("route_from")["data-lon"]
+  end
+
+  test "resolves single geocode result directly without populating datalist" do
+    visit directions_path
+
+    stub_nominatim_search([
+      { :lat => "51.5074", :lon => "-0.1278", :display_name => "London, Greater London, United Kingdom" }
+    ])
+
+    fill_in("route_to", :with => "London").send_keys :enter
+
+    assert_field "route_to", :with => "London, Greater London, United Kingdom"
+    assert_equal "51.5074", find_by_id("route_to")["data-lat"]
+    assert_equal "-0.1278", find_by_id("route_to")["data-lon"]
+    assert_no_selector "#route_to_results option", :visible => :all
+  end
+
   private
 
   def stub_straight_routing(start_instruction: "Start here", finish_instruction: "Finish there")
@@ -154,6 +192,21 @@ class DirectionsSystemTest < ApplicationSystemTestCase
           }));
         };
       });
+    SCRIPT
+  end
+
+  def stub_nominatim_search(results)
+    execute_script <<~SCRIPT, results.to_json
+      const results = JSON.parse(arguments[0]);
+      const originalFetch = window.fetch;
+      window.fetch = function(input, init) {
+        const url = typeof input === "string" ? input : input?.url;
+        if (!url?.startsWith(OSM.NOMINATIM_URL + "search?")) return originalFetch.apply(this, arguments);
+        return Promise.resolve(new Response(JSON.stringify(results), {
+          status: 200,
+          headers: { "Content-Type": "application/json" }
+        }));
+      };
     SCRIPT
   end
 end
