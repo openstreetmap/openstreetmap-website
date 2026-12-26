@@ -56,7 +56,8 @@
                 </svg>
               </span>
             </div>
-            <%= text_field_tag "route_from", params[:from], :placeholder => t("site.search.from"), :autocomplete => "on", :class => "form-control py-1 px-2 ps-4", :dir => "auto" %>
+            <%= text_field_tag "route_from", params[:from], :placeholder => t("site.search.from"), :autocomplete => "on", :list => "route_from_results", :class => "form-control py-1 px-2 ps-4", :dir => "auto" %>
+            <datalist id="route_from_results"></datalist>
           </div>
           <div class="d-grid align-items-center">
             <div class="routing_marker_column z-0">
@@ -67,7 +68,8 @@
                 </svg>
               </span>
             </div>
-            <%= text_field_tag "route_to", params[:to], :placeholder => t("site.search.to"), :autocomplete => "on", :class => "form-control py-1 px-2 ps-4", :dir => "auto" %>
+            <%= text_field_tag "route_to", params[:to], :placeholder => t("site.search.to"), :autocomplete => "on", :list => "route_to_results", :class => "form-control py-1 px-2 ps-4", :dir => "auto" %>
+            <datalist id="route_to_results"></datalist>
           </div>
         </div>
         <%= button_tag tag.i(:class => "bi bi-arrow-down-up d-flex fs-5", :aria => { :hidden => "true" }),
