@@ -296,8 +296,8 @@ module RichText
       text = +""
 
       append_text = lambda do |child|
-        if child.type == :text
-          text << child.value
+        if (value = text_value(child))
+          text << value
         else
           child.children.each do |c|
             append_text.call(c)
@@ -315,6 +315,22 @@ module RichText
         text_truncated_to_word_break
       else
         text.truncate(DESCRIPTION_MAX_LENGTH)
+      end
+    end
+
+    # Kramdown doesn't only put text in text elements, for example an
+    # apostrophe is turned into a separate smart quote element
+    def text_value(element)
+      case element.type
+      when :text, :codespan, :abbreviation
+        element.value
+      when :entity
+        # numeric entities can refer to code points which aren't valid characters
+        element.value.char&.scrub("")
+      when :smart_quote
+        Kramdown::Utils::Entities.entity(element.value.to_s).char
+      when :typographic_sym
+        Kramdown::Converter::Html::TYPOGRAPHIC_SYMS[element.value].map(&:char).join
       end
     end
 

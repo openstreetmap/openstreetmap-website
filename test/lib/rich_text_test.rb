@@ -721,6 +721,36 @@ class RichTextTest < ActiveSupport::TestCase
     assert_equal "Something important here.", r.description
   end
 
+  def test_markdown_description_punctuation
+    r = RichText.new("markdown", "I've mapped \"everything\" -- well, almost...")
+    assert_equal "I’ve mapped “everything” – well, almost…", r.description
+  end
+
+  def test_markdown_description_guillemets
+    r = RichText.new("markdown", "Une carte << libre >> et <<ouverte>>.")
+    assert_equal "Une carte «\u00a0libre\u00a0» et «ouverte».", r.description
+  end
+
+  def test_markdown_description_entities
+    r = RichText.new("markdown", "Fish &amp; chips &#8364;5 &copy;")
+    assert_equal "Fish & chips €5 ©", r.description
+  end
+
+  def test_markdown_description_invalid_entities
+    r = RichText.new("markdown", "One &#xD800; two &#99999999999; three")
+    assert_equal "One  two  three", r.description
+  end
+
+  def test_markdown_description_code
+    r = RichText.new("markdown", "Use `highway=path` here.")
+    assert_equal "Use highway=path here.", r.description
+  end
+
+  def test_markdown_description_abbreviation
+    r = RichText.new("markdown", "The OSM community.\n\n*[OSM]: OpenStreetMap")
+    assert_equal "The OSM community.", r.description
+  end
+
   def test_markdown_html_description
     r = RichText.new("markdown", "<p>Can use HTML tags.</p>")
     assert_equal "Can use HTML tags.", r.description
