@@ -74,7 +74,9 @@ To launch the app run:
 docker compose up -d
 ```
 
-This will launch one Docker container for each 'service' specified in `docker-compose.yml` and run them in the background. There are two options for inspecting the logs of these running containers:
+This will launch one Docker container for each 'service' specified in `docker-compose.yml` and run them in the background. The `web` container starts the Rails development server, but the site won't be ready to use until you finish setting up the databases.
+
+There are two options for inspecting the logs of these running containers:
 
 - You can tail logs of a running container with a command like this: `docker compose logs -f web` or `docker compose logs -f db`.
 - Instead of running the containers in the background with the `-d` flag, you can launch the containers in the foreground with `docker compose up`. The downside of this is that the logs of all the 'services' defined in `docker-compose.yml` will be intermingled. If you don't want this you can mix and match - for example, you can run the database in background with `docker compose up -d db` and then run the Rails app in the foreground via `docker compose up web`.
@@ -119,15 +121,9 @@ This test will take a few minutes, reporting tests run, assertions, and any erro
 > [!NOTE]
 > The unit tests may output parser errors related to "Attribute lat redefined." These can be ignored.
 
-### Start the development server
+### Visit the development site
 
-Rails comes with a built-in webserver, so that you can test on your own machine without needing a server. Run:
-
-```bash
-bundle exec rails server
-```
-
-You can now view the site in your favourite web browser at [http://localhost:3000/](http://localhost:3000/)
+You should now be able to view the site at [http://localhost:3000/](http://localhost:3000/) in your browser.
 
 > [!NOTE]
 > The OSM map tiles you see aren't created from your local database - they are the production map tiles, served from a separate service over the Internet.
