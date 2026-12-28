@@ -812,21 +812,6 @@ ALTER SEQUENCE public.friends_id_seq OWNED BY public.friends.id;
 
 
 --
--- Name: gps_points; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.gps_points (
-    altitude double precision,
-    trackid integer NOT NULL,
-    latitude integer NOT NULL,
-    longitude integer NOT NULL,
-    gpx_id bigint NOT NULL,
-    "timestamp" timestamp without time zone,
-    tile bigint
-);
-
-
---
 -- Name: gpx_file_tags; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -3081,20 +3066,6 @@ CREATE INDEX notes_updated_at_idx ON public.notes USING btree (updated_at);
 
 
 --
--- Name: points_gpxid_idx; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX points_gpxid_idx ON public.gps_points USING btree (gpx_id);
-
-
---
--- Name: points_tile_idx; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX points_tile_idx ON public.gps_points USING btree (tile);
-
-
---
 -- Name: relation_members_member_idx; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -3505,14 +3476,6 @@ ALTER TABLE ONLY public.friends
 
 
 --
--- Name: gps_points gps_points_gpx_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.gps_points
-    ADD CONSTRAINT gps_points_gpx_id_fkey FOREIGN KEY (gpx_id) REFERENCES public.gpx_files(id);
-
-
---
 -- Name: gpx_file_tags gpx_file_tags_gpx_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -3819,6 +3782,7 @@ INSERT INTO "schema_migrations" (version) VALUES
 ('23'),
 ('22'),
 ('21'),
+('20261221150000'),
 ('20260810150000'),
 ('20260624101500'),
 ('20260604105008'),

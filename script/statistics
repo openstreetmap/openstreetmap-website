@@ -20,7 +20,7 @@ puts "<h2>Report run at #{start_time}</h2>"
 begin
   ActiveRecord::Base.transaction do
     user_count = User.where(:status => %w[active confirmed suspended]).count
-    tracepoint_count = Tracepoint.count
+    tracepoint_count = Trace.where(:inserted => true).sum(:size)
     node_count = Node.where(:visible => true).count
     way_count = Way.where(:visible => true).count
     relation_count = Relation.where(:visible => true).count

@@ -2,7 +2,7 @@
 
 module Api
   class TracepointsController < ApiController
-    authorize_resource
+    authorize_resource :class => false
 
     # Get an XML response containing a list of tracepoints that have been uploaded
     # within the specified bounding box. To get the next batch of points, follow
