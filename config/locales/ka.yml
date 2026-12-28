@@ -578,7 +578,7 @@ ka:
         commented_at_by_html: განაახლა %{when} წინ მომხმარებელმა %{user}
   changesets:
     index:
-      title: ცვლილებების პაკეტი
+      title: ცვლილებების ნაკრები
       older_changesets: ძველი ცვლილებები
       newer_changesets: უფრო ახალი ცვლილებები
       feed:
@@ -590,6 +590,8 @@ ka:
     show:
       title: 'ცვლილებების პაკეტი: %{id}'
       discussion: განხილვა
+      subscribe: გამოწერა
+      unsubscribe: გამოწერის გაუქმება
       comment_link: ამ კომენტარის ბმული
       comment: კომენტარი
       changesetxml: ცვლილებების პაკეტის XML
@@ -632,6 +634,8 @@ ka:
       point_to_preferences_html: 'შეტყობინებების მიღების პარამეტრების შეცვლა შეგიძლიათ
         აქ: %{link}.'
       link_text: პარამეტრების განყოფილება
+    gpx_details:
+      tags: თეგები
     gpx_import_failure:
       headline: GPS კვალის იმპორტირება ვერ მოხერხდა
       error_message: შეცდომის შეტყობინება
@@ -662,6 +666,7 @@ ka:
     show:
       title: '%{user}-ის დღიური | %{title}'
       user_title: '%{user}-ის დღიური'
+      subscribe: გამოწერა
       leave_a_comment: დატოვეთ კომენტარი
       login_to_leave_a_comment_html: '%{login_link}, რათა დატოვოთ კომენტარი'
       login: შესვლა
@@ -669,7 +674,10 @@ ka:
       title: დღიურში ასეთი ჩანაწერი არ არის
       heading: 'id: %{id}-დან ჩანაწერი არ არის'
     diary_entry:
-      comment_link: კომენტარი
+      full_entry: სრული ჩანაწერის ნახვა
+      actions: დღიურის შეყვანის მოქმედებები
+      comment_link: კომენტარიკომენტარი ამ ჩანაწერზე
+      reply_link: გაუგზავნეთ შეტყობინება ავტორს
       comment_count:
         one: '%{count} კომენტარი'
         zero: არ არის კომენტარი
@@ -683,7 +691,9 @@ ka:
     location:
       location: 'მდებარეობა:'
     navigation:
+      my_diary: ჩემი დღიური
       new: დღიურში ახალი ჩანაწერის გაკეთება
+      new_title: ახალი ჩანაწერის შექმნა ჩემს მომხმარებლის დღიურში
   doorkeeper:
     errors:
       messages:
@@ -900,6 +910,7 @@ ka:
           conservation: ნაკრძალი
           construction: მშენებლობა
           farmland: სავარგული
+          farmyard: ფერმა
           forest: ტყე
           garages: ავტოფარეხები
           grass: ბალახი
@@ -910,6 +921,7 @@ ka:
           military: სამხედრო ტერიტორია
           mine: მაღარო
           orchard: ხილის ბაღი
+          plant_nursery: მცენარეთა სანერგე
           quarry: კარიერი
           railway: რკინიგზა
           recreation_ground: რეკრეაციული ზონა
@@ -1228,6 +1240,7 @@ ka:
     mailboxes:
       heading:
         my_inbox: ჩემი მიღებული
+        my_outbox: ჩემი გასაგზავნი ყუთი
       messages_table:
         from: გამომგზავნი
         to: ვის
@@ -1298,13 +1311,24 @@ ka:
     basic_preferences:
       show:
         title: ჩემი პარამეტრები
+    advanced_preferences:
+      show:
+        title: ჩემი გაფართოებული პარამეტრები
+        save: განახლების პარამეტრები
   profiles:
     profile_sections:
       navigation:
-        image: 'სურათი:'
+        description: აღწერა
+        links: ბმულები
+        image: სურათი
+        company: კომპანია
+        location: მდებარეობა
+        contribution_calendar: წვლილის კალენდარი
     images:
       show:
         new image: სურათის დამატება
+        image upload hint: (PNG, JPEG, GIF, WebP, TIFF, HEIC ან AVIF, მაქსიმუმ %{max_size};
+          საუკეთესოა კვადრატული სურათები, სულ მცირე 100×100)
   sessions:
     new:
       tab_title: შესვლა
@@ -1374,6 +1398,17 @@ ka:
         native_link: ქართული ვერსია
         mapping_link: კარტოგრაფირების დაწყება
       legal_babble:
+        lead_1_html: |-
+          OpenStreetMap ათასობით ვებსაიტის, მობილური აპლიკაციისა და აპარატურული მოწყობილობისთვის ღია რუკის მონაცემებს უზრუნველყოფს.
+          OpenStreetMap შექმნილია თქვენნაირი ადამიანების საზოგადოების მიერ, რომლებიც მთელ მსოფლიოში გზების, ბილიკების, კაფეების, რკინიგზის სადგურების და სხვა მრავალი ობიექტის შესახებ რუკის მონაცემებს ავრცელებენ და ინახავენ.
+        lead_2_learn_more_about_osm: შეიტყვეთ მეტი OpenStreetMap-ის შესახებ
+        licensing_1_odc_odbl: ღია მონაცემების საერთო ღია მონაცემთა ბაზის ლიცენზია
+        licensing_1_osm_foundation: OpenStreetMap Foundation
+        licensing_2_legal_code: სრული სამართლებრივი კოდი Open Data Commons-ზეა
+        licensing_3_creative_commons_license: Creative Commons Attribution-ShareAlike
+          2.0 ლიცენზია
+        licensing_3_creative_commons_license_url: https://creativecommons.org/licenses/by-sa/2.0/
+        licensing_4_osmf_license_page: OSMF ლიცენზიის გვერდი
         credit_1_html: 'OpenStreetMap-ის მონაცემების გამოყენებისას, თქვენ უნდა შეასრულოთ
           შემდეგი ორი რამ:'
     not_public_flash:
@@ -1386,6 +1421,22 @@ ka:
         planet:
           title: პლანეტა OSM
       export_button: ექსპორტი
+      confirmation:
+        body: გსურთ ამ ტერიტორიის რუკის მონაცემების XML ფორმატში ჩამოტვირთვა? გაითვალისწინეთ,
+          რომ დიდი ტერიტორიების ჩამოტვირთვას შეიძლება გარკვეული დრო დასჭირდეს.
+        cancel: გაუქმება
+        download: ჩამოტვირთვა
+    fixthemap:
+      title: პრობლემის შესახებ შეტყობინება / რუკის შესწორება
+      how_to_help:
+        title: როგორ დავეხმაროთ
+        join_the_community:
+          title: შემოუერთდით საზოგადოებას
+          explanation_html: თუ ჩვენი რუკის მონაცემებთან დაკავშირებით პრობლემა შენიშნეთ,
+            მაგალითად, გზა ან თქვენი მისამართი აკლია, საუკეთესო გზაა OpenStreetMap-ის
+            საზოგადოებაში გაწევრიანება და მონაცემების დამოუკიდებლად დამატება ან შეკეთება.
+      other_concerns:
+        title: სხვა შეშფოთება
     sidebar:
       search_results: ძიების შედეგები
     search:
@@ -1425,16 +1476,22 @@ ka:
   layers_panes:
     show:
       map_notes_zoom_in_tooltip: გაადიდეთ მასშტაბი რუკის შენიშვნების სანახავად
+      map_data_zoom_in_tooltip: რუკის მონაცემების სანახავად გაადიდეთ მასშტაბი
   legend_panes:
     show:
       entries:
         motorway: ავტომაგისტრალი
+        main_road: მთავარი გზა
+        trunk: მაგისტრალი
         primary: მაგისტრალური საერთაშორისო მნიშვნელობის გზა
         secondary: სახელმწიფო მნიშვნელობის გზა
         unclassified: ადგილობრივი მნიშვნელობის გზა
+        pedestrian: ფეხით მოსიარულეთა გზა
         track: სოფლის გზა
         bridleway: საცხენოსნო გზა
         cycleway: ველოსიპედის გზა
+        international_bike_route: საერთაშორისო ველოსიპედის მარშრუტი
+        national_bike_route: ეროვნული ველოსიპედის მარშრუტი
         footway: საფეხმავლო გზა
         rail: რკინიგზა
         subway: მეტრო
@@ -1493,6 +1550,8 @@ ka:
       identifiable: იდენტიფიცირებადი
       private: პირადი
       trackable: კონტროლირებადი
+    index:
+      my_gps_traces: ჩემი GPS კვალი
   application:
     share:
       share:
@@ -1511,6 +1570,15 @@ ka:
         older: ძველი კომენტარები
       diary_entries:
         newer: უახლესი ჩანაწერები
+  oauth:
+    scopes:
+      write_redactions: რუკის მონაცემების რედაქტირება
+  oauth2_applications:
+    index:
+      title: ჩემი კლიენტის აპლიკაციები
+      no_applications_html: გაქვთ აპლიკაცია, რომლის დარეგისტრირებაც გსურთ ჩვენთან
+        გამოსაყენებლად %{oauth2} სტანდარტის მეშვეობით? OAuth მოთხოვნების გასაგზავნად,
+        აუცილებელია ჯერ დაარეგისტრიროთ თქვენი აპლიკაცია ამ სერვისში.
   users:
     new:
       title: რეგისტრაცია
@@ -1520,7 +1588,15 @@ ka:
     show:
       my diary: ჩემი დღიური
       my edits: ჩემი რედაქტირება
+      my traces: ჩემი კვალი
+      my notes: ჩემი ჩანაწერები
+      my messages: ჩემი შეტყობინებები
+      my_notifications: ჩემი შეტყობინებები
+      my profile: ჩემი პროფილი
+      my_account: ჩემი ანგარიში
       my comments: ჩემი კომენტარები
+      my_preferences: ჩემი პარამეტრები
+      my_dashboard: ჩემი საინფორმაციო დაფა
       send message: შეტყობინების გაგზავნა
       diary: დღიური
       edits: რედაქტირებები
@@ -1629,11 +1705,19 @@ ka:
       GeolocateControl:
         FindMyLocation: ჩემი მდებარეობის ჩვენება
         LocationNotAvailable: მდებარეობა მიუწვდომელია
+      AttributionControl:
+        ToggleAttribution: ატრიბუციის გადართვა
       base:
         standard: სტანდარტული
         cycle_map: ველოსიპედისტების რუკა
         transport_map: ტრანსპორტის რუკა
+        tracestracktop_topo: Tracestrack Topo
+        hot: ჰუმანიტარული
+        shortbread: შორთბრედი
       layers:
+        header: რუკის ფენები
+        notes: რუკის შენიშვნები
+        data: რუკის მონაცემები
         gps: საჯარო GPS კვალი
         overlays: რუკის პრობლემების გადასაჭრელად ჩართეთ გადაფარვები
         title: ფენები
@@ -1652,4 +1736,12 @@ ka:
       description: 'აღწერა:'
       user: 'შემქმნელი:'
       confirm: დარწმუნებული ხართ?
+  moderation_zones:
+    form:
+      expiration: ვადის გასვლის თარიღი
+      relative_expiration: გარკვეული ხანგრძლივობით
+      absolute_expiration: კონკრეტულ თარიღამდე და დრომდე
+      period:
+        options:
+          revoke: მოდერაციის ზონის გაუქმება
 ...
