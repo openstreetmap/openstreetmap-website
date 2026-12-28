@@ -699,6 +699,31 @@ class UserTest < ActiveSupport::TestCase
     assert_equal "resolved", issue.reload.status
   end
 
+  def test_soft_destroy_closes_notes_without_visible_comments
+    user = create(:user)
+    other_user = create(:user)
+    deleted_user = create(:user, :deleted)
+
+    note_without_other_comments = create(:note_with_comments, :author => user)
+    note_with_hidden_comment = create(:note_with_comments, :author => user)
+    create(:note_comment, :note => note_with_hidden_comment, :author => other_user, :visible => false)
+    note_with_deleted_comment = create(:note_with_comments, :author => user)
+    create(:note_comment, :note => note_with_deleted_comment, :author => deleted_user)
+    note_with_visible_comment = create(:note_with_comments, :author => user)
+    create(:note_comment, :note => note_with_visible_comment, :author => other_user)
+    note_with_anonymous_comment = create(:note_with_comments, :author => user)
+    create(:note_comment, :note => note_with_anonymous_comment, :author => nil)
+
+    user.soft_destroy
+
+    assert_equal "deleted", user.status
+    assert_equal "closed", note_without_other_comments.reload.status
+    assert_equal "closed", note_with_hidden_comment.reload.status
+    assert_equal "closed", note_with_deleted_comment.reload.status
+    assert_equal "open", note_with_visible_comment.reload.status
+    assert_equal "open", note_with_anonymous_comment.reload.status
+  end
+
   def test_soft_destroy_revokes_oauth2_tokens
     user = create(:user)
     oauth_access_token = create(:oauth_access_token, :user => user)

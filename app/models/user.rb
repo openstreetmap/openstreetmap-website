@@ -263,6 +263,10 @@ class User < ApplicationRecord
         remove_personal_data
       end
 
+      after do
+        close_open_notes
+      end
+
       transitions :from => [:pending, :active, :confirmed, :suspended], :to => :deleted
     end
   end
@@ -395,6 +399,14 @@ class User < ApplicationRecord
   # close any open issues
   def close_open_issues
     issues.with_status(:open).each(&:resolve!)
+  end
+
+  ##
+  # close any open notes with no visible comments from other users
+  def close_open_notes
+    Note.where(:author => self, :status => "open").find_each do |note|
+      note.close if note.comments.empty?
+    end
   end
 
   ##
