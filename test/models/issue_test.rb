@@ -38,4 +38,20 @@ class IssueTest < ActiveSupport::TestCase
     issue.save!
     assert_equal issue.reported_user, diary_comment.user
   end
+
+  def test_reports_are_read_after_ignoring
+    user = create(:user)
+    issue = create(:issue, :reportable => user)
+    old_report = create(:report, :issue => issue, :updated_at => 1.day.ago)
+
+    issue.ignore
+    issue.save!
+    new_report = create(:report, :issue => issue)
+    issue.reopen
+    issue.save!
+
+    assert_equal [old_report], issue.read_reports
+    assert_equal [new_report], issue.unread_reports
+    assert_equal 1, user.active_reports
+  end
 end
