@@ -149,7 +149,8 @@ module Api
       assert_equal %w[new trace], trace.tags.order(:tag).collect(&:tag)
       assert_equal "trackable", trace.visibility
       assert trace.inserted
-      assert_equal File.new(fixture).read, trace.file.blob.download
+      # Plain GPX is gzipped on upload, so decompress before comparing.
+      assert_equal File.new(fixture).read, trace.xml_file.read
 
       # Validate the linestring
       assert_equal 0, trace.points.size
