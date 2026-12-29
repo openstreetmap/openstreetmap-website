@@ -99,6 +99,23 @@ class SearchTest < ApplicationSystemTestCase
     end
   end
 
+  test "focusing a search result highlights its marker" do
+    visit "/#map=15/51.76320/-0.00760"
+    click_on "Where is this?"
+
+    rows = "#sidebar_content .results-list > li"
+    assert_selector "#{rows}[data-marker-label]", :count => 2
+    assert_no_selector "#map .activatable.active", :visible => :all
+
+    link = find("#{rows}[data-marker-label='1'] a.set_position")
+    link.execute_script("this.focus()")
+    assert_selector "#map .activatable.active", :count => 1, :visible => :all
+    assert_selector "#map .activatable.active use[href='#pin-label-1']", :count => 1, :visible => :all
+
+    link.execute_script("this.blur()")
+    assert_no_selector "#map .activatable.active", :visible => :all
+  end
+
   test "query search link sets search input value" do
     visit search_path(:query => "2.341, 7.896")
 

@@ -55,6 +55,8 @@ export default function (map) {
     markers.addLayer(marker);
     listItem.on("mouseover", () => $(marker.getElement()).addClass("active"));
     listItem.on("mouseout", () => $(marker.getElement()).removeClass("active"));
+    listItem.on("focusin", () => $(marker.getElement()).addClass("active"));
+    listItem.on("focusout", () => $(marker.getElement()).removeClass("active"));
   }
 
   function panToSearchResult(data) {
