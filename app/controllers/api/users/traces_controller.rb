@@ -9,7 +9,7 @@ module Api
       authorize_resource :trace
 
       def index
-        @traces = current_user.traces.preload(:tags)
+        @traces = current_user.traces.preload(:tags).order(:id)
         respond_to do |format|
           format.xml
           format.json
