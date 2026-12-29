@@ -187,6 +187,65 @@ module Api
       check_json_details(js, user, true, false)
     end
 
+    # Check that trace counts reflect what each API client is allowed to see
+    def test_show_trace_counts_by_viewer
+      user = create(:user)
+      other_user = create(:user)
+      create(:trace, :without_validations, :visibility => "public", :user => user)
+      create(:trace, :visibility => "identifiable", :user => user)
+      create(:trace, :visibility => "trackable", :user => user)
+      create(:trace, :without_validations, :visibility => "private", :user => user)
+      create(:trace, :deleted, :without_validations, :visibility => "public", :user => user)
+
+      # Anonymous clients only see public and identifiable traces, as XML and JSON
+      get api_user_path(:id => user.id)
+      assert_response :success
+      assert_equal "application/xml", response.media_type
+      assert_select "user[id='#{user.id}'] traces[count='2']", :count => 1
+
+      get api_user_path(:id => user.id, :format => "json")
+      assert_response :success
+      assert_equal "application/json", response.media_type
+      assert_equal 2, ActiveSupport::JSON.decode(response.body).dig("user", "traces", "count")
+
+      # Another authenticated user gets the same count as an anonymous client
+      get api_user_path(:id => user.id), :headers => bearer_authorization_header(other_user)
+      assert_response :success
+      assert_equal "application/xml", response.media_type
+      assert_select "user[id='#{user.id}'] traces[count='2']", :count => 1
+
+      # The owner sees all of their non-deleted traces, as XML and JSON
+      get api_user_path(:id => user.id), :headers => bearer_authorization_header(user)
+      assert_response :success
+      assert_equal "application/xml", response.media_type
+      assert_select "user[id='#{user.id}'] traces[count='4']", :count => 1
+
+      get api_user_path(:id => user.id, :format => "json"), :headers => bearer_authorization_header(user)
+      assert_response :success
+      assert_equal "application/json", response.media_type
+      assert_equal 4, ActiveSupport::JSON.decode(response.body).dig("user", "traces", "count")
+    end
+
+    # Check that the details endpoint counts the authenticated user's own traces
+    def test_details_trace_count
+      user = create(:user)
+      create(:trace, :without_validations, :visibility => "public", :user => user)
+      create(:trace, :without_validations, :visibility => "private", :user => user)
+      create(:trace, :deleted, :without_validations, :visibility => "public", :user => user)
+
+      auth_header = bearer_authorization_header user
+
+      get api_user_details_path, :headers => auth_header
+      assert_response :success
+      assert_equal "application/xml", response.media_type
+      assert_select "user[id='#{user.id}'] traces[count='2']", :count => 1
+
+      get api_user_details_path(:format => "json"), :headers => auth_header
+      assert_response :success
+      assert_equal "application/json", response.media_type
+      assert_equal 2, ActiveSupport::JSON.decode(response.body).dig("user", "traces", "count")
+    end
+
     ##
     # an unexpected error while authenticating should be raised as it
     # is, and not hidden by an error about authorization not being checked

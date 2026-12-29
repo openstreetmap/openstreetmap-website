@@ -48,7 +48,7 @@
             <% unless Settings.traces_disabled %>
               <li>
                 <%= link_to t(".my traces"), :controller => "traces", :action => "mine" %>
-                <span class="badge count-number"><%= number_with_delimiter(current_user.traces.size) %></span>
+                <span class="badge count-number"><%= number_with_delimiter(current_user.traces.count) %></span>
               </li>
             <% end %>
             <li>
@@ -89,7 +89,7 @@
             <% unless Settings.traces_disabled %>
               <li>
                 <%= link_to t(".traces"), :controller => "traces", :action => "index", :display_name => @user.display_name %>
-                <span class="badge count-number"><%= number_with_delimiter(@user.traces.size) %></span>
+                <span class="badge count-number"><%= number_with_delimiter(@user.traces.visible_to_all.count) %></span>
               </li>
             <% end %>
 

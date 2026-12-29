@@ -38,7 +38,7 @@ json.user do
   end
 
   json.traces do
-    json.count user.traces.size
+    json.count user.traces.visible_to(current_user).count
   end
 
   json.blocks do
