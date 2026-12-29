@@ -205,9 +205,9 @@ class UserMailerTest < ActionMailer::TestCase
         parse_html_body(email)
       end
 
-    url = url_helpers.note_url(note)
-    assert_select html_body, "a[href^='#{url}']"
-    assert_match url, email.text_part.body.to_s
+    url = url_helpers.note_url(note, :anchor => "c#{comment.id}")
+    assert_select html_body, "a[href='#{url}']", :count => 1
+    assert_includes email.text_part.body.to_s, url
   end
 
   def test_changeset_comment_notification
@@ -218,10 +218,11 @@ class UserMailerTest < ActionMailer::TestCase
     email = UserMailer.with(:record => changeset_comment, :recipient => other_user).changeset_comment_notification
     body = parse_html_body(email)
 
-    url = url_helpers.changeset_url(changeset)
+    url = url_helpers.changeset_url(changeset, :anchor => "c#{changeset_comment.id}")
     unsubscribe_url = url_helpers.changeset_subscription_url(changeset)
-    assert_select body, "a[href^='#{url}']"
+    assert_select body, "a[href='#{url}']", :count => 1
     assert_select body, "a[href='#{unsubscribe_url}']", :count => 1
+    assert_includes email.text_part.body.to_s, url
   end
 
   private
