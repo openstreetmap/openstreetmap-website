@@ -125,6 +125,8 @@ This test will take a few minutes, reporting tests run, assertions, and any erro
 
 You should now be able to view the site at [http://localhost:3000/](http://localhost:3000/) in your browser.
 
+To restart the Rails server later, run `docker compose restart web` from the repository root on your host machine.
+
 > [!NOTE]
 > The OSM map tiles you see aren't created from your local database - they are the production map tiles, served from a separate service over the Internet.
 
