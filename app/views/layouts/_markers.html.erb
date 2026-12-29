@@ -23,27 +23,29 @@
          "exclam" => { :"stroke-linecap" => "round", :fill => "none", :d => "M12.5 6.25V14.15m0 5.6v0" },
          "start" => { :"stroke-linejoin" => "round", :fill => "#fff", :d => "M5.5 13h7v7l5-12z" },
          "destination" => { :"stroke-linecap" => "round", :"stroke-linejoin" => "round", :fill => "#fff", :d => "M10 21 7 9c5-3 6 2 11 0l1 4c-5 2-6-3-11 0" },
-         "dot" => { :"stroke-linecap" => "round", :fill => "#fff", :d => "M11.5 10a1 1 0 0 0 2 5 1 1 0 0 0-2-5" }
+         "dot" => { :"stroke-linecap" => "round", :fill => "#fff", :d => "M11.5 10a1 1 0 0 0 2 5 1 1 0 0 0-2-5" },
+         "label" => { :tag => "text", :"stroke-width" => 0.5, :"stroke-linejoin" => "round", :fill => "#fff", :x => "12.5", :y => "12.5", :"text-anchor" => "middle", :"dominant-baseline" => "central", :"font-size" => "14", :"font-weight" => "bold" }
        } %>
 
     <% types.filter { |type| markers[type] }.each do |type| %>
-      <%= tag.path :id => "#{type}-path", **markers[type] %>
+      <% stroke_width = markers[type][:"stroke-width"] || 2.8 %>
+      <%= content_tag markers[type][:tag] || "path", nil, :id => "#{type}-path", **markers[type].except(:tag, :"stroke-width") %>
       <g id="pin-<%= type %>" clip-path="url(#pin-clip)">
         <use href="#pin-path" fill="currentColor" />
         <use href="#pin-path" fill="url(#fill)" />
         <g stroke="#fff" opacity="0.122">
           <use href="#pin-path" fill="none" stroke-width="4.4" />
-          <use href="#<%= type %>-path" stroke-width="7.2" />
+          <use href="#<%= type %>-path" stroke-width="<%= stroke_width + 4.4 %>" />
         </g>
         <g stroke="currentColor">
           <use href="#pin-path" fill="none" stroke-width="2.2" />
-          <use href="#<%= type %>-path" stroke-width="5" />
+          <use href="#<%= type %>-path" stroke-width="<%= stroke_width + 2.2 %>" />
         </g>
         <g stroke="url(#stroke)">
           <use href="#pin-path" fill="none" stroke-width="2.2" />
-          <use href="#<%= type %>-path" stroke-width="5" />
+          <use href="#<%= type %>-path" stroke-width="<%= stroke_width + 2.2 %>" />
         </g>
-        <use href="#<%= type %>-path" stroke="#fff" stroke-width="2.8" />
+        <use href="#<%= type %>-path" stroke="#fff" stroke-width="<%= stroke_width %>" />
       </g>
     <% end %>
   </defs>

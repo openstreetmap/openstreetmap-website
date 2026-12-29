@@ -430,8 +430,25 @@ legend {
 
 /* Rules for search results */
 
-.search_results_entry li.list-group-item {
-  border-right: 1em solid var(--marker-color);
+.search_results_entry li.list-group-item[data-marker-label] {
+  padding-right: calc(var(--bs-list-group-item-padding-x) + 1.5rem);
+
+  &::after {
+    content: attr(data-marker-label);
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--marker-color);
+    color: #fff;
+    font-size: .75rem;
+    font-weight: bold;
+    text-shadow: 0 0 2px #000, 0 0 2px #000;
+  }
 }
 
 .leaflet-marker-icon.activatable:is(.active, :hover) > svg {

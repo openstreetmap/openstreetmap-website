@@ -85,6 +85,20 @@ class SearchTest < ApplicationSystemTestCase
     assert_equal 2, colors.first.uniq.size
   end
 
+  test "search result rows and markers are numbered so they can be matched without color" do
+    visit "/#map=15/51.76320/-0.00760"
+    click_on "Where is this?"
+
+    rows = "#sidebar_content .results-list > li"
+    assert_selector "#{rows}[data-marker-label]", :count => 2
+    assert_equal %w[1 2], all(rows).pluck("data-marker-label").sort
+    all(rows).each do |row|
+      label = row["data-marker-label"]
+      color = row.style("--marker-color").fetch("--marker-color").strip
+      assert_selector "#map .activatable use[href='#pin-label-#{label}'][color='#{color}']", :count => 1, :visible => :all
+    end
+  end
+
   test "query search link sets search input value" do
     visit search_path(:query => "2.341, 7.896")
 
