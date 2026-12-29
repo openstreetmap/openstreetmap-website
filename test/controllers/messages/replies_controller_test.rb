@@ -42,7 +42,9 @@ module Messages
       assert_select "form[action='/messages']", :count => 1 do
         assert_select "input[type='hidden'][name='display_name'][value='#{user.display_name}']"
         assert_select "input#message_title[value='Re: #{message.title}']", :count => 1
-        assert_select "textarea#message_body", :count => 1
+        assert_select "textarea#message_body", :count => 1 do |elements|
+          assert_match(/\A\n\nOn /, elements.first.content)
+        end
         assert_select "input[type='submit'][value='Send']", :count => 1
       end
       assert Message.find(message.id).message_read
@@ -58,7 +60,9 @@ module Messages
       assert_select "form[action='/messages']", :count => 1 do
         assert_select "input[type='hidden'][name='display_name'][value='#{recipient_user.display_name}']"
         assert_select "input#message_title[value='Re: #{message.title}']", :count => 1
-        assert_select "textarea#message_body", :count => 1
+        assert_select "textarea#message_body", :count => 1 do |elements|
+          assert_match(/\A\n\nOn /, elements.first.content)
+        end
         assert_select "input[type='submit'][value='Send']", :count => 1
       end
 
