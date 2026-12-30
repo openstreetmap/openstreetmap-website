@@ -113,6 +113,24 @@ class TraceImporterJobTest < ActiveJob::TestCase
     ActionMailer::Base.deliveries.clear
   end
 
+  def test_too_many_points_notification
+    trace = create(:trace, :inserted => false, :fixture => "f")
+
+    with_settings(:max_trace_size => 1) do
+      perform_enqueued_jobs do
+        TraceImporterJob.perform_now(trace)
+      end
+    end
+
+    email = ActionMailer::Base.deliveries.last
+    assert_equal trace.user.email, email.to[0]
+    assert_match(/failure/, email.subject)
+    assert_match(/GPX File contains too many points/, email.text_part.body.to_s, "should explain why the import failed")
+    assert_no_exception_backtrace(email)
+
+    ActionMailer::Base.deliveries.clear
+  end
+
   def test_import_locks_trace
     # Check that the trace is locked while it is imported, so that
     # TraceDestroyerJob has to wait for the import to finish

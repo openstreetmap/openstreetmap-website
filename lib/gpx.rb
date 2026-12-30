@@ -187,7 +187,7 @@ module GPX
   end
 
   class FileTooBigError < RuntimeError
-    def initialise
+    def initialize
       super("GPX File contains too many points")
     end
   end

@@ -13,7 +13,7 @@ class TraceImporterJob < ApplicationJob
     else
       handle_import_failure_notification(trace, "0 points parsed ok. Do they all have lat,lng,alt,timestamp?")
     end
-  rescue LibXML::XML::Error => e
+  rescue LibXML::XML::Error, GPX::FileTooBigError => e
     logger.info e.to_s
     handle_import_failure_notification(trace, e.to_s)
   rescue StandardError => e
