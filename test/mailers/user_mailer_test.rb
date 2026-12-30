@@ -36,7 +36,7 @@ class UserMailerTest < ActionMailer::TestCase
       :action => "confirm_email",
       :confirm_string => token
     )
-    assert_match(ERB::Util.html_escape_once(confirmation_url), email.html_part.body.to_s)
+    assert_select parse_html_body(email), "a[href='#{confirmation_url}']", :text => I18n.t("user_mailer.email_confirm.confirm_email")
     assert_match(confirmation_url, email.text_part.body.to_s)
   end
 
@@ -58,7 +58,7 @@ class UserMailerTest < ActionMailer::TestCase
     email = UserMailer.with(:user => user, :token => token).lost_password
 
     recovery_url = url_helpers.user_reset_password_url(:token => token)
-    assert_match(ERB::Util.html_escape_once(recovery_url), email.html_part.body.to_s)
+    assert_select parse_html_body(email), "a[href='#{recovery_url}']", :text => I18n.t("user_mailer.lost_password.reset_password")
     assert_match(recovery_url, email.text_part.body.to_s)
   end
 
