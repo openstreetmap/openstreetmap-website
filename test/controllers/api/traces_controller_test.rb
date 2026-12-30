@@ -152,7 +152,6 @@ module Api
       assert_equal File.new(fixture).read, trace.file.blob.download
 
       # Validate the linestring
-      assert_equal 0, trace.points.size
       assert_equal 1, trace.gpx_tracks.size
       track = trace.gpx_tracks.first
       assert_equal 0, track.trackid

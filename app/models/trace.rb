@@ -32,7 +32,6 @@ class Trace < ApplicationRecord
 
   belongs_to :user, :counter_cache => true
   has_many :tags, :class_name => "Tracetag", :foreign_key => "gpx_id", :dependent => :delete_all, :inverse_of => :trace
-  has_many :points, :class_name => "Tracepoint", :foreign_key => "gpx_id", :dependent => :delete_all, :inverse_of => :trace
   has_many :gpx_tracks, :foreign_key => "gpx_id", :dependent => :delete_all, :inverse_of => :trace
 
   scope :visible, -> { where(:visible => true) }
@@ -243,9 +242,6 @@ class Trace < ApplicationRecord
       f_lon = 0
       first = true
       min_lat = max_lat = min_lon = max_lon = nil
-
-      # If there are any existing points for this trace then delete them
-      Tracepoint.where(:trace => id).delete_all
 
       # The points are saved in gpx_tracks as linestrings, one track of the
       # file at a time. The old linestrings are only replaced when the whole

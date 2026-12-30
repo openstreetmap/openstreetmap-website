@@ -260,18 +260,6 @@ class TraceTest < ActiveSupport::TestCase
     assert_equal picture, trace.icon_picture
   end
 
-  def test_import_removes_previous_tracepoints
-    trace = create(:trace, :fixture => "a")
-    # Tracepoints don't have a primary key, so we use a specific latitude to
-    # check for successful deletion
-    create(:tracepoint, :latitude => 54321, :trace => trace)
-    assert_equal 1, Tracepoint.where(:latitude => 54321).count
-
-    trace.import
-
-    assert_equal 0, Tracepoint.where(:latitude => 54321).count
-  end
-
   def test_import_creates_linestrings
     trace = create(:trace, :fixture => "a")
     assert_equal 0, trace.gpx_tracks.count
@@ -300,14 +288,6 @@ class TraceTest < ActiveSupport::TestCase
     # Check that the points keep the order of the file
     altitudes = trace.gpx_tracks.order(:trackid).pluck(Arel.sql("ST_Z(ST_StartPoint(geom))"), Arel.sql("ST_Z(ST_EndPoint(geom))"))
     assert_equal [[30.0, 32.0], [33.0, 34.0]], altitudes
-  end
-
-  def test_import_does_not_create_tracepoints
-    trace = create(:trace, :fixture => "a")
-
-    trace.import
-
-    assert_equal 0, Tracepoint.where(:trace => trace).count
   end
 
   def test_import_replaces_previous_linestrings
