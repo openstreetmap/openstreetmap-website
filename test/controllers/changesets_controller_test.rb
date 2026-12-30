@@ -58,6 +58,20 @@ class ChangesetsControllerTest < ActionDispatch::IntegrationTest
   end
 
   ##
+  # This should pretty-print long URLs without dropping the ellipsis truncation
+  def test_index_pretty_prints_comment_urls
+    changeset = create(:changeset, :num_changes => 1)
+    create(:changeset_tag, :changeset => changeset, :k => "comment", :v => "https://wiki.openstreetmap.org/wiki/Key:distance")
+
+    get history_path(:format => "html", :list => "1"), :xhr => true
+    assert_response :success
+    assert_select "li#changeset_#{changeset.id}" do
+      assert_select "p.text-truncate bdi", :text => "osm.wiki/Key:distance"
+      assert_select "bdi a", :count => 0
+    end
+  end
+
+  ##
   # This should display the last 20 changesets closed
   def test_index_xhr
     changesets = create_list(:changeset, 30, :num_changes => 1)

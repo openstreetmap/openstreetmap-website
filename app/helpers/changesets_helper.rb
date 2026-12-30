@@ -44,6 +44,12 @@ module ChangesetsHelper
     end
   end
 
+  def changeset_comment(changeset)
+    return t("browse.no_comment") unless changeset.comment
+
+    strip_tags(changeset.comment_html.gsub(%r{<br\s*/?>}i, " "))
+  end
+
   def changeset_data(changeset)
     changeset_data = { :id => changeset.id }
 
