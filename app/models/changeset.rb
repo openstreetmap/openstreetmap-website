@@ -130,6 +130,34 @@ class Changeset < ApplicationRecord
     subscribers.visible
   end
 
+  # Refine the history bbox before pagination. Ways can cross the view without
+  # a node edit inside it. Keep the bbox for those and for changesets without
+  # recorded node edits or incomplete counters. Otherwise check both ends
+  # of a move, falling back to the bbox for redacted history.
+  def self.with_history_location(west, south, east, north, all_longitudes:)
+    bounds = { :west => west, :south => south, :east => east, :north => north, :all_longitudes => all_longitudes }
+
+    where(<<~SQL.squish, bounds)
+      num_changes <> num_created_nodes + num_modified_nodes + num_deleted_nodes
+                     + num_created_relations + num_modified_relations + num_deleted_relations
+      OR num_created_nodes + num_modified_nodes + num_deleted_nodes = 0
+      OR EXISTS (
+        SELECT 1 FROM nodes AS edited
+        LEFT JOIN nodes AS previous
+          ON previous.node_id = edited.node_id AND previous.version = edited.version - 1
+        CROSS JOIN LATERAL (VALUES (edited.latitude, edited.longitude),
+                                   (previous.latitude, previous.longitude)) AS location(lat, lon)
+        WHERE edited.changeset_id = changesets.id
+          AND (
+            edited.redaction_id IS NOT NULL OR previous.redaction_id IS NOT NULL
+            OR (location.lat BETWEEN :south AND :north AND
+                (:all_longitudes OR location.lon BETWEEN :west AND :east OR
+                 (:west > :east AND (location.lon >= :west OR location.lon <= :east))))
+          )
+      )
+    SQL
+  end
+
   ##
   # returns the bounding box of the changeset. it is possible that some
   # or all of the values will be nil, indicating that they are undefined.

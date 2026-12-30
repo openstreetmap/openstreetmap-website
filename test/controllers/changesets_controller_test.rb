@@ -131,6 +131,60 @@ class ChangesetsControllerTest < ActionDispatch::IntegrationTest
     check_index_result([changeset])
   end
 
+  def test_history_excludes_gaps_between_node_edits
+    changeset = create(:changeset, :num_changes => 2, :num_created_nodes => 2, :bbox => [-179, 1, 179, 1])
+    [-179, 179].each do |lon|
+      create(:old_node, :changeset => changeset, :longitude => lon * GeoRecord::SCALE)
+    end
+
+    get history_path(:list => "1", :bbox => "-1,0,1,2")
+    assert_response :success
+    check_index_result([])
+
+    get history_feed_path(:format => :atom, :bbox => "-1,0,1,2")
+    assert_response :success
+    assert_select "feed > entry", :count => 0
+
+    get history_path(:list => "1", :bbox => "178,0,182,2")
+    assert_response :success
+    check_index_result([changeset])
+  end
+
+  def test_history_includes_both_positions_of_a_moved_node
+    changeset = create(:changeset, :num_changes => 1, :num_modified_nodes => 1, :bbox => [1, 1, 5, 1])
+    node = create(:node, :version => 2, :longitude => 5 * GeoRecord::SCALE)
+    create(:old_node, :current_node => node)
+    create(:old_node, :current_node => node, :version => 2, :changeset => changeset, :longitude => node.longitude)
+
+    ["0,0,2,2", "4,0,6,2"].each do |bbox|
+      get history_path(:list => "1", :bbox => bbox)
+      assert_response :success
+      check_index_result([changeset])
+    end
+  end
+
+  def test_history_uses_node_locations_for_relation_edits_but_preserves_way_intersections
+    relation = create(:changeset, :num_changes => 2, :num_created_nodes => 1, :num_modified_relations => 1, :bbox => [1, 1, 5, 5])
+    way = create(:changeset, :num_changes => 2, :num_created_nodes => 1, :num_modified_ways => 1, :bbox => [1, 1, 5, 5])
+    create(:old_node, :changeset => relation)
+    create(:old_node, :changeset => way)
+
+    get history_path(:list => "1", :bbox => "3,3,4,4")
+    assert_response :success
+    check_index_result([way])
+  end
+
+  def test_history_keeps_the_bbox_for_redacted_node_history
+    changeset = create(:changeset, :num_changes => 1, :num_modified_nodes => 1, :bbox => [1, 1, 5, 1])
+    node = create(:node, :version => 2, :longitude => 5 * GeoRecord::SCALE)
+    create(:old_node, :current_node => node, :redaction => create(:redaction))
+    create(:old_node, :current_node => node, :version => 2, :changeset => changeset, :longitude => node.longitude)
+
+    get history_path(:list => "1", :bbox => "2,0,4,2")
+    assert_response :success
+    check_index_result([changeset])
+  end
+
   def test_index_bbox_invalid
     get history_path(:format => "html", :bbox => "4.5,4.5,5.5", :list => "1"), :xhr => true
     assert_response :bad_request
