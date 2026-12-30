@@ -56,6 +56,20 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to root_path
   end
 
+  def test_login_auth_provider_labels
+    get login_path
+    follow_redirect!
+    assert_response :success
+
+    Auth.providers.each do |provider|
+      label = I18n.t("application.auth_providers.#{provider}.title")
+      assert_select "a[href=?][title=?]", auth_path(:provider => provider), label do
+        assert_select "svg[aria-hidden='true']", :count => 1
+        assert_select "svg title", :count => 0
+      end
+    end
+  end
+
   def test_login_remembered
     user = create(:user)
 
