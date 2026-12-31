@@ -177,6 +177,7 @@ class DiaryEntriesControllerTest < ActionDispatch::IntegrationTest
     end
     assert_response :success
     assert_template :new
+    assert_dom "#map[data-lat='1.1'][data-lon='2.2'][data-zoom='12']", :count => 1
 
     assert_nil UserPreference.find_by(:user => user, :k => "diary.default_language")
   end
