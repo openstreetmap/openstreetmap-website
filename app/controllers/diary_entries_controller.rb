@@ -110,6 +110,7 @@ class DiaryEntriesController < ApplicationController
 
       redirect_to diary_entry_path(@diary_entry.user, @diary_entry)
     else
+      set_map_location
       render :action => "new"
     end
   end
