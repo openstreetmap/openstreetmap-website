@@ -7,8 +7,11 @@ class DiaryEntriesControllerTest < ActionDispatch::IntegrationTest
 
   def setup
     super
-    # Create the default language for diary entries
+    # Create some languages for diary entries
+    create(:language, :code => "de")
     create(:language, :code => "en")
+    create(:language, :code => "fr")
+    create(:language, :code => "sl")
     # Stub nominatim response for diary entry locations
     stub_request(:get, %r{^https://nominatim\.openstreetmap\.org/reverse\?})
       .to_return(:status => 404)
@@ -135,7 +138,6 @@ class DiaryEntriesControllerTest < ActionDispatch::IntegrationTest
   end
 
   def test_new_get_with_params
-    create(:language, :code => "fr")
     # Now try creating a diary entry using get
     session_for(create(:user, :languages => ["en"]))
 
@@ -206,7 +208,6 @@ class DiaryEntriesControllerTest < ActionDispatch::IntegrationTest
   end
 
   def test_create_german
-    create(:language, :code => "de")
     user = create(:user)
     session_for(user)
 
@@ -451,8 +452,6 @@ class DiaryEntriesControllerTest < ActionDispatch::IntegrationTest
   end
 
   def test_index_language
-    create(:language, :code => "de")
-    create(:language, :code => "sl")
     diary_entry_en = create(:diary_entry, :language_code => "en")
     diary_entry_en2 = create(:diary_entry, :language_code => "en")
     diary_entry_de = create(:diary_entry, :language_code => "de")
@@ -494,7 +493,6 @@ class DiaryEntriesControllerTest < ActionDispatch::IntegrationTest
   end
 
   def test_rss
-    create(:language, :code => "de")
     create(:diary_entry, :language_code => "en")
     create(:diary_entry, :language_code => "en")
     create(:diary_entry, :language_code => "de")
@@ -511,7 +509,6 @@ class DiaryEntriesControllerTest < ActionDispatch::IntegrationTest
   end
 
   def test_rss_language
-    create(:language, :code => "de")
     create(:diary_entry, :language_code => "en")
     create(:diary_entry, :language_code => "en")
     create(:diary_entry, :language_code => "de")
@@ -527,7 +524,6 @@ class DiaryEntriesControllerTest < ActionDispatch::IntegrationTest
   #  end
 
   def test_rss_language_with_no_entries
-    create(:language, :code => "sl")
     create(:diary_entry, :language_code => "en")
 
     get diary_rss_path(:language => "sl")
