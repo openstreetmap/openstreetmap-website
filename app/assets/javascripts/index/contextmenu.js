@@ -10,7 +10,10 @@ OSM.initializations.push(function (map) {
   const updateContextMenuState = () => {
     const zoom = map.getZoom();
     toggleMenuItem($("#menu-action-add-note"), zoom >= 12);
-    toggleMenuItem($("#menu-action-query-features"), zoom >= 14);
+    const $queryFeatures = $("#menu-action-query-features");
+    toggleMenuItem($queryFeatures, zoom >= 14);
+    // Disabled dropdown links ignore pointer events, so put the tooltip on the list item.
+    $queryFeatures.parent().attr("title", zoom < 14 ? OSM.i18n.t("javascripts.site.queryfeature_disabled_tooltip") : null);
   };
 
   const getDirectionsCoordinates = ($input) => {
