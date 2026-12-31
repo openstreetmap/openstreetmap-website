@@ -8,7 +8,7 @@ class AclsTest < ApplicationSystemTestCase
 
     visit acls_path
     assert_title "ACLs"
-    assert_text "No ACLs to show."
+    assert_text "No matching ACLs found"
   end
 
   test "index lists acls with formatted addresses" do
@@ -122,7 +122,7 @@ class AclsTest < ApplicationSystemTestCase
     end
 
     assert_text "ACL deleted."
-    assert_text "No ACLs to show."
+    assert_text "No matching ACLs found"
     assert_equal 0, Acl.count
   end
 end

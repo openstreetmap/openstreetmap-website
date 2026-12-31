@@ -1,7 +1,15 @@
-<%# locals: (acls:, params:) %>
+<%# locals: (acls:, acls_count:, params:) %>
 
 <turbo-frame id="pagination" target="_top" data-turbo="false">
-  <%= render "pagination", :paginator => acls, :params => params %>
+  <% unless acls.items.empty? %>
+  <div class="row">
+    <div class="col">
+      <%= render "pagination", :paginator => acls, :params => params %>
+    </div>
+    <div class="col col-auto">
+      <%= t ".found_acls", :count => acls_count %>
+    </div>
+  </div>
 
   <table class="table table-sm align-middle" id="acl_list">
     <thead>
@@ -19,5 +27,15 @@
     </tbody>
   </table>
 
-  <%= render "pagination", :paginator => acls, :params => params %>
+  <div class="row">
+    <div class="col">
+      <%= render "pagination", :paginator => acls, :params => params %>
+    </div>
+    <div class="col col-auto">
+      <%= t ".found_acls", :count => acls_count %>
+    </div>
+  </div>
+  <% else -%>
+    <p><%= t ".empty" %></p>
+  <% end -%>
 </turbo-frame>
