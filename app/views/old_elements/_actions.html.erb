@@ -1,10 +1,10 @@
-<%# locals: (type:, current_feature:, feature:) %>
+<%# locals: (type:, current_feature:, feature:, show_redactions:) %>
 
 <div class="secondary-actions mb-3">
   <% if !feature.redacted? %>
     <%= link_to t("browse.download_xml"), send(:"api_#{type}_version_path", *feature.id) %>
   <% elsif current_user&.moderator? %>
-    <% if !params[:show_redactions] %>
+    <% if !show_redactions %>
       <%= link_to t(".view_redacted_data"), :params => { :show_redactions => true } %>
     <% else %>
       <%= link_to t(".view_redaction_message") %>

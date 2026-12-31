@@ -1,9 +1,9 @@
-<%# locals: (user:, languages: []) %>
+<%# locals: (user:, norss: false, language: nil, languages: []) %>
 
 <nav class="secondary-actions" aria-label="<%= t ".actions" %>">
   <ul>
-    <% unless params[:friends] or params[:nearby] -%>
-      <li><%= rss_link_to :action => "rss", :language => params[:language] %></li>
+    <% unless norss -%>
+      <li><%= rss_link_to :action => "rss", :language => language %></li>
     <% end -%>
 
     <% languages.each do |language| %>

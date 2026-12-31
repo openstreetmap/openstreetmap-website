@@ -1,8 +1,8 @@
-<%# locals: (relation:) %>
+<%# locals: (relation:, show_redactions:) %>
 
 <%= tag.div :class => ["mb-3 border-bottom border-secondary-subtle pb-3",
-                       { "text-body-secondary" => relation.redacted? && params[:show_redactions] }] do %>
-  <% if relation.redacted? && !params[:show_redactions] %>
+                       { "text-body-secondary" => relation.redacted? && show_redactions }] do %>
+  <% if relation.redacted? && !show_redactions %>
     <%= t "browse.redacted.message_html",
           :type => t("browse.redacted.type.relation"),
           :version => relation.version,
@@ -28,7 +28,7 @@
         <% if relation.relation_members.count >= 10 %>
           <% if relation.is_a?(OldRelation) %>
             <% path_params = [relation.relation_id, relation.version] %>
-            <% path_params << { :show_redactions => params[:show_redactions] } if params[:show_redactions] %>
+            <% path_params << { :show_redactions => show_redactions } if show_redactions %>
             <% src_path = old_relation_members_path(*path_params) %>
           <% else %>
             <% src_path = relation_members_path(relation) %>

@@ -12,11 +12,11 @@
     <%= turbo_stream.remove "newer_element_versions_navigation" %>
   <% end %>
   <%= turbo_stream.prepend "element_versions_list" do %>
-    <%= render :partial => "browse/#{@type}", :formats => [:html], :collection => @old_features.items %>
+    <%= render :partial => "browse/#{@type}", :formats => [:html], :collection => @old_features.items, :locals => { :show_redactions => params[:show_redactions] } %>
   <% end %>
 <% elsif params[:before] %>
   <%= turbo_stream.append "element_versions_list" do %>
-    <%= render :partial => "browse/#{@type}", :formats => [:html], :collection => @old_features.items %>
+    <%= render :partial => "browse/#{@type}", :formats => [:html], :collection => @old_features.items, :locals => { :show_redactions => params[:show_redactions] } %>
   <% end %>
   <% if @old_features.older_items_cursor %>
     <%= turbo_stream.update "older_element_versions_navigation" do %>

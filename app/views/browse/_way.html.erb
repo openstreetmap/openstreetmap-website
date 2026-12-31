@@ -1,8 +1,8 @@
-<%# locals: (way:) %>
+<%# locals: (way:, show_redactions:) %>
 
 <%= tag.div :class => ["mb-3 border-bottom border-secondary-subtle pb-3",
-                       { "text-body-secondary" => way.redacted? && params[:show_redactions] }] do %>
-  <% if way.redacted? && !params[:show_redactions] %>
+                       { "text-body-secondary" => way.redacted? && show_redactions }] do %>
+  <% if way.redacted? && !show_redactions %>
     <%= t "browse.redacted.message_html",
           :type => t("browse.redacted.type.way"),
           :version => way.version,

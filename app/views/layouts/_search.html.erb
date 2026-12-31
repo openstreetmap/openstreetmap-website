@@ -1,9 +1,9 @@
-<%# locals: (autofocus:, extra_classes:) %>
+<%# locals: (query:, lat:, lon:, from:, to:, autofocus:, extra_classes:) %>
 
-<% search_query = if params[:query]
-                    params[:query]
-                  elsif params[:lat] && params[:lon]
-                    "#{params[:lat]}, #{params[:lon]}"
+<% search_query = if query
+                    query
+                  elsif lat && lon
+                    "#{lat}, #{lon}"
                   end %>
 
 <%= tag.div :class => ["search_forms", *extra_classes] do %>
@@ -56,7 +56,7 @@
                 </svg>
               </span>
             </div>
-            <%= text_field_tag "route_from", params[:from], :placeholder => t("site.search.from"), :autocomplete => "on", :class => "form-control py-1 px-2 ps-4", :dir => "auto" %>
+            <%= text_field_tag "route_from", from, :placeholder => t("site.search.from"), :autocomplete => "on", :class => "form-control py-1 px-2 ps-4", :dir => "auto" %>
           </div>
           <div class="d-grid align-items-center">
             <div class="routing_marker_column z-0">
@@ -67,7 +67,7 @@
                 </svg>
               </span>
             </div>
-            <%= text_field_tag "route_to", params[:to], :placeholder => t("site.search.to"), :autocomplete => "on", :class => "form-control py-1 px-2 ps-4", :dir => "auto" %>
+            <%= text_field_tag "route_to", to, :placeholder => t("site.search.to"), :autocomplete => "on", :class => "form-control py-1 px-2 ps-4", :dir => "auto" %>
           </div>
         </div>
         <%= button_tag tag.i(:class => "bi bi-arrow-down-up d-flex fs-5", :aria => { :hidden => "true" }),
