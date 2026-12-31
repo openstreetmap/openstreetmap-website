@@ -270,6 +270,16 @@ module Api
       end
     end
 
+    def test_create_unsupported_format
+      assert_unsupported_note_format do
+        post api_notes_path(:lat => -1.0, :lon => -1.0, :text => "This is a comment", :format => "rss")
+      end
+
+      assert_unsupported_note_format do
+        post api_notes_path(:lat => -1.0, :lon => -1.0, :text => "This is a comment"), :headers => accept_format_header("image/jpeg")
+      end
+    end
+
     def test_comment_success
       open_note_with_comment = create(:note_with_comments)
       user = create(:user)
@@ -500,6 +510,16 @@ module Api
       assert_response :bad_request
     end
 
+    def test_comment_unsupported_format
+      note = create(:note_with_comments)
+      create(:note_subscription, :note => note, :user => create(:user))
+      auth_header = bearer_authorization_header
+
+      assert_unsupported_note_format(note) do
+        post comment_api_note_path(note, :text => "This is an additional comment", :format => "gpx"), :headers => auth_header
+      end
+    end
+
     def test_close_success
       open_note_with_comment = create(:note_with_comments, :author => create(:user))
       create(:note_comment, :note => open_note_with_comment, :author => create(:user))
@@ -561,6 +581,16 @@ module Api
       assert_response :conflict
     end
 
+    def test_close_unsupported_format
+      note = create(:note_with_comments)
+      create(:note_subscription, :note => note, :user => create(:user))
+      auth_header = bearer_authorization_header
+
+      assert_unsupported_note_format(note) do
+        post close_api_note_path(note, :format => "rss"), :headers => auth_header
+      end
+    end
+
     def test_reopen_success
       closed_note_with_comment = create(:note_with_comments, :closed, :author => create(:user), :closed_by => create(:user))
       user = create(:user)
@@ -619,6 +649,16 @@ module Api
 
       post reopen_api_note_path(open_note_with_comment), :headers => auth_header
       assert_response :conflict
+    end
+
+    def test_reopen_unsupported_format
+      note = create(:note_with_comments, :closed)
+      create(:note_subscription, :note => note, :user => create(:user))
+      auth_header = bearer_authorization_header
+
+      assert_unsupported_note_format(note) do
+        post reopen_api_note_path(note, :format => "gpx"), :headers => auth_header
+      end
     end
 
     def test_show_success
@@ -778,6 +818,15 @@ module Api
 
       delete api_note_path(hidden_note_with_comment, :format => "json"), :headers => auth_header
       assert_response :gone
+    end
+
+    def test_destroy_unsupported_format
+      note = create(:note_with_comments)
+      auth_header = bearer_authorization_header create(:moderator_user)
+
+      assert_unsupported_note_format(note) do
+        delete api_note_path(note, :format => "rss"), :headers => auth_header
+      end
     end
 
     def test_index_success
@@ -1281,6 +1330,21 @@ module Api
     end
 
     private
+
+    def assert_unsupported_note_format(note = nil, &block)
+      status = note&.status
+      comment_ids = note&.comment_ids
+
+      assert_no_difference ["Note.count", "NoteComment.count", "NoteSubscription.count"] do
+        assert_no_enqueued_jobs(&block)
+      end
+      assert_response :not_acceptable
+
+      return unless note
+
+      assert_equal status, note.reload.status
+      assert_equal comment_ids, note.comment_ids
+    end
 
     def assert_notes_in_order(notes)
       assert_select "osm>note", notes.size

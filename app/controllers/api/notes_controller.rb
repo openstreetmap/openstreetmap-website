@@ -12,6 +12,7 @@ module Api
 
     before_action :set_locale
     before_action :set_request_formats, :except => [:feed]
+    before_action :check_write_format, :only => [:create, :comment, :close, :reopen, :destroy]
 
     ##
     # Return a list of notes in a given area
@@ -312,6 +313,10 @@ module Api
     #------------------------------------------------------------
     # utility functions below.
     #------------------------------------------------------------
+
+    def check_write_format
+      raise ActionController::UnknownFormat unless request.negotiate_mime([Mime[:xml], Mime[:json]])
+    end
 
     ##
     # Generate a condition to choose which notes we want based
