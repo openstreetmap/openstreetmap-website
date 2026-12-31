@@ -3,9 +3,9 @@
 <turbo-frame id="pagination" target="_top" data-turbo="false">
   <h4><%= t ".recent_entries" %></h4>
 
-  <%= render "pagination", :paginator => entries, :params => params %>
+  <%= render "pagination", :paginator => entries, :params => params, :translation_scope => "diary_entries" %>
 
   <%= render :partial => "diary_entry", :collection => entries.items, :locals => { :user => user, :truncated => true, :comment_actions => true } %>
 
-  <%= render "pagination", :paginator => entries, :params => params %>
+  <%= render "pagination", :paginator => entries, :params => params, :translation_scope => "diary_entries" %>
 </turbo-frame>

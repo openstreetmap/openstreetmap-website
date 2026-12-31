@@ -1,7 +1,7 @@
-<%# locals: (traces:, params:, translation_scope: nil) %>
+<%# locals: (traces:, params:) %>
 
 <turbo-frame id="pagination" target="_top" data-turbo="false">
-  <%= render "pagination", :paginator => traces, :params => params, :translation_scope => translation_scope %>
+  <%= render "pagination", :paginator => traces, :params => params, :translation_scope => "traces" %>
 
   <div class="table-responsive">
     <table id="trace_list" class="table table-borderless table-striped">
@@ -12,5 +12,5 @@
     </table>
   </div>
 
-  <%= render "pagination", :paginator => traces, :params => params, :translation_scope => translation_scope %>
+  <%= render "pagination", :paginator => traces, :params => params, :translation_scope => "traces" %>
 </turbo-frame>
