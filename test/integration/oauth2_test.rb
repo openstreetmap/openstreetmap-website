@@ -214,7 +214,7 @@ class OAuth2Test < ActionDispatch::IntegrationTest
 
     validate_deny(client, options)
 
-    post oauth_authorization_path(options)
+    post oauth_authorization_path, :params => options
   end
 
   def validate_deny(client, options)
@@ -250,13 +250,13 @@ class OAuth2Test < ActionDispatch::IntegrationTest
     }
 
     if verifier
-      post oauth_token_path(options)
+      post oauth_token_path, :params => options
       assert_response :bad_request
 
       options = options.merge(:code_verifier => verifier)
     end
 
-    post oauth_token_path(options)
+    post oauth_token_path, :params => options
     assert_response :success
     token = response.parsed_body
     assert_equal "Bearer", token["token_type"]
@@ -297,12 +297,14 @@ class OAuth2Test < ActionDispatch::IntegrationTest
     get api_user_preferences_path, :headers => auth_header
     assert_response :success
 
-    post oauth_revoke_path(:token => token)
+    post oauth_revoke_path, :params => { :token => token }
     assert_response :forbidden
 
-    post oauth_revoke_path(:token => token,
-                           :client_id => client.uid,
-                           :client_secret => client.plaintext_secret)
+    post oauth_revoke_path, :params => {
+      :token => token,
+      :client_id => client.uid,
+      :client_secret => client.plaintext_secret
+    }
     assert_response :success
 
     get api_user_preferences_path, :headers => auth_header
