@@ -197,7 +197,7 @@ group :test do
   gem "rubocop-rails"
   gem "rubocop-rake"
   gem "selenium-webdriver"
-  gem "simplecov", "< 1.4.0", :require => false
+  gem "simplecov", :require => false
   gem "simplecov-lcov", :require => false
   gem "webmock"
 end
