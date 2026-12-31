@@ -36,7 +36,7 @@
         </ul>
       </nav>
       <div>
-        <%= render :partial => "contact", :collection => @followings, :locals => { :type => "following" } %>
+        <%= render :partial => "contact", :collection => @followings, :locals => { :type => "following", :referer => request.fullpath } %>
       </div>
     <% end %>
 
@@ -54,7 +54,7 @@
         </ul>
       </nav>
       <div id="nearbyusers">
-        <%= render :partial => "contact", :collection => @nearby_users, :locals => { :type => "nearby mapper" } %>
+        <%= render :partial => "contact", :collection => @nearby_users, :locals => { :type => "nearby mapper", :referer => request.fullpath } %>
       </div>
     <% end %>
   </div>

@@ -1,4 +1,4 @@
-<%# locals: (columns:, messages:) %>
+<%# locals: (columns:, messages:, referer:) %>
 
 <table class="table table-sm align-middle messages-table">
   <thead>
@@ -10,6 +10,6 @@
     </tr>
   </thead>
   <tbody>
-    <%= render :partial => "message", :collection => messages %>
+    <%= render :partial => "message", :collection => messages, :locals => { :referer => referer } %>
   </tbody>
 </table>
