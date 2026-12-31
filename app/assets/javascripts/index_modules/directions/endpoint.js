@@ -1,6 +1,9 @@
 /* exported Endpoint */
 function Endpoint(map, input, marker, dragCallback, changeCallback) {
   const endpoint = {};
+  const listId = input.attr("list");
+  const datalist = listId ? $(document.getElementById(listId)) : $();
+  const geocodeResults = new Map();
 
   endpoint.marker = L.marker([0, 0], {
     icon: OSM.getMarker(marker),
@@ -12,6 +15,7 @@ function Endpoint(map, input, marker, dragCallback, changeCallback) {
     endpoint.marker.on("drag", markerDragListener);
     endpoint.marker.on("dragend", markerDragListener);
     input.on("keydown", inputKeydownListener);
+    input.on("input", inputListener);
     input.on("change", inputChangeListener);
   };
 
@@ -19,6 +23,7 @@ function Endpoint(map, input, marker, dragCallback, changeCallback) {
     endpoint.marker.off("drag", markerDragListener);
     endpoint.marker.off("dragend", markerDragListener);
     input.off("keydown", inputKeydownListener);
+    input.off("input", inputListener);
     input.off("change", inputChangeListener);
   };
 
@@ -28,6 +33,7 @@ function Endpoint(map, input, marker, dragCallback, changeCallback) {
 
     if (endpoint.geocodeRequest) endpoint.geocodeRequest.abort();
     delete endpoint.geocodeRequest;
+    clearGeocodeResults();
 
     setLatLng(latlng);
     setInputValueFromLatLng(latlng);
@@ -40,9 +46,17 @@ function Endpoint(map, input, marker, dragCallback, changeCallback) {
     input.removeClass("is-invalid");
   }
 
+  function inputListener(e) {
+    const selectedResult = geocodeResults.get(e.target.value);
+    if (selectedResult) {
+      selectGeocodeResult(selectedResult);
+    }
+  }
+
   function inputChangeListener(e) {
     // make text the same in both text boxes
     const value = e.target.value;
+    if (value === endpoint.value && endpoint.latlng) return;
     endpoint.setValue(value);
   }
 
@@ -50,6 +64,14 @@ function Endpoint(map, input, marker, dragCallback, changeCallback) {
     if (endpoint.geocodeRequest) endpoint.geocodeRequest.abort();
     delete endpoint.geocodeRequest;
     input.removeClass("is-invalid");
+
+    const selectedResult = geocodeResults.get(value);
+    if (selectedResult) {
+      selectGeocodeResult(selectedResult);
+      return;
+    }
+
+    clearGeocodeResults();
 
     const coordinatesMatch = value.match(/^\s*([+-]?\d+(?:\.\d*)?)(?:\s+|\s*[/,]\s*)([+-]?\d+(?:\.\d*)?)\s*$/);
     const latlng = coordinatesMatch && L.latLng(coordinatesMatch[1], coordinatesMatch[2]);
@@ -84,6 +106,7 @@ function Endpoint(map, input, marker, dragCallback, changeCallback) {
   endpoint.clearValue = function () {
     if (endpoint.geocodeRequest) endpoint.geocodeRequest.abort();
     delete endpoint.geocodeRequest;
+    clearGeocodeResults();
     removeLatLng();
     delete endpoint.value;
     input.val("");
@@ -110,9 +133,34 @@ function Endpoint(map, input, marker, dragCallback, changeCallback) {
     return null;
   }
 
+  function selectGeocodeResult(result) {
+    clearGeocodeResults();
+    setLatLng(L.latLng(findPreferredEntrance(result.entrances, ["main", "yes"]) || result));
+    endpoint.value = result.display_name;
+    input.val(result.display_name);
+    changeCallback();
+  }
+
+  function setGeocodeResults(results) {
+    clearGeocodeResults();
+    if (!datalist.length) return;
+
+    for (const result of results) {
+      if (!result.display_name || geocodeResults.has(result.display_name)) continue;
+
+      geocodeResults.set(result.display_name, result);
+      datalist.append($("<option>").attr("value", result.display_name));
+    }
+  }
+
+  function clearGeocodeResults() {
+    geocodeResults.clear();
+    datalist.empty();
+  }
+
   function getGeocode() {
     const viewbox = map.getBounds().toBBoxString(), // <sw lon>,<sw lat>,<ne lon>,<ne lat>
-          geocodeUrl = OSM.NOMINATIM_URL + "search?" + new URLSearchParams({ q: endpoint.value, format: "json", viewbox, limit: 1, entrances: 1 });
+          geocodeUrl = OSM.NOMINATIM_URL + "search?" + new URLSearchParams({ q: endpoint.value, format: "json", viewbox, limit: 5, entrances: 1 });
 
     endpoint.geocodeRequest = new AbortController();
     fetch(geocodeUrl, { signal: endpoint.geocodeRequest.signal })
@@ -129,11 +177,13 @@ function Endpoint(map, input, marker, dragCallback, changeCallback) {
         return;
       }
 
+      if (json.length === 1) {
+        selectGeocodeResult(json[0]);
+        return;
+      }
+
+      setGeocodeResults(json);
       setLatLng(L.latLng(findPreferredEntrance(json[0].entrances, ["main", "yes"]) || json[0]));
-
-      endpoint.value = json[0].display_name;
-      input.val(json[0].display_name);
-
       changeCallback();
     }
   }
