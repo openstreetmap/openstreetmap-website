@@ -298,7 +298,7 @@ class OAuth2Test < ActionDispatch::IntegrationTest
     assert_response :success
 
     post oauth_revoke_path, :params => { :token => token }
-    assert_response :forbidden
+    assert_response :bad_request
 
     post oauth_revoke_path, :params => {
       :token => token,

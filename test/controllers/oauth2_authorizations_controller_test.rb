@@ -127,7 +127,7 @@ class Oauth2AuthorizationsControllerTest < ActionDispatch::IntegrationTest
       :response_type => "code",
       :scope => "write_api"
     }
-    assert_response :forbidden
+    assert_response :unauthorized
 
     session_for(create(:user))
 
@@ -149,7 +149,7 @@ class Oauth2AuthorizationsControllerTest < ActionDispatch::IntegrationTest
       :response_type => "code",
       :scope => "write_api"
     }
-    assert_response :forbidden
+    assert_response :unauthorized
 
     session_for(create(:user))
 
