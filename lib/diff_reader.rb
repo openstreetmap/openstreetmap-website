@@ -29,17 +29,6 @@ class DiffReader
   end
 
   ##
-  # Reads the next element from the XML document. Checks the return value
-  # and throws an exception if an error occurred.
-  def read_or_die
-    # NOTE: XML::Reader#read returns false for EOF and raises an
-    # exception if an error occurs.
-    @reader.read
-  rescue LibXML::XML::Error => e
-    raise OSM::APIBadXMLError.new("changeset", xml, e.message)
-  end
-
-  ##
   # An element-block mapping for using the LibXML reader interface.
   #
   # Since a lot of LibXML reader usage is boilerplate iteration through
@@ -50,7 +39,7 @@ class DiffReader
     # there won't be any child elements to process!
     unless @reader.empty_element?
       # read the first element
-      read_or_die
+      @reader.read
 
       while @reader.node_type != 15 # end element
         # because we read elements in DOM-style to reuse their DOM
@@ -69,11 +58,11 @@ class DiffReader
 
           yield name, attributes
         else
-          read_or_die
+          @reader.read
         end
       end
     end
-    read_or_die
+    @reader.read
   end
 
   ##
@@ -93,6 +82,9 @@ class DiffReader
       # with a document. this means that there's no encoding parameter,
       # which means basically nothing works.
       expanded = @reader.expand
+
+      # expand returns nil if the XML is malformed before the element ends
+      raise OSM::APIBadUserInput, "The XML of a #{model_name} element is incomplete or malformed." if expanded.nil?
 
       # create a new, empty document to hold this expanded node
       new_node = @doc.import(expanded)
