@@ -224,6 +224,31 @@ module Api
         end
       end
 
+      def test_upload_truncated_diff
+        changeset = create(:changeset)
+        auth_header = bearer_authorization_header changeset.user
+
+        complete_diff = <<~CHANGESET
+          <osmChange>
+            <create>
+              <node id='-1' lon='0' lat='0' changeset='#{changeset.id}'/>
+            </create>
+          </osmChange>
+        CHANGESET
+
+        ["<create>", "<node", "</create>", "</osmChange>"].each do |missing_from|
+          diff = complete_diff[...complete_diff.index(missing_from)]
+
+          assert_no_difference ["Node.count", "OldNode.count"] do
+            post api_changeset_upload_path(changeset), :params => diff, :headers => auth_header
+
+            assert_response :bad_request, "diff truncated before #{missing_from} should be rejected"
+          end
+
+          assert_no_changes_in changeset
+        end
+      end
+
       def test_upload_race_condition
         user = create(:user)
         changeset = create(:changeset, :user => user)
