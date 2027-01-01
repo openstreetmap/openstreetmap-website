@@ -7,8 +7,11 @@ class DiaryEntriesControllerTest < ActionDispatch::IntegrationTest
 
   def setup
     super
-    # Create the default language for diary entries
+    # Create some languages for diary entries
+    create(:language, :code => "de")
     create(:language, :code => "en")
+    create(:language, :code => "fr")
+    create(:language, :code => "sl")
     # Stub nominatim response for diary entry locations
     stub_request(:get, %r{^https://nominatim\.openstreetmap\.org/reverse\?})
       .to_return(:status => 404)
@@ -115,27 +118,11 @@ class DiaryEntriesControllerTest < ActionDispatch::IntegrationTest
     assert_dom "div.content-heading", :count => 1 do
       assert_dom "h1", :text => /New Diary Entry/, :count => 1
     end
-    assert_dom "div#content", :count => 1 do
-      assert_dom "form[action='/diary'][method=post]", :count => 1 do
-        assert_dom "input#diary_entry_title[name='diary_entry[title]']", :count => 1
-        assert_dom "textarea#diary_entry_body[name='diary_entry[body]']", :text => "", :count => 1
-        assert_dom "select#diary_entry_language_code", :count => 1 do
-          assert_dom "option[selected]", :count => 1 do
-            assert_dom "> @value", "en"
-          end
-        end
-        assert_dom "input#latitude[name='diary_entry[latitude]']", :count => 1
-        assert_dom "input#longitude[name='diary_entry[longitude]']", :count => 1
-        assert_dom "input[name=commit][type=submit][value=Publish]", :count => 1
-        assert_dom "button[type=button]", :text => "Edit", :count => 1
-        assert_dom "button[type=button]", :text => "Preview", :count => 1
-        assert_dom "input", :count => 4
-      end
-    end
+
+    check_diary_form
   end
 
   def test_new_get_with_params
-    create(:language, :code => "fr")
     # Now try creating a diary entry using get
     session_for(create(:user, :languages => ["en"]))
 
@@ -146,25 +133,12 @@ class DiaryEntriesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_template :new
-    assert_dom "div#content", :count => 1 do
-      assert_dom "form[action='/diary'][method=post]", :count => 1 do
-        assert_dom "input#diary_entry_title[name='diary_entry[title]']", :count => 1 do
-          assert_dom "> @value", "New Title"
-        end
-        assert_dom "textarea#diary_entry_body[name='diary_entry[body]']", :count => 1, :text => "This is a new body for the diary entry"
-        assert_dom "select#diary_entry_language_code", :count => 1 do
-          assert_dom "option[selected]", :count => 1 do
-            assert_dom "> @value", "fr"
-          end
-        end
-        assert_dom "input#latitude[name='diary_entry[latitude]']", :count => 1 do
-          assert_dom "> @value", "1.1"
-        end
-        assert_dom "input#longitude[name='diary_entry[longitude]']", :count => 1 do
-          assert_dom "> @value", "2.2"
-        end
-      end
-    end
+
+    check_diary_form :title => "New Title",
+                     :body => "This is a new body for the diary entry",
+                     :language => "fr",
+                     :latitude => 1.1,
+                     :longitude => 2.2
   end
 
   def test_create_no_body
@@ -173,11 +147,15 @@ class DiaryEntriesControllerTest < ActionDispatch::IntegrationTest
     session_for(user)
     assert_no_difference "DiaryEntry.count" do
       post diary_entries_path(:diary_entry => { :title => "New Title", :body => "", :latitude => "1.1",
-                                                :longitude => "2.2", :language_code => "en" })
+                                                :longitude => "2.2", :language_code => "fr" })
     end
     assert_response :success
     assert_template :new
-    assert_dom "#map[data-lat='1.1'][data-lon='2.2'][data-zoom='12']", :count => 1
+
+    check_diary_form :title => "New Title",
+                     :language => "fr",
+                     :latitude => 1.1,
+                     :longitude => 2.2
 
     assert_nil UserPreference.find_by(:user => user, :k => "diary.default_language")
   end
@@ -206,7 +184,6 @@ class DiaryEntriesControllerTest < ActionDispatch::IntegrationTest
   end
 
   def test_create_german
-    create(:language, :code => "de")
     user = create(:user)
     session_for(user)
 
@@ -289,19 +266,10 @@ class DiaryEntriesControllerTest < ActionDispatch::IntegrationTest
     assert_select "div.content-heading", :count => 1 do
       assert_select "h1", :text => /Edit Diary Entry/, :count => 1
     end
-    assert_select "div#content", :count => 1 do
-      assert_select "form[action='/user/#{ERB::Util.u(entry.user.display_name)}/diary/#{entry.id}'][method=post]", :count => 1 do
-        assert_select "input#diary_entry_title[name='diary_entry[title]'][value='#{entry.title}']", :count => 1
-        assert_select "textarea#diary_entry_body[name='diary_entry[body]']", :text => entry.body, :count => 1
-        assert_select "select#diary_entry_language_code", :count => 1
-        assert_select "input#latitude[name='diary_entry[latitude]']", :count => 1
-        assert_select "input#longitude[name='diary_entry[longitude]']", :count => 1
-        assert_select "input[name=commit][type=submit][value=Update]", :count => 1
-        assert_select "button[type=button]", :text => "Edit", :count => 1
-        assert_select "button[type=button]", :text => "Preview", :count => 1
-        assert_select "input", :count => 5
-      end
-    end
+
+    check_diary_form :path => diary_entry_path(user, entry),
+                     :title => entry.title,
+                     :body => entry.body
 
     # Now lets see if you can edit the diary entry
     new_title = "New Title"
@@ -451,8 +419,6 @@ class DiaryEntriesControllerTest < ActionDispatch::IntegrationTest
   end
 
   def test_index_language
-    create(:language, :code => "de")
-    create(:language, :code => "sl")
     diary_entry_en = create(:diary_entry, :language_code => "en")
     diary_entry_en2 = create(:diary_entry, :language_code => "en")
     diary_entry_de = create(:diary_entry, :language_code => "de")
@@ -494,7 +460,6 @@ class DiaryEntriesControllerTest < ActionDispatch::IntegrationTest
   end
 
   def test_rss
-    create(:language, :code => "de")
     create(:diary_entry, :language_code => "en")
     create(:diary_entry, :language_code => "en")
     create(:diary_entry, :language_code => "de")
@@ -511,7 +476,6 @@ class DiaryEntriesControllerTest < ActionDispatch::IntegrationTest
   end
 
   def test_rss_language
-    create(:language, :code => "de")
     create(:diary_entry, :language_code => "en")
     create(:diary_entry, :language_code => "en")
     create(:diary_entry, :language_code => "de")
@@ -527,7 +491,6 @@ class DiaryEntriesControllerTest < ActionDispatch::IntegrationTest
   #  end
 
   def test_rss_language_with_no_entries
-    create(:language, :code => "sl")
     create(:diary_entry, :language_code => "en")
 
     get diary_rss_path(:language => "sl")
@@ -986,6 +949,37 @@ class DiaryEntriesControllerTest < ActionDispatch::IntegrationTest
   end
 
   private
+
+  def check_diary_form(path: diary_entries_path, title: nil, body: "", language: "en", latitude: nil, longitude: nil)
+    assert_dom "div#content", :count => 1 do
+      assert_dom "form[action='#{path}'][method=post]", :count => 1 do
+        assert_dom "input#diary_entry_title[name='diary_entry[title]'][type=text]", :count => 1 do
+          assert_dom "> @value", title if title
+        end
+        assert_dom "button[type=button]", :text => "Edit", :count => 1
+        assert_dom "button[type=button]", :text => "Preview", :count => 1
+        assert_dom "textarea#diary_entry_body[name='diary_entry[body]']", :count => 1, :text => body
+        assert_dom "select#diary_entry_language_code", :count => 1 do
+          assert_dom "option[selected]", :count => 1 do
+            assert_dom "> @value", language
+          end
+        end
+        assert_dom "div#map", :count => 1 do
+          assert_dom "> @data-lat", latitude.to_s if latitude
+          assert_dom "> @data-lon", longitude.to_s if longitude
+          assert_dom "> @data-zoom", "12" if latitude && longitude
+        end
+        assert_dom "input#latitude[name='diary_entry[latitude]'][type=text]", :count => 1 do
+          assert_dom "> @value", latitude.to_s if latitude
+        end
+        assert_dom "input#longitude[name='diary_entry[longitude]'][type=text]", :count => 1 do
+          assert_dom "> @value", longitude.to_s if longitude
+        end
+        assert_dom "button#usemap[type=button]", :text => "Use Map", :count => 1
+        assert_dom "input[name=commit][type=submit]", :count => 1
+      end
+    end
+  end
 
   def check_diary_index(*entries)
     assert_response :success
