@@ -85,7 +85,7 @@ gem "omniauth-microsoft_graph"
 gem "omniauth-rails_csrf_protection"
 
 # Doorkeeper for OAuth2
-gem "doorkeeper", "< 6.0.0"
+gem "doorkeeper"
 gem "doorkeeper-i18n"
 gem "doorkeeper-openid_connect"
 
