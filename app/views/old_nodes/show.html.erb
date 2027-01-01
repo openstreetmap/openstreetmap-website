@@ -2,6 +2,6 @@
 
 <%= render "sidebar_header", :title => t("browse.node.title_html", :name => printable_element_name(@feature)) %>
 
-<%= render :partial => "browse/node", :object => @feature %>
+<%= render :partial => "browse/node", :object => @feature, :locals => { :show_redactions => params[:show_redactions] } %>
 
-<%= render "actions", :type => @type, :current_feature => @current_feature, :feature => @feature %>
+<%= render "actions", :type => @type, :current_feature => @current_feature, :feature => @feature, :show_redactions => params[:show_redactions] %>

@@ -2,7 +2,7 @@
   <h1><%= t ".title" %></h1>
 <% end %>
 
-<%= render :partial => "settings_menu" %>
+<%= render :partial => "settings_menu", :locals => { :tab => "oauth2_applications" } %>
 
 <%= bootstrap_form_for @application, :url => oauth_application_path(@application), :html => { :method => :put } do |f| %>
   <%= render :partial => "form", :locals => { :f => f } %>

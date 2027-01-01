@@ -1,8 +1,8 @@
-<%# locals: (paginator:, params:, translation_scope: nil) %>
+<%# locals: (paginator:, params:, translation_scope:) %>
 
 <% if paginator.older_items_cursor || paginator.newer_items_cursor %>
 
-<% translation_scope ||= "application.pagination.#{controller.controller_name}" %>
+<% translation_scope = "application.pagination.#{translation_scope}" %>
 <nav class="d-flex justify-content-between gap-2" aria-label="<%= t ".label" %>">
   <ul class="pagination">
     <%= pagination_item(paginator.newer_items_cursor && params.merge(:before => nil, :after => nil),
