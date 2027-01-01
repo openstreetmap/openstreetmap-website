@@ -20,7 +20,7 @@ class DiffReader
   # in OsmChange format. All diffs must be limited to a single changeset
   # given in +changeset+.
   def initialize(data, changeset)
-    @reader = XML::Reader.string(data)
+    @reader = XML::Reader.string(data, :options => XML::Parser::Options::NOERROR)
     @changeset = changeset
     # document that's (re-)used to handle elements expanded out of the
     # diff processing stream.
