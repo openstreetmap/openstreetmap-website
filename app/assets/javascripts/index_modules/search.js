@@ -43,9 +43,10 @@ export default function (map) {
   function showSearchResult(listItem, index) {
     const inverseGoldenAngle = (Math.sqrt(5) - 1) * 180;
     const color = `hwb(${(index * inverseGoldenAngle) % 360}deg 5% 5%)`;
-    listItem.css("--marker-color", color);
+    const label = index + 1;
+    listItem.css("--marker-color", color).attr("data-marker-label", label);
     const data = listItem.find("a.set_position").data();
-    const marker = L.marker([data.lat, data.lon], { icon: OSM.getMarker({ color, className: "activatable" }) });
+    const marker = L.marker([data.lat, data.lon], { icon: OSM.getMarker({ color, label, className: "activatable" }) });
     marker.on("mouseover", () => listItem.addClass("bg-body-secondary"));
     marker.on("mouseout", () => listItem.removeClass("bg-body-secondary"));
     marker.on("click", function (e) {
@@ -54,6 +55,8 @@ export default function (map) {
     markers.addLayer(marker);
     listItem.on("mouseover", () => $(marker.getElement()).addClass("active"));
     listItem.on("mouseout", () => $(marker.getElement()).removeClass("active"));
+    listItem.on("focusin", () => $(marker.getElement()).addClass("active"));
+    listItem.on("focusout", () => $(marker.getElement()).removeClass("active"));
   }
 
   function panToSearchResult(data) {

@@ -411,8 +411,26 @@ L.OSM.Map = L.Map.extend({
   }
 });
 
-OSM.getMarker = function ({ icon = "dot", color = "var(--marker-red)", ...options }) {
-  const html = `<svg viewBox="0 0 25 40" class="pe-none" overflow="visible"><use href="#pin-shadow" /><use href="#pin-${icon}" color="${color}" class="pe-auto" /></svg>`;
+// Copies the "label" pin sprite once for each label, as the text can't be set through <use>
+OSM.getLabelIcon = function (label) {
+  const icon = `label-${label}`;
+  if (document.getElementById(`pin-${icon}`)) return icon;
+
+  const text = document.getElementById("label-path").cloneNode();
+  text.id = `${icon}-path`;
+  text.textContent = label;
+  const pin = document.getElementById("pin-label");
+  const labelPin = pin.cloneNode(true);
+  labelPin.id = `pin-${icon}`;
+  labelPin.querySelectorAll("[href='#label-path']").forEach(use => use.setAttribute("href", `#${text.id}`));
+  pin.after(text, labelPin);
+
+  return icon;
+};
+
+OSM.getMarker = function ({ icon = "dot", color = "var(--marker-red)", label = null, ...options }) {
+  const pin = label === null ? icon : OSM.getLabelIcon(label);
+  const html = `<svg viewBox="0 0 25 40" class="pe-none" overflow="visible"><use href="#pin-shadow" /><use href="#pin-${pin}" color="${color}" class="pe-auto" /></svg>`;
   return L.divIcon({
     ...options,
     html,
