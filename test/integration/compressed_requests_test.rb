@@ -114,6 +114,22 @@ class CompressedRequestsTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_content
   end
 
+  def test_gzip_compression_bomb
+    # A few hundred KB on the wire that expands past the limit once inflated.
+    compressed = gzip_content("0" * (OpenStreetMap::CompressedRequests::MAX_DECOMPRESSED_SIZE + 1))
+    assert_operator compressed.bytesize, :<, 1.megabyte
+
+    # No credentials: the middleware runs before authentication, so an
+    # anonymous request must already be refused here.
+    post "/api/0.6/changeset/create",
+         :params => compressed,
+         :headers => {
+           "Content-Encoding" => "gzip",
+           "Content-Type" => "application/xml"
+         }
+    assert_response :content_too_large
+  end
+
   def test_deflate_compression
     user = create(:user)
     changeset = create(:changeset, :user => user)
