@@ -168,7 +168,7 @@ class UserMailer < ApplicationMailer
     comment, recipient = params.fetch_values(:record, :recipient)
 
     with_recipient_locale recipient do
-      @noteurl = note_url(comment.note)
+      @noteurl = note_url(comment.note, :anchor => "c#{comment.id}")
       @place = Nominatim.describe_location(comment.note.lat, comment.note.lon, 14, I18n.locale)
       @comment = comment.body
       @owner = recipient == comment.note.author
@@ -206,7 +206,7 @@ class UserMailer < ApplicationMailer
 
     with_recipient_locale recipient do
       @to_user = recipient.display_name
-      @changeset_url = changeset_url(comment.changeset)
+      @changeset_url = changeset_url(comment.changeset, :anchor => "c#{comment.id}")
       @comment = comment.body
       @owner = recipient == comment.changeset.user
       @commenter = comment.author.display_name
