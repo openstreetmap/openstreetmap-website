@@ -81,7 +81,7 @@ module BrowseHelper
       if hash[:widget]
         render_widget(hash[:widget], **hash.except(:text, :url, :type, :widget)) if render_widgets
       else
-        [render_link(hash), ";"]
+        [render_link(hash), hash[:delimiter] || ";"]
       end
     end.flatten
 

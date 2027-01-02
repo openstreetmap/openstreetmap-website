@@ -20,7 +20,7 @@ module TagParser
       telephone_links(key, value) ||
       colour_preview(key, value) ||
       wiki_link("tag", key, value) ||
-      split_value(key, value).map { |x| wiki_link("tag", key, x)&.first || basic_link(key, x) }
+      split_value(key, value).map { |x, delimiter| (wiki_link("tag", key, x)&.first || basic_link(key, x)).merge(:delimiter => delimiter).compact }
   end
 
   private_class_method def self.wiki_link(type, *components)
@@ -107,11 +107,13 @@ module TagParser
     nil
   end
 
+  # Split a list into pairs of a value and the delimiter which follows it,
+  # where any spaces around the semicolon are part of the delimiter
   private_class_method def self.split_value(key, value)
     if %w[opening_hours collection_times service_times].include?(key)
-      [value]
+      [[value]]
     else
-      value.split(";", -1)
+      value.split(/(\s*;\s*)/, -1).each_slice(2)
     end
   end
 

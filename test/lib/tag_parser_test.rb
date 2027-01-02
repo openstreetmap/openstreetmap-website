@@ -197,7 +197,7 @@ class TagParserTest < ActiveSupport::TestCase
 
     # Multiple values separated by ;
     links = TagParser.parse_value("wikipedia", "Test;Hello")
-    assert_equal [{ :text => "Test" }, { :text => "Hello" }], links
+    assert_equal [{ :text => "Test", :delimiter => ";" }, { :text => "Hello" }], links
 
     links = TagParser.parse_value("wikipedia", "de:Berlin;en:London;fr:Paris")
     assert_equal [
@@ -288,7 +288,7 @@ class TagParserTest < ActiveSupport::TestCase
     assert_equal [{ :text => "test@ abc" }], links
 
     links = TagParser.parse_value("email", "using;semicolon@test.com")
-    assert_equal [{ :text => "using" }, { :text => "semicolon@test.com" }], links
+    assert_equal [{ :text => "using", :delimiter => ";" }, { :text => "semicolon@test.com" }], links
 
     links = TagParser.parse_value("email", "x@example.com")
     assert_equal [{ :text => "x@example.com", :url => "x@example.com", :type => :email_link, :email => "x@example.com" }], links
@@ -331,7 +331,7 @@ class TagParserTest < ActiveSupport::TestCase
 
     # If multiple numbers are listed, all must be valid
     links = TagParser.parse_value("phone", "+1234567890; +223")
-    assert_equal [{ :text => "+1234567890" }, { :text => " +223" }], links
+    assert_equal [{ :text => "+1234567890", :delimiter => "; " }, { :text => "+223" }], links
 
     links = TagParser.parse_value("phone", "1234567890")
     assert_equal [{ :text => "1234567890" }], links
