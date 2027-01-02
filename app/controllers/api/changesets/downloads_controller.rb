@@ -42,6 +42,7 @@ module Api
         # unambiguous.
         elements.sort_by! { |e| [e.timestamp, e.version] }
 
+        @elements = elements
         # generate an output element for each operation. note: we avoid looking
         # at the history because it is simpler - but it would be more correct to
         # check these assertions.
@@ -64,6 +65,7 @@ module Api
 
         respond_to do |format|
           format.xml
+          format.json
         end
       end
 
