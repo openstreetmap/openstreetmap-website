@@ -1,7 +1,10 @@
 
 L.OSM.MaplibreGL = L.LayerGroup.extend({
   initialize: function (options) {
-    L.LayerGroup.prototype.initialize.call(this, [], options);
+    L.LayerGroup.prototype.initialize.call(this, [], {
+      ...options,
+      attributionControl: false
+    });
   },
 
   getAttribution: function () {
