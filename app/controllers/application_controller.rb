@@ -19,8 +19,8 @@ class ApplicationController < ActionController::Base
   helper_method :current_user
   helper_method :oauth_token
 
-  def self.allow_thirdparty_images(**options)
-    content_security_policy(**options) do |policy|
+  def self.allow_thirdparty_images(**)
+    content_security_policy(**) do |policy|
       policy.img_src("*", :data)
     end
   end
