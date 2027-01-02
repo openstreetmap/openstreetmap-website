@@ -129,6 +129,19 @@ class BrowseHelperTest < ActionView::TestCase
       html
     )
 
+    # spaces around the semicolon are displayed, but not included in the links
+    html = format_value("cuisine", "burger; pizza")
+    assert_dom_equal(
+      "<a href=\"https://wiki.openstreetmap.org/wiki/Tag:cuisine=burger?uselang=en\" title=\"The wiki description page for the cuisine=burger tag\">burger</a>" \
+      "; " \
+      "<a href=\"https://wiki.openstreetmap.org/wiki/Tag:cuisine=pizza?uselang=en\" title=\"The wiki description page for the cuisine=pizza tag\">pizza</a>",
+      html,
+      :strict => true
+    )
+
+    html = format_value("unknown", "abc; def")
+    assert_dom_equal "abc; def", html, :strict => true
+
     html = format_value("cuisine", "burger;unknown")
     assert_dom_equal "<a href=\"https://wiki.openstreetmap.org/wiki/Tag:cuisine=burger?uselang=en\" title=\"The wiki description page for the cuisine=burger tag\">burger</a>;unknown", html
 
@@ -181,6 +194,17 @@ class BrowseHelperTest < ActionView::TestCase
     html = format_value("mapillary", "123;https://example.com")
     assert_dom_equal "<a rel=\"nofollow\" href=\"https://www.mapillary.com/app/?pKey=123\">123</a>;<a href=\"https://example.com\" rel=\"nofollow noopener noreferrer\" dir=\"auto\">https://example.com</a>",
                      html
+
+    html = format_value("mapillary", "123; 456; https://example.com")
+    assert_dom_equal(
+      "<a rel=\"nofollow\" href=\"https://www.mapillary.com/app/?pKey=123\">123</a>" \
+      "; " \
+      "<a rel=\"nofollow\" href=\"https://www.mapillary.com/app/?pKey=456\">456</a>" \
+      "; " \
+      "<a href=\"https://example.com\" rel=\"nofollow noopener noreferrer\" dir=\"auto\">https://example.com</a>",
+      html,
+      :strict => true
+    )
 
     html = format_value("colour", "#f00", :render_widgets => true)
     dom = parse_html html
