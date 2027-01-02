@@ -412,8 +412,8 @@ L.OSM.Map = L.Map.extend({
 });
 
 OSM.getMarker = function ({ icon = "dot", color = "var(--marker-red)", fillOpacity, ...options }) {
-  const fillOpacityStyle = typeof fillOpacity === "undefined" ? "" : ` style="--marker-fill-opacity: ${fillOpacity}"`;
-  const html = `<svg viewBox="0 0 25 40" class="pe-none" overflow="visible"><use href="#pin-shadow" /><use href="#pin-${icon}" color="${color}" class="pe-auto"${fillOpacityStyle} /></svg>`;
+  const fillOpacityAttr = typeof fillOpacity === "undefined" ? "" : ` fill-opacity="${fillOpacity}"`;
+  const html = `<svg viewBox="0 0 25 40" class="pe-none" overflow="visible"><use href="#pin-shadow" /><use href="#pin-${icon}" color="${color}" class="pe-auto"${fillOpacityAttr} /></svg>`;
   return L.divIcon({
     ...options,
     html,

@@ -26,7 +26,7 @@ describe("note markers", function () {
   }
 
   function opacity(item) {
-    const match = item.options.icon.options.html.match(/--marker-fill-opacity: ([\d.]+)/);
+    const match = item.options.icon.options.html.match(/fill-opacity="([\d.]+)"/);
     return match ? Number(match[1]) : null;
   }
 
@@ -60,7 +60,7 @@ describe("note markers", function () {
 
   it("keeps ordinary marker defaults and existing status icons", function () {
     const ordinary = OSM.getMarker({ icon: "exclam" });
-    expect(ordinary.options.html).not.to.contain("marker-fill-opacity");
+    expect(ordinary.options.html).not.to.contain("fill-opacity");
     expect(OSM.noteMarkers.closed).to.exist;
     expect(OSM.noteMarkers.open).to.exist;
   });
@@ -68,8 +68,8 @@ describe("note markers", function () {
   it("includes an independent fill opacity value in each marker icon", function () {
     const first = OSM.getMarker({ icon: "exclam", fillOpacity: 0.5 });
     const second = OSM.getMarker({ icon: "exclam", fillOpacity: 0.35 });
-    expect(first.options.html).to.contain("--marker-fill-opacity: 0.5");
-    expect(second.options.html).to.contain("--marker-fill-opacity: 0.35");
+    expect(first.options.html).to.contain("fill-opacity=\"0.5\"");
+    expect(second.options.html).to.contain("fill-opacity=\"0.35\"");
     expect(first.options.html).not.to.equal(second.options.html);
   });
 
