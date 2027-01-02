@@ -132,6 +132,29 @@ module Api
       end
     end
 
+    def test_create_limit
+      sender = create(:user)
+      sender_auth = bearer_authorization_header(sender, :scopes => %w[send_messages])
+      recipient = create(:user)
+      message = create(:message, :unread, :sender => sender, :recipient => recipient)
+
+      # Check that sending fails when the limit is hit, and still fails when the message is deleted
+      [true, false].each do |from_user_visible|
+        message.update(:from_user_visible => from_user_visible)
+
+        with_settings(:max_messages_per_hour => 1) do
+          assert_no_difference "Message.count" do
+            assert_no_enqueued_jobs do
+              post api_messages_path,
+                   :params => { :recipient_id => recipient.id, :title => "Title", :body => "body" },
+                   :headers => sender_auth
+              assert_response :too_many_requests
+            end
+          end
+        end
+      end
+    end
+
     def test_create_fail
       recipient = create(:user)
 
