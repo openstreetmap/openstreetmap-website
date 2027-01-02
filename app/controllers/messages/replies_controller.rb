@@ -24,7 +24,7 @@ module Messages
         @message = Message.new(
           :recipient => message.sender,
           :title => "Re: #{message.title.sub(/^Re:\s*/, '')}",
-          :body => "On #{message.sent_on} #{message.sender.display_name} wrote:\n\n#{message.body.gsub(/^/, '> ')}"
+          :body => reply_body(message)
         )
 
         @title = @message.title
@@ -34,7 +34,7 @@ module Messages
         @message = Message.new(
           :recipient => message.recipient,
           :title => "Re: #{message.title.sub(/^Re:\s*/, '')}",
-          :body => "On #{message.sent_on} #{message.sender.display_name} wrote:\n\n#{message.body.gsub(/^/, '> ')}"
+          :body => reply_body(message)
         )
 
         @title = @message.title
@@ -47,6 +47,12 @@ module Messages
     rescue ActiveRecord::RecordNotFound
       @title = t "messages.no_such_message.title"
       render "messages/no_such_message", :status => :not_found
+    end
+
+    private
+
+    def reply_body(message)
+      "\n\nOn #{message.sent_on} #{message.sender.display_name} wrote:\n\n#{message.body.gsub(/^/, '> ')}"
     end
   end
 end
