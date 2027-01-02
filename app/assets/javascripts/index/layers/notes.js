@@ -20,10 +20,46 @@ OSM.initializeNotesLayer = function (map) {
     }
   });
 
+  function getNoteInactivityDays(feature) {
+    const properties = feature.properties;
+    const latestCommentDate = properties.comments?.at(-1)?.date;
+    const commentTimestamp = Date.parse(latestCommentDate);
+    const creationTimestamp = Date.parse(properties.date_created);
+    const timestamp = Number.isFinite(commentTimestamp) ? commentTimestamp : creationTimestamp;
+
+    if (!Number.isFinite(timestamp)) return 0;
+
+    const millisecondsPerDay = 24 * 60 * 60 * 1000;
+
+    return Math.max(0, (Date.now() - timestamp) / millisecondsPerDay);
+  }
+
+  function getNoteOpacity(feature) {
+    const inactivityDays = getNoteInactivityDays(feature);
+    const maxAge = 5 * 365;
+
+    const normalizedAge =
+      Math.log1p(Math.min(inactivityDays, maxAge)) /
+      Math.log1p(maxAge);
+
+    return Math.max(0.35, 0.8 - (0.45 * normalizedAge));
+  }
+
+  function getNoteIcon(feature) {
+    const status = feature.properties.status;
+
+    if (status !== "open") return OSM.noteMarkers[status];
+
+    return OSM.getMarker({ icon: "exclam", fillOpacity: getNoteOpacity(feature) });
+  }
+
   function updateMarker(old_marker, feature) {
     let marker = old_marker;
+    const icon = getNoteIcon(feature);
+
     if (marker) {
-      marker.setIcon(OSM.noteMarkers[feature.properties.status]);
+      marker.setIcon(icon);
+      marker.setOpacity(feature.properties.status === "open" ? 1 : 0.8);
     } else {
       let title;
       const description = feature.properties.comments[0];
@@ -33,9 +69,9 @@ OSM.initializeNotesLayer = function (map) {
       }
 
       marker = L.marker(feature.geometry.coordinates.reverse(), {
-        icon: OSM.noteMarkers[feature.properties.status],
+        icon,
         title,
-        opacity: 0.8,
+        opacity: feature.properties.status === "open" ? 1 : 0.8,
         interactive: true
       });
       marker.id = feature.properties.id;
