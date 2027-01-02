@@ -1280,6 +1280,27 @@ module Api
       assert_response :bad_request
     end
 
+    def test_comment_marks_notifications_read
+      user = create(:user)
+      other_user = create(:user)
+      note = create(:note_with_comments, :author => user, :comments_count => 1)
+      other_note = create(:note_with_comments, :author => user, :comments_count => 1)
+      comment = create(:note_comment, :note => note, :author => other_user)
+      other_comment = create(:note_comment, :note => other_note, :author => other_user)
+
+      notification = create(:notification, :recipient => user, :record => comment)
+      other_note_notification = create(:notification, :recipient => user, :record => other_comment)
+      other_user_notification = create(:notification, :recipient => other_user, :record => comment)
+
+      auth_header = bearer_authorization_header user
+      post comment_api_note_path(note, :text => "Fixed"), :headers => auth_header
+      assert_response :success
+
+      assert_predicate notification.reload, :read?
+      assert_predicate other_note_notification.reload, :unread?
+      assert_predicate other_user_notification.reload, :unread?
+    end
+
     private
 
     def assert_notes_in_order(notes)

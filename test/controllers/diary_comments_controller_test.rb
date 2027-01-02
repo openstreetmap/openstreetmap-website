@@ -186,4 +186,25 @@ class DiaryCommentsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to diary_entry_path(user, diary_entry)
     assert DiaryComment.find(diary_comment.id).visible
   end
+
+  def test_create_marks_notifications_read
+    user = create(:user)
+    other_user = create(:user)
+    entry = create(:diary_entry, :user => user)
+    other_entry = create(:diary_entry, :user => user)
+    comment = create(:diary_comment, :diary_entry => entry, :user => other_user)
+    other_comment = create(:diary_comment, :diary_entry => other_entry, :user => other_user)
+
+    notification = create(:notification, :recipient => user, :record => comment)
+    other_entry_notification = create(:notification, :recipient => user, :record => other_comment)
+    other_user_notification = create(:notification, :recipient => other_user, :record => comment)
+
+    session_for(user)
+    post comment_diary_entry_path(entry.user, entry, :diary_comment => { :body => "Thanks!" })
+    assert_redirected_to diary_entry_path(entry.user, entry, :anchor => "comment#{DiaryComment.last.id}")
+
+    assert_predicate notification.reload, :read?
+    assert_predicate other_entry_notification.reload, :unread?
+    assert_predicate other_user_notification.reload, :unread?
+  end
 end
